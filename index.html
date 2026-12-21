@@ -419,7 +419,29 @@
   @keyframes ring { 0%, 100% { opacity: .28; } 40% { opacity: 1; } }
   .hero-mark .core { transform-box: fill-box; transform-origin: center; animation: core 5.6s ease-in-out 1.6s infinite; }
   @keyframes core { 0%, 100% { opacity: .75; transform: scale(1); } 45% { opacity: 1; transform: scale(1.18); } }
-  @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+  /* arrival: each section lands in beats. Headline unveils from behind a mask, then the body, then the cards one by one. */
+  html.m [data-float].in > * { animation-duration: .8s; }
+  html.m [data-float].in > *:nth-child(2) { animation-delay: .1s; } html.m [data-float].in > *:nth-child(3) { animation-delay: .2s; } html.m [data-float].in > *:nth-child(4) { animation-delay: .3s; } html.m [data-float].in > *:nth-child(n+5) { animation-delay: .4s; }
+  html.m [data-float].in > h2 { animation-name: unveil; animation-duration: .9s; }
+  @keyframes unveil { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(40%); } to { opacity: 1; clip-path: inset(-10% -5% -20% -5%); transform: none; } }
+  html.m .brands.bento.in > .brand { animation-name: land; animation-duration: .9s; }
+  html.m .brands.bento.in > .brand:nth-child(2) { animation-delay: .12s; } html.m .brands.bento.in > .brand:nth-child(3) { animation-delay: .24s; } html.m .brands.bento.in > .brand:nth-child(4) { animation-delay: .36s; } html.m .brands.bento.in > .brand:nth-child(5) { animation-delay: .48s; }
+  @keyframes land { from { opacity: 0; transform: translateY(44px) scale(.96); } to { opacity: 1; transform: none; } }
+  html.m .tiles5[data-float] > .row { opacity: 1; animation: none; }
+  html.m .tiles5[data-float] .tile { opacity: 0; }
+  html.m .tiles5.in .tile { animation: land .8s cubic-bezier(.2,.7,.2,1) both; }
+  html.m .tiles5.in .row:first-child .tile:nth-child(2) { animation-delay: .1s; } html.m .tiles5.in .row:first-child .tile:nth-child(3) { animation-delay: .2s; }
+  html.m .tiles5.in .row + .row .tile { animation-delay: .3s; } html.m .tiles5.in .row + .row .tile + .tile { animation-delay: .4s; }
+  /* hero photo: a slow drift so the page is alive before the first scroll */
+  .frame.hero-photo .hero-bg { animation: drift 28s ease-in-out infinite alternate; transform-origin: 40% 55%; }
+  @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-1.2%, -1%); } }
+  /* CHIMAL: when the page is pinned, the four checks light up as you scroll, in order, and stay lit */
+  .pipe.scrub .pipe-dot { animation: none; opacity: 1; left: calc(var(--p, 0) * (100% - 12px)); }
+  .pipe.scrub .node { animation: none; transition: background-color .35s ease, color .35s ease, scale .35s cubic-bezier(.2,.7,.2,1); }
+  .pipe.scrub li.on .node { background: var(--sage); color: var(--on-sage); scale: 1.08; }
+  .pipe.scrub li b, .pipe.scrub li small { opacity: .45; transition: opacity .35s ease; }
+  .pipe.scrub li.on b, .pipe.scrub li.on small { opacity: 1; }
 
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
@@ -674,6 +696,8 @@
     if (!sheets.length || !(window.CSS && CSS.supports('position', 'sticky'))) return;
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, tick = false;
     root.classList.add('pin'); pinned = true;
+    var pipe = !calm && document.querySelector('.pipe'), pipeSteps = [], pipeNext = null;
+    if (pipe) { pipeNext = sheets[sheets.indexOf(pipe.closest('.sheet')) + 1]; if (pipeNext) { pipe.classList.add('scrub'); pipeSteps = Array.prototype.slice.call(pipe.querySelectorAll('.pipe-steps li')); } else pipe = null; }
     function measure() { root.style.setProperty('--under', (navEl.offsetHeight + 24) + 'px'); sheets.forEach(function (sh) { sh.style.setProperty('--h', sh.offsetHeight + 'px'); }); }
     // where a sheet sits in the page when nothing is pinned
     function naturalTop(sh) {
@@ -689,6 +713,12 @@
         if (next) d = Math.max(0, Math.min(1, (innerHeight - next.getBoundingClientRect().top) / (innerHeight * .9))) * .45;
         d = d.toFixed(3); if (sh.__d !== d) { sh.__d = d; sh.style.setProperty('--dim', d); }
       });
+      if (pipe) {
+        var from = placeOf(pipe) - innerHeight * .8, to = naturalTop(pipeNext) - innerHeight; if (to < from + 200) to = from + 200;
+        var pr = Math.max(0, Math.min(1, (scrollY - from) / (to - from)));
+        pipe.style.setProperty('--p', pr.toFixed(3));
+        pipeSteps.forEach(function (li, i) { li.classList.toggle('on', pr >= [.1, .37, .64, .9][i]); });
+      }
       var line = scrollY + innerHeight * .45, cur = '';
       ['brands', 'philosophy', 'founder'].forEach(function (id) { var el = document.getElementById(id); if (el && placeOf(el) <= line) cur = id; });
       var contact = document.getElementById('contact'); if (contact && placeOf(contact) <= line) cur = '';
@@ -788,7 +818,7 @@
 <dialog class="ep-dlg" id="ep-nenemi" aria-labelledby="ep-nenemi-t">
  <div class="ep-in">
   <div class="ep-ph"><img src="/img/nenemi.webp" alt="" decoding="async" style="object-position: center 28%">
-   <div class="ep-over"><div class="ep-tags"><span class="tag ep-st">Live</span><span class="tag">ADHD workspace</span></div><h2 id="ep-nenemi-t">NENEMI</h2><p class="ep-tag">Keep your place.</p></div>
+   <div class="ep-over"><div class="ep-tags"><span class="tag ep-st">Live</span><span class="tag">V2 in production · App Store soon</span><span class="tag">ADHD workspace</span></div><h2 id="ep-nenemi-t">NENEMI</h2><p class="ep-tag">Keep your place.</p></div>
    <button class="ep-x" type="button" aria-label="Close">×</button></div>
   <div class="ep-body">
    <div class="ep-sec"><h3>The problem</h3><p>You lose your list by 10 AM, hit a wall by 1 PM and feel spent by 5.</p></div>
@@ -830,7 +860,7 @@
 <dialog class="ep-dlg" id="ep-ollin-hires" aria-labelledby="ep-ollin-hires-t">
  <div class="ep-in">
   <div class="ep-ph"><img src="/img/ollin-hires-photo.webp" alt="" decoding="async" style="object-position: center 22%">
-   <div class="ep-over"><div class="ep-tags"><span class="tag ep-st">In the works</span><span class="tag">Recruiting intelligence</span></div><h2 id="ep-ollin-hires-t">OLLIN:HIRES</h2><p class="ep-tag">Human-Led Intelligence.</p></div>
+   <div class="ep-over"><div class="ep-tags"><span class="tag ep-st">Private · Message us to see it</span><span class="tag">Recruiting intelligence</span></div><h2 id="ep-ollin-hires-t">OLLIN:HIRES</h2><p class="ep-tag">Human-Led Intelligence.</p></div>
    <button class="ep-x" type="button" aria-label="Close">×</button></div>
   <div class="ep-body">
    <div class="ep-sec"><h3>The problem</h3><p>The search is automated now. The judgment isn&rsquo;t. Recruiters spend their day feeding tools instead of talking to people.</p></div>
