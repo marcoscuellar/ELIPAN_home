@@ -173,14 +173,19 @@
   .st-cta:focus-visible { outline: 3px solid var(--sage); outline-offset: 10px; border-radius: 10px; }
   @media (max-width: 640px) { .st-steps { grid-template-columns: 1fr 1fr; row-gap: 26px; } }
   .mark { display: none; }
+  .ln, .rot { display: block; } .rot i { font-style: normal; } .rot i:not(:last-child) { display: none; }
   /* the story, pinned: one stage, beats layered in the middle, each one driven by scroll */
-  html.scn .story { height: calc(100vh - var(--under, 96px) - var(--gap) + 780vh); --k: 0; }
+  html.scn .story { height: calc(100vh - var(--under, 96px) - var(--gap) + 895vh); --k: 0; }
   html.scn .mark { display: block; position: absolute; left: 0; top: calc(var(--at) * 100vh); width: 1px; height: 1px; }
   html.scn .st-stage { position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); display: block; padding: 0; overflow: clip; background: color-mix(in srgb, #0B0F19 calc(var(--k) * 100%), var(--bg)); }
   html.scn .beat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(22px, 6vw, 110px); opacity: var(--o, 0); transform: translateY(calc(var(--y, 0) * 1px)); visibility: hidden; will-change: opacity, transform; }
   html.scn .beat.live { visibility: visible; }
   html.scn .b-line { color: var(--ink); align-items: center; text-align: center; }
-  html.scn .b-line .st-big { max-width: 12em; }
+  html.scn .b-line .st-big { max-width: 14em; }
+  html.scn .b-line .wd { opacity: 0; }
+  html.scn .rot { color: var(--sage-ink); height: 1.12em; overflow: hidden; }
+  html.scn .rot i { display: block; height: 1.12em; line-height: 1.12; }
+  html.scn .rot-in { display: block; transform: translateY(calc(var(--n, 0) * -1.12em)); transition: transform .55s cubic-bezier(.2,.7,.2,1); }
   html.scn .b-say, html.scn .b-contact { align-items: center; text-align: center; }
   html.scn .b-say .st-big { font-size: clamp(44px, 8.6vw, 128px); }
   html.scn .sub { opacity: var(--o, 0); transform: translateY(calc(var(--y, 0) * 1px)); }
@@ -594,34 +599,38 @@
   <div class="sheet">
   <!-- 2. The story: one pinned stage. Scroll moves through the beats: the line, the dark, how it started, CHIMAL, how we work, contact. -->
   <section class="story" id="why" aria-labelledby="why-h">
-    <span class="mark" id="philosophy" style="--at: 4.3" aria-hidden="true"></span>
+    <span class="mark" id="philosophy" style="--at: 5.45" aria-hidden="true"></span>
     <div class="st-stage">
-      <div class="beat b-line" data-b="-9,-9,.45,.6">
-        <h2 id="why-h" class="st-big" data-words="-.5,.1">Too much time on systems. Not enough time to enjoy life.</h2>
+      <div class="beat b-line" data-b="0,.04,1.6,1.75">
+        <h2 id="why-h" class="st-big" aria-label="Too much time on systems. Not enough time to enjoy family, friends, clients, life.">
+          <span class="ln" data-words=".02,.26">Too much time on systems.</span>
+          <span class="ln sub" data-b=".36,.5,99,99">Not enough time to enjoy</span>
+          <span class="rot sub" data-b=".46,.6,99,99" data-rot=".6,1.45" aria-hidden="true"><span class="rot-in"><i>family.</i><i>friends.</i><i>clients.</i><i>life.</i></span></span>
+        </h2>
       </div>
-      <div class="beat b-story" data-b=".7,.85,2.35,2.5">
+      <div class="beat b-story" data-b="1.85,2,3.5,3.65">
         <p class="eyebrow">That&rsquo;s where ELIPAN started</p>
-        <div class="st-copy" data-words=".8,2.1">
+        <div class="st-copy" data-words="1.95,3.25">
           <p>It started with the work. I spent 14+ years in staffing, and I learned and built everything from that seat. So I see AI through process, workflow, hiring and the people doing the job.</p>
           <p>OLLIN came from the staffing desk. NENEMI came from having ADHD and needing support that none of the tools I tried really gave me.</p>
           <p>Both came the same way: start with the work, understand the people doing it, and build from there. ELIPAN is the answer we keep building.</p>
         </div>
       </div>
-      <div class="beat b-chimal" data-b="2.75,2.9,3.95,4.1">
+      <div class="beat b-chimal" data-b="3.9,4.05,5.1,5.25">
         <p class="eyebrow">CHIMAL · Our promise to you</p>
-        <ol class="st-steps" data-steps="2.9,3.4" aria-label="Every draft moves through four checks in order: Protect, Challenge, Verify, then a human decides.">
+        <ol class="st-steps" data-steps="4.05,4.55" aria-label="Every draft moves through four checks in order: Protect, Challenge, Verify, then a human decides.">
           <li><span class="node">1</span><b>Protect</b><small>Cites its source</small></li>
           <li><span class="node">2</span><b>Challenge</b><small>A second AI tries to break it</small></li>
           <li><span class="node">3</span><b>Verify</b><small>Checked line by line</small></li>
           <li><span class="node">4</span><b>Human</b><small>A person decides</small></li>
         </ol>
-        <h3 class="st-mid sub" data-b="3.4,3.6,3.95,4.1">From the get-go, nothing ships until it survives its own audit.</h3>
+        <h3 class="st-mid sub" data-b="4.55,4.75,5.1,5.25">From the get-go, nothing ships until it survives its own audit.</h3>
       </div>
-      <div class="beat b-say" data-b="4.2,4.35,4.75,4.9" data-far><p class="eyebrow">How we work · 01</p><h3 class="st-big">Research first</h3><p class="st-sub">We start by listening to the people living the problem.</p></div>
-      <div class="beat b-say" data-b="4.9,5.05,5.45,5.6" data-far><p class="eyebrow">How we work · 02</p><h3 class="st-big">Purposeful design</h3><p class="st-sub">Every feature has to earn its place.</p></div>
-      <div class="beat b-say" data-b="5.6,5.75,6.15,6.3" data-far><p class="eyebrow">How we work · 03</p><h3 class="st-big">Secure by default</h3><p class="st-sub">Your data is protected and only used for what you asked.</p></div>
-      <div class="beat b-say" data-b="6.3,6.45,6.85,7" data-far><p class="eyebrow">How we work · 04</p><h3 class="st-big">Human in the middle</h3><p class="st-sub">Keeps our AI honest.</p></div>
-      <div class="beat b-contact" data-b="7.1,7.3,99,99"><a class="st-cta" href="#contact">Contact us <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="beat b-say" data-b="5.35,5.5,5.9,6.05" data-far><p class="eyebrow">How we work · 01</p><h3 class="st-big">Research first</h3><p class="st-sub">We start by listening to the people living the problem.</p></div>
+      <div class="beat b-say" data-b="6.05,6.2,6.6,6.75" data-far><p class="eyebrow">How we work · 02</p><h3 class="st-big">Purposeful design</h3><p class="st-sub">Every feature has to earn its place.</p></div>
+      <div class="beat b-say" data-b="6.75,6.9,7.3,7.45" data-far><p class="eyebrow">How we work · 03</p><h3 class="st-big">Secure by default</h3><p class="st-sub">Your data is protected and only used for what you asked.</p></div>
+      <div class="beat b-say" data-b="7.45,7.6,8,8.15" data-far><p class="eyebrow">How we work · 04</p><h3 class="st-big">Human in the middle</h3><p class="st-sub">Keeps our AI honest.</p></div>
+      <div class="beat b-contact" data-b="8.25,8.45,99,99"><a class="st-cta" href="#contact">Contact us <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </section>
   </div>
@@ -765,6 +774,7 @@
         });
         wordSets.push(set);
       });
+      var ro2 = story.querySelector('[data-rot]'), rot = null; if (ro2) { var rr = ro2.getAttribute('data-rot').split(',').map(Number); rot = { a: rr[0], b: rr[1], el: ro2.querySelector('.rot-in'), n: -1 }; }
       var so = story.querySelector('[data-steps]'); if (so) { var sr = so.getAttribute('data-steps').split(',').map(Number); steps = { a: sr[0], b: sr[1], li: Array.prototype.slice.call(so.children) }; }
     }
     function measure() { root.style.setProperty('--under', (navEl.offsetHeight + 24) + 'px'); sheets.forEach(function (sh) { sh.style.setProperty('--h', sh.offsetHeight + 'px'); }); }
@@ -793,13 +803,14 @@
       }
       if (story) {
         var t = (parseFloat(getComputedStyle(stStage).top) - story.getBoundingClientRect().top) / innerHeight;
-        story.style.setProperty('--k', Math.max(0, Math.min(1, (t - .45) / .25)).toFixed(3));
+        story.style.setProperty('--k', Math.max(0, Math.min(1, (t - 1.6) / .25)).toFixed(3));
         beats.forEach(function (bt) {
           var w = bt.__w, o = t < w[0] ? 0 : t < w[1] ? (t - w[0]) / (w[1] - w[0]) : t <= w[2] ? 1 : t < w[3] ? 1 - (t - w[2]) / (w[3] - w[2]) : 0;
           var y = (t < w[1] ? 1 - o : t > w[2] ? o - 1 : 0) * bt.__far; o = o.toFixed(3);
           if (bt.__o !== o) { bt.__o = o; bt.style.setProperty('--o', o); bt.style.setProperty('--y', y.toFixed(1)); bt.classList.toggle('live', o > 0); }
         });
         wordSets.forEach(function (ws) { var n = Math.round(Math.max(0, Math.min(1, (t - ws.a) / (ws.b - ws.a))) * ws.w.length); if (ws.n !== n) { ws.n = n; ws.w.forEach(function (sp, i) { sp.classList.toggle('on', i < n); }); } });
+        if (rot) { var rn = Math.min(3, Math.floor(Math.max(0, (t - rot.a) / (rot.b - rot.a)) * 4)); if (rot.n !== rn) { rot.n = rn; rot.el.style.setProperty('--n', rn); } }
         if (steps) { var sn = Math.max(0, Math.min(1, (t - steps.a) / (steps.b - steps.a))); steps.li.forEach(function (li, i) { li.classList.toggle('on', sn >= [.08, .36, .64, .92][i]); }); }
       }
       var line = scrollY + innerHeight * .45, cur = '';
