@@ -113,6 +113,14 @@
   .frame.hero-photo .btn-quiet { color: #FFFFFF; border-color: rgba(255,255,255,.45); background: rgba(11,15,25,.25); }
   .frame.hero-photo .btn-quiet:hover { border-color: #FFFFFF; }
   .frame.hero-photo .btn-primary:hover { background: #FFFFFF; color: #111827; }
+  /* cover reveal: the hero pins under the nav and the rest of the page slides up over it */
+  .cover { position: relative; z-index: 1; display: grid; gap: var(--gap); background: var(--bg); border-radius: var(--panel-r) var(--panel-r) 0 0; }
+  html.pin .frame.hero-photo { position: sticky; top: var(--hero-top, 96px); z-index: 0; }
+  html.pin .cover { margin: 0 calc(-1 * var(--side)); padding: 0 var(--side); }
+  @supports (animation-timeline: scroll()) {
+    html.pin .frame.hero-photo { transform-origin: 50% 0; animation: hero-under linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    @keyframes hero-under { to { scale: .96; filter: brightness(.6); } }
+  }
 
   /* sections */
   /* every section is its own big rounded panel, inset from the screen edge (padding on the sides) */
@@ -462,6 +470,8 @@
     </div>
   </div></section>
 
+  <!-- Everything after the hero rides in one sheet that slides up over the pinned hero -->
+  <div class="cover">
   <!-- 2. Why we exist + CHIMAL, side by side -->
   <div class="row r-2">
     <section class="cell why-cell" id="why" aria-labelledby="why-h" data-float>
@@ -634,6 +644,7 @@
       </aside>
     </section>
   </div>
+  </div>
 </main>
 
 <footer>
@@ -644,6 +655,18 @@
 </footer>
 
 <script>
+  // cover reveal: pin the hero; if it is taller than the screen, pin it by its bottom edge so nothing is cut off
+  (function () {
+    var hero = document.querySelector('.frame.hero-photo'), navEl = document.getElementById('nav');
+    if (!hero || !navEl || !(window.CSS && CSS.supports('position', 'sticky'))) return;
+    function place() {
+      var under = navEl.offsetHeight + 24;
+      document.documentElement.style.setProperty('--hero-top', Math.min(under, innerHeight - hero.offsetHeight - 12) + 'px');
+    }
+    place(); document.documentElement.classList.add('pin');
+    addEventListener('resize', place);
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(hero);
+  })();
   // nav: add a hairline once you scroll
   var nav = document.getElementById('nav');
   addEventListener('scroll', function () { nav.classList.toggle('solid', scrollY > 8); }, { passive: true });
