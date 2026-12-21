@@ -18,8 +18,8 @@
 
 ## Founder
 - Marcos Cuellar, founder of ELIPAN Group, Chicago.
-- Not an engineer. He learned, built and developed everything in the seat, so he sees AI through process, workflow, hiring and humans.
-- OLLIN came from his 14+ years in contingent staff augmentation and workforce strategy. NENEMI came from having ADHD and needing support no tool gave him.
+- 14+ years in staffing and workforce strategy. His approach to AI: start with the work, understand the people doing it, build from there. "The work came before the technology."
+- OLLIN came from the staffing desk. NENEMI came from living with ADHD and never finding a tool that fit.
 - ELIPAN is named for his mother.
 - Philosophy: will this tool, feature or button make someone more efficient, fulfilled or productive? If not, we don't take it on.
 - Google AI certified. Cybersecurity certified.
