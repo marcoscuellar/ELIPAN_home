@@ -147,7 +147,7 @@
   html.scn .stage > .frame.hero-photo { position: absolute; padding: 0; left: calc(var(--a) * (40% + .4 * var(--g))); right: calc(var(--a) * (40% + .4 * var(--g))); top: calc(var(--a) * 10%); bottom: 0; border-radius: calc(var(--panel-r) + var(--a) * (10px - var(--panel-r))); }
   html.scn .frame.hero-photo::before { opacity: calc(1 - var(--a)); }
   html.scn .frame.hero-photo .hero { position: absolute; left: 50%; bottom: clamp(30px, 6vh, 64px); width: calc(100cqw - 2 * clamp(26px, 4.4vw, 64px)); translate: -50% 0; transform-origin: 50% 100%; opacity: calc(1 - var(--a) * 2.4); scale: calc(1 - var(--a) * .08); }
-  html.scn .hero-word { font-size: 21cqw; left: 50%; right: auto; width: 100cqw; translate: -50% 0; opacity: calc(1 - var(--a) * 2.6); top: calc(clamp(16px, 3vh, 34px) - var(--a) * 6%); }
+  html.scn .hero-word { font-size: 21cqw; left: 50%; right: auto; width: 100cqw; translate: -50% 0; opacity: calc(1 - var(--a) * 2.6); --t0: clamp(16px, 3vh, 34px); top: calc(var(--t0) + var(--up) * (40cqh - 10cqw - var(--t0)) - var(--a) * 6%); }
   @media (max-width: 860px) { html.scn .hero-word { font-size: 23cqw; } }
   html.scn .frame.hero-photo .hero-ppl { translate: 0 calc(var(--up) * var(--up) * -104%); }
   html.scn .frame.hero-photo::after { opacity: calc(1 - var(--a)); }
