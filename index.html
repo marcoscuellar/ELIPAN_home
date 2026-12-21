@@ -126,6 +126,9 @@
   .frame.hero-photo .btn-primary:hover { background: #FFFFFF; color: #111827; }
   /* giant wordmark behind the hero copy */
   .hero-word { position: absolute; z-index: -2; left: 0; right: 0; top: 22%; display: grid; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 21vw; line-height: .8; letter-spacing: -.055em; color: #FFFFFF; white-space: nowrap; pointer-events: none; user-select: none; }
+  header.nav .btn { gap: .3em; }
+  @media (max-width: 600px) { header.nav .nb-l { display: none; } }
+  @media (max-width: 370px) { header.nav .wm-g, header.nav .wm-sep { display: none; } header.nav .btn { padding: 0 13px; font-size: 14px; } }
   .hero-word i { display: block; margin-top: .14em; font-style: normal; font-family: var(--font-mono); font-weight: 500; font-size: max(11px, .07em); line-height: 1; letter-spacing: .62em; margin-right: -.3em; text-align: right; text-transform: uppercase; }
   /* hero copy sits at the foot of the photo so the wordmark owns the top */
   .frame.hero-photo .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); column-gap: 48px; align-items: end; text-align: left; }
@@ -594,7 +597,7 @@
       <a class="l" href="#brands">Brands</a>
       <a class="l" href="#philosophy">How we work</a>
       <a class="l" href="#founder">About</a>
-      <a class="btn btn-primary btn-sm" href="#contact">Get in touch</a>
+      <a class="btn btn-primary btn-sm" href="mailto:marcoscuellar@elipangroup.com?subject=The%20Human%20Advantage%20briefing" aria-label="Get the 2027 briefing: The Human Advantage, by email"><span class="nb-l">Get the</span> 2027 briefing</a>
     </nav>
   </div>
 </header>
