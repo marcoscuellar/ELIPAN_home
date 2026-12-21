@@ -149,7 +149,7 @@
   html.scn .frame.hero-photo .hero { position: absolute; left: 50%; bottom: clamp(30px, 6vh, 64px); width: calc(100cqw - 2 * clamp(26px, 4.4vw, 64px)); translate: -50% 0; transform-origin: 50% 100%; opacity: calc(1 - var(--a) * 2.4); scale: calc(1 - var(--a) * .08); }
   html.scn .hero-word { font-size: 21cqw; left: 50%; right: auto; width: 100cqw; translate: -50% 0; opacity: calc(1 - var(--a) * 2.6); top: calc(40cqh - 10cqw - var(--a) * 6%); }
   @media (max-width: 860px) { html.scn .hero-word { font-size: 23cqw; --t0: clamp(16px, 3vh, 34px); top: calc(var(--t0) + var(--up) * (40cqh - 10cqw - var(--t0)) - var(--a) * 6%); } .hero-word { top: clamp(16px, 3vh, 34px); } }
-  html.scn .frame.hero-photo .hero-ppl { translate: 0 calc(var(--up) * var(--up) * -104%); }
+  html.scn .frame.hero-photo .hero-ppl { opacity: calc(1 - var(--up)); }
   html.scn .frame.hero-photo::after { opacity: calc(1 - var(--a)); }
   html.scn .scene.gone .hero { visibility: hidden; }
   html.scn .frame.hero-photo .hero h1 { font-size: clamp(36px, min(5.4vw, 9vh), 76px); }
@@ -187,7 +187,7 @@
   .mark { display: none; }
   .ln, .rot { display: block; } .rot i { font-style: normal; } .rot i:not(:last-child) { display: none; }
   /* the story, pinned: one stage, beats layered in the middle, each one driven by scroll */
-  html.scn .story { height: calc(100vh - var(--under, 96px) - var(--gap) + 765vh); --k: 0; }
+  html.scn .story { height: calc(100vh - var(--under, 96px) - var(--gap) + 890vh); --k: 0; }
   html.scn .mark { display: block; position: absolute; left: 0; top: calc(var(--at) * 100vh); width: 1px; height: 1px; }
   html.scn .st-stage { position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); display: block; padding: 0; overflow: clip; background: color-mix(in srgb, #0B0F19 calc(var(--k) * 100%), var(--bg)); }
   html.scn .beat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(22px, 6vw, 110px); opacity: var(--o, 0); transform: translateY(calc(var(--y, 0) * 1px)); visibility: hidden; will-change: opacity, transform; }
@@ -202,6 +202,21 @@
   html.scn .b-say .st-big { font-size: clamp(44px, 8.6vw, 128px); }
   /* how we work: the heading holds still, each line tilts in from below and tips away upward */
   html.scn .b-say { transform: perspective(1100px) translateY(calc(var(--y, 0) * 1px)) rotateX(calc(var(--y, 0) * -.4deg)); }
+  .fl-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 24px); width: min(100%, 1180px); margin-top: clamp(22px, 5vh, 52px); align-items: start; }
+  .fl { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; color: #FFFFFF; border: 1px solid #243047; text-align: left; transition: border-color .25s ease; }
+  .fl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.2,.7,.2,1); }
+  .fl::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,25,0) 40%, rgba(11,15,25,.88) 100%); }
+  .fl span { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: grid; gap: 5px; }
+  .fl small { font-family: var(--font-mono); font-size: 10px; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+  .fl b { font-family: var(--font-display); font-weight: 800; font-size: clamp(15px, 1.9vw, 26px); letter-spacing: -.03em; line-height: 1; }
+  .fl:hover, .fl:focus-visible { border-color: #38BDF8; } .fl:hover img { scale: 1.06; }
+  .fl:focus-visible { outline: 2px solid #38BDF8; outline-offset: 3px; }
+  @media (max-width: 700px) { .fl-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } .fl { grid-column: span 2; } .fl:nth-child(4) { grid-column: 2 / span 2; } .fl span { left: 9px; right: 9px; bottom: 9px; } .fl small { display: none; } .fl b { font-size: 14px; } }
+  html.scn .b-brands { align-items: center; text-align: center; }
+  html.scn .fl:nth-child(even) { margin-top: clamp(14px, 4vh, 44px); }
+  html.scn .b-brands.live .fl { animation: bob 5s ease-in-out infinite; }
+  html.scn .b-brands.live .fl:nth-child(2) { animation-delay: -1.2s; } html.scn .b-brands.live .fl:nth-child(3) { animation-delay: -2.6s; } html.scn .b-brands.live .fl:nth-child(4) { animation-delay: -.6s; } html.scn .b-brands.live .fl:nth-child(5) { animation-delay: -3.4s; }
+  @keyframes bob { 50% { translate: 0 -12px; } }
   html.scn .b-hww { justify-content: flex-start; align-items: center; padding-top: clamp(28px, 9vh, 96px); transform: none; }
   html.scn .sub { opacity: var(--o, 0); transform: translateY(calc(var(--y, 0) * 1px)); }
   html.scn .wd { opacity: .14; transition: opacity .35s ease, filter .35s ease; }
@@ -611,6 +626,7 @@
   <!-- 2. The story: one pinned stage. Scroll moves through the beats: the line, the dark, how it started, how we work, contact. -->
   <section class="story" id="why" aria-labelledby="why-h">
     <span class="mark" id="philosophy" style="--at: 4.2" aria-hidden="true"></span>
+    <span class="mark" id="brands" style="--at: 7.4" aria-hidden="true"></span>
     <div class="st-stage">
       <div class="beat b-line" data-b="0,.04,1.6,1.75">
         <h2 id="why-h" class="st-big" aria-label="Too much time on systems. Not enough time to enjoy family, friends, clients, life.">
@@ -632,56 +648,17 @@
       <div class="beat b-say" data-b="4.7,4.85,5.25,5.4" data-far><h4 class="st-big">Purposeful design</h4><p class="st-sub">Every feature has to earn its place.</p></div>
       <div class="beat b-say" data-b="5.4,5.55,5.95,6.1" data-far><h4 class="st-big">Secure by default</h4><p class="st-sub">Your data is protected and only used for what you asked.</p></div>
       <div class="beat b-say" data-b="6.1,6.25,6.65,6.8" data-far><h4 class="st-big">Human in the middle</h4><p class="st-sub">Keeps our AI honest.</p></div>
-      <div class="beat b-contact" data-b="6.95,7.15,99,99"><a class="st-cta" href="#contact">Contact us <span class="arr" aria-hidden="true">→</span></a></div>
-    </div>
-  </section>
-  </div>
-
-  <div class="sheet">
-  <!-- 3. Brands -->
-  <section class="section" id="brands" aria-labelledby="brands-h">
-    <div class="section-heading" data-float>
-      <span class="sec-rule"><span>01</span><span>Our brands</span></span>
-      <h2 id="brands-h">What our brands help you do.</h2>
-      <p>Each brand keeps its own name, look and audience. Underneath, they all share one standard.</p>
-    </div>
-      <div class="brands bento" data-float>
-        <a class="brand b-o" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog">
-          <div class="photo"><img src="/img/ollin-os.webp" width="1024" height="576" loading="lazy" decoding="async" alt="Three professionals talking and laughing over a laptop at a busy rooftop networking event"></div>
-          <div class="brand-body"><span class="tag">Staffing intelligence</span><h3>OLLIN</h3><p>We find the signal. You build the relationship. OLLIN GO is built in, and nothing sends without your yes.</p><div class="go"><span class="dom">ollinos.com</span><span class="more-i">See the story <i aria-hidden="true">+</i></span></div></div>
-        </a>
-        <a class="brand b-h" href="#" data-story="ep-ollin-hires" aria-haspopup="dialog">
-          <div class="photo"><img src="/img/ollin-hires-photo.webp" width="1100" height="1100" loading="lazy" decoding="async" alt="Three colleagues talking as they walk through a sunlit glass atrium"></div>
-          <div class="brand-body"><span class="tag">Recruiting intelligence</span><h3>OLLIN:HIRES</h3><p>The recruiter side of OLLIN. A job order becomes a search target, and a recruiter decides at every gate.</p><div class="go"><span class="dom">Human-Led Intelligence</span><span class="more-i">See the story <i aria-hidden="true">+</i></span></div></div>
-        </a>
-        <a class="brand b-n" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog">
-          <div class="photo"><img src="/img/nenemi.webp" width="1100" height="1100" loading="lazy" decoding="async" alt="Five friends laughing around a candlelit dinner table in a warm apartment at night"></div>
-          <div class="brand-body"><span class="tag">ADHD workspace</span><h3>NENEMI</h3><p>Keep your place.</p><div class="go"><span class="dom">mynenemi.com</span><span class="more-i">See the story <i aria-hidden="true">+</i></span></div></div>
-        </a>
-        <a class="brand b-y" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog">
-          <div class="photo"><img src="/img/cuepa-you.webp" width="1024" height="576" loading="lazy" decoding="async" alt="Friends gathered on a backyard patio at dusk as a birthday cake comes out"></div>
-          <div class="brand-body"><span class="tag">AI, one-on-one</span><h3>VAMOS</h3><p>Feel behind on AI? One hour, just you and us. You leave with your own setup.</p><div class="go"><span class="dom">heyvamos.app</span><span class="more-i">See the story <i aria-hidden="true">+</i></span></div></div>
-        </a>
-        <a class="brand b-w wide" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog">
-          <div class="photo"><img src="/img/chicago.webp" width="1168" height="784" loading="lazy" decoding="async" alt="A busy downtown Chicago street at golden hour"></div>
-          <div class="brand-body"><span class="tag">Job search</span><h3>maiz</h3><p>Run your search like a project. Every application, every version of you, in one place.</p><div class="go"><span class="dom">getmaiz.com</span><span class="more-i">See the story <i aria-hidden="true">+</i></span></div></div>
-        </a>
+      <div class="beat b-brands" data-b="6.9,6.93,7.95,8.1"><h3 class="st-head">Our brands</h3>
+        <div class="fl-row">
+          <a class="fl sub" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog" data-b="6.95,7.15,99,99" data-far><img src="/img/ollin-os.webp" alt="" loading="lazy" decoding="async"><span><small>Staffing intelligence</small><b>OLLIN</b></span></a>
+          <a class="fl sub" href="#" data-story="ep-ollin-hires" aria-haspopup="dialog" data-b="7.02,7.22,99,99" data-far><img src="/img/ollin-hires-photo.webp" alt="" loading="lazy" decoding="async"><span><small>Recruiting intelligence</small><b>OLLIN:HIRES</b></span></a>
+          <a class="fl sub" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog" data-b="7.09,7.29,99,99" data-far><img src="/img/nenemi.webp" alt="" loading="lazy" decoding="async"><span><small>ADHD workspace</small><b>NENEMI</b></span></a>
+          <a class="fl sub" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog" data-b="7.16,7.36,99,99" data-far><img src="/img/cuepa-you.webp" alt="" loading="lazy" decoding="async"><span><small>AI, one-on-one</small><b>VAMOS</b></span></a>
+          <a class="fl sub" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog" data-b="7.23,7.43,99,99" data-far><img src="/img/chicago.webp" alt="" loading="lazy" decoding="async"><span><small>Job search</small><b>maiz</b></span></a>
+        </div>
       </div>
-    <div class="xcards" data-float>
-      <article class="xcard" data-variant="status">
-        <div class="xrow"><span class="xdot" aria-hidden="true"></span><span class="xeyebrow">Advisory · Now booking</span></div>
-        <h3>AMPARO</h3>
-        <p>Cybersecurity, privacy, workflows and responsible AI for small businesses. We assess, we protect, we maintain. The same standard our brands are built on, applied to your business.</p>
-        <a class="xlink" href="#contact">Talk to us <span class="arr" aria-hidden="true">→</span></a>
-      </article>
-      <article class="xcard" data-variant="status">
-        <div class="xrow"><span class="xdot" aria-hidden="true"></span><span class="xeyebrow">Reading · Staffing edition</span></div>
-        <h3>The Human Advantage.</h3>
-        <p>What we see coming in 2027 for AI and work. The staffing edition is first; real estate and education follow.</p>
-        <a class="xlink" href="mailto:marcoscuellar@elipangroup.com?subject=The%20Human%20Advantage%20briefing">Ask for the briefing <span class="arr" aria-hidden="true">→</span></a>
-      </article>
+      <div class="beat b-contact" data-b="8.2,8.4,99,99"><a class="st-cta" href="#contact">Contact us <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
-    <p class="more">More in the works now.</p>
   </section>
   </div>
 
@@ -1003,7 +980,7 @@
       if (!current) return; var c = current; current = null;
       swap(c.dlg, c.card, function () { c.dlg.close(); c.card.classList.remove('ep-hide'); }).then(function () { c.card.focus({ preventScroll: true }); });
     }
-    document.querySelectorAll('.brand[data-story], .col[data-story], .col-mid[data-story]').forEach(function (card) {
+    document.querySelectorAll('.brand[data-story], .col[data-story], .col-mid[data-story], .fl[data-story]').forEach(function (card) {
       card.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; if (open(card)) e.preventDefault(); });
     });
     document.querySelectorAll('.ep-dlg').forEach(function (dlg) {
