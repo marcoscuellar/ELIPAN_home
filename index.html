@@ -181,7 +181,7 @@
   .st-big { font-family: var(--font-display); font-weight: 800; font-size: clamp(38px, 6.4vw, 92px); line-height: 1; letter-spacing: -.045em; text-wrap: balance; margin: 0; }
   .st-mid { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; margin: clamp(28px, 4vw, 56px) 0 0; max-width: 18em; }
   .st-sub { margin-top: 20px; font-size: clamp(18px, 2vw, 26px); line-height: 1.4; color: var(--muted); max-width: 30em; text-wrap: balance; }
-  .st-copy { display: grid; gap: 1em; max-width: 34em; font-size: clamp(19px, 2.35vw, 32px); line-height: 1.42; letter-spacing: -.01em; }
+  .st-copy { display: grid; gap: 1em; max-width: 34em; font-size: clamp(19px, 2.35vw, 32px); line-height: 1.36; letter-spacing: -.025em; font-family: var(--font-display); font-weight: 700; color: var(--ink); }
   .st-copy p { margin: 0; }
   .st-cta { display: inline-flex; align-items: center; gap: .3em; font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 8vw, 120px); letter-spacing: -.05em; line-height: 1; color: var(--ink); text-decoration: none; }
   .st-cta .arr { color: var(--sage); transition: translate .25s var(--ease); }
@@ -190,7 +190,7 @@
   .mark { display: none; }
   .ln, .rot { display: block; } .rot i { font-style: normal; } .rot i:not(:last-child) { display: none; }
   /* the story, pinned: one stage, beats layered in the middle, each one driven by scroll */
-  html.scn .story { height: calc(100vh - var(--under, 96px) - var(--gap) + 1230vh); --k: 0; }
+  html.scn .story { height: calc(100vh - var(--under, 96px) - var(--gap) + 1270vh); --k: 0; }
   html.scn .mark { display: block; position: absolute; left: 0; top: calc(var(--at) * 100vh); width: 1px; height: 1px; }
   html.scn .st-stage { position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); display: block; padding: 0; overflow: clip; background: var(--bg); }
   html.scn .beat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(22px, 6vw, 110px); opacity: var(--o, 0); transform: translateY(calc(var(--y, 0) * 1px)); visibility: hidden; will-change: opacity, transform; }
@@ -222,8 +222,8 @@
   @media (max-width: 760px) { html.scn .bb-img { max-height: 26vh; } }
   html.scn .b-brand.live .bb-img { animation: bob 5.5s ease-in-out infinite; }
   @keyframes bob { 50% { translate: 0 -12px; } }
-  html.scn .st-copy { font-size: clamp(16px, min(2.35vw, 3.4vh), 32px); }
-  @media (max-width: 700px) { html.scn .st-copy { font-size: clamp(14px, min(4.6vw, 2.2vh), 19px); gap: .8em; } }
+  html.scn .st-copy { font-size: clamp(20px, min(3.3vw, 4.8vh), 46px); max-width: 26em; }
+  @media (max-width: 700px) { html.scn .st-copy { font-size: clamp(19px, min(6.4vw, 3.3vh), 28px); gap: .9em; } }
   html.scn .b-hww { justify-content: flex-start; align-items: center; padding-top: clamp(28px, 9vh, 96px); transform: none; }
   html.scn .sub { opacity: var(--o, 0); transform: translateY(calc(var(--y, 0) * 1px)); }
   html.scn .wd { opacity: .14; transition: opacity .35s ease, filter .35s ease; }
@@ -632,8 +632,8 @@
   <div class="sheet">
   <!-- 2. The story: one pinned stage. Scroll moves through the beats: the line, the dark, how it started, how we work, contact. -->
   <section class="story" id="why" aria-labelledby="why-h">
-    <span class="mark" id="philosophy" style="--at: 4.5" aria-hidden="true"></span>
-    <span class="mark" id="brands" style="--at: 7.8" aria-hidden="true"></span>
+    <span class="mark" id="philosophy" style="--at: 4.9" aria-hidden="true"></span>
+    <span class="mark" id="brands" style="--at: 8.2" aria-hidden="true"></span>
     <div class="st-stage">
       <div class="beat b-line" data-b="0,.04,1.9,2.05">
         <h2 id="why-h" class="st-big" aria-label="Too much time on systems. Not enough time to enjoy family, friends, clients, life.">
@@ -642,42 +642,46 @@
           <span class="rot sub" data-b=".76,.9,99,99" data-rot=".9,1.75" aria-hidden="true"><span class="rot-in"><i>family.</i><i>friends.</i><i>clients.</i><i>life.</i></span></span>
         </h2>
       </div>
-      <div class="beat b-story" data-b="2.15,2.3,3.8,3.95">
+      <div class="beat b-story" data-b="2.15,2.3,3.1,3.25">
         <p class="eyebrow">That&rsquo;s where ELIPAN started</p>
         <div class="st-copy">
           <p class="sub" data-b="2.25,2.45,99,99">I was the busiest I had ever been in my career. My clients were happy, business was growing, but my days were getting longer, and I was spending less time enjoying life.</p>
           <p class="sub" data-b="2.6,2.8,99,99">I knew there had to be a better way. Then AI came along, and honestly, it was my saving grace. It helped me rethink how I worked and gave me back something I desperately needed: time.</p>
-          <p class="sub" data-b="2.95,3.15,99,99">Having spent 14+ years in staffing helping teams grow and scale, I look at AI through the lens of real people, real workflows, and real careers.</p>
-          <p class="sub" data-b="3.3,3.5,99,99">That&rsquo;s why I started ELIPAN: to build technology that makes work easier and leaves more room for life.</p>
         </div>
       </div>
-      <div class="beat b-hww" data-b="4.1,4.25,7.05,7.2"><h3 class="st-head">How we work</h3></div>
-      <div class="beat b-say" data-b="4.3,4.45,4.85,5" data-far><h4 class="st-big">Research first</h4><p class="st-sub">We start by listening to the people living the problem.</p></div>
-      <div class="beat b-say" data-b="5,5.15,5.55,5.7" data-far><h4 class="st-big">Purposeful design</h4><p class="st-sub">Every feature has to earn its place.</p></div>
-      <div class="beat b-say" data-b="5.7,5.85,6.25,6.4" data-far><h4 class="st-big">Secure by default</h4><p class="st-sub">Your data is protected and only used for what you asked.</p></div>
-      <div class="beat b-say" data-b="6.4,6.55,6.95,7.1" data-far><h4 class="st-big">Human in the middle</h4><p class="st-sub">Keeps our AI honest.</p></div>
-      <div class="beat b-hww" data-b="7.2,7.35,11.35,11.5"><h3 class="st-head">Our brands</h3></div>
-      <div class="beat b-brand" data-b="7.4,7.45,8.05,8.2"><div class="bb">
-        <a class="bb-img sub" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog" aria-label="maiz: see the story" data-b="7.4,7.62,99,99" data-far><img src="/img/chicago.webp" alt="" loading="lazy" decoding="async"></a>
-        <div class="bb-txt sub" data-b="7.5,7.72,99,99"><p class="eyebrow">Job search</p><h4 class="st-big">maiz</h4><p class="bb-p">Run your search like a project. Every application, every version of you, in one place.</p><a class="bb-more" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog">See the story <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="beat b-story" data-b="3.3,3.42,4.2,4.35">
+        <div class="st-copy">
+          <p class="sub" data-b="3.35,3.55,99,99">Having spent 14+ years in staffing helping teams grow and scale, I look at AI through the lens of real people, real workflows, and real careers.</p>
+          <p class="sub" data-b="3.7,3.9,99,99">That&rsquo;s why I started ELIPAN: to build technology that makes work easier and leaves more room for life.</p>
+        </div>
+      </div>
+      <div class="beat b-hww" data-b="4.5,4.65,7.45,7.6"><h3 class="st-head">How we work</h3></div>
+      <div class="beat b-say" data-b="4.7,4.85,5.25,5.4" data-far><h4 class="st-big">Research first</h4><p class="st-sub">We start by listening to the people living the problem.</p></div>
+      <div class="beat b-say" data-b="5.4,5.55,5.95,6.1" data-far><h4 class="st-big">Purposeful design</h4><p class="st-sub">Every feature has to earn its place.</p></div>
+      <div class="beat b-say" data-b="6.1,6.25,6.65,6.8" data-far><h4 class="st-big">Secure by default</h4><p class="st-sub">Your data is protected and only used for what you asked.</p></div>
+      <div class="beat b-say" data-b="6.8,6.95,7.35,7.5" data-far><h4 class="st-big">Human in the middle</h4><p class="st-sub">Keeps our AI honest.</p></div>
+      <div class="beat b-hww" data-b="7.6,7.75,11.75,11.9"><h3 class="st-head">Our brands</h3></div>
+      <div class="beat b-brand" data-b="7.8,7.85,8.45,8.6"><div class="bb">
+        <a class="bb-img sub" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog" aria-label="maiz: see the story" data-b="7.8,8.02,99,99" data-far><img src="/img/chicago.webp" alt="" loading="lazy" decoding="async"></a>
+        <div class="bb-txt sub" data-b="7.9,8.12,99,99"><p class="eyebrow">Job search</p><h4 class="st-big">maiz</h4><p class="bb-p">Run your search like a project. Every application, every version of you, in one place.</p><a class="bb-more" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog">See the story <span class="arr" aria-hidden="true">→</span></a></div>
       </div></div>
-      <div class="beat b-brand" data-b="8.2,8.25,8.85,9"><div class="bb">
-        <a class="bb-img sub" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog" aria-label="VAMOS: see the story" data-b="8.2,8.42,99,99" data-far><img src="/img/cuepa-you.webp" alt="" loading="lazy" decoding="async"></a>
-        <div class="bb-txt sub" data-b="8.3,8.52,99,99"><p class="eyebrow">AI, one-on-one</p><h4 class="st-big">VAMOS</h4><p class="bb-p">Feel behind on AI? One hour, just you and us. You leave with your own setup.</p><a class="bb-more" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog">See the story <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="beat b-brand" data-b="8.6,8.65,9.25,9.4"><div class="bb">
+        <a class="bb-img sub" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog" aria-label="VAMOS: see the story" data-b="8.6,8.82,99,99" data-far><img src="/img/cuepa-you.webp" alt="" loading="lazy" decoding="async"></a>
+        <div class="bb-txt sub" data-b="8.7,8.92,99,99"><p class="eyebrow">AI, one-on-one</p><h4 class="st-big">VAMOS</h4><p class="bb-p">Feel behind on AI? One hour, just you and us. You leave with your own setup.</p><a class="bb-more" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog">See the story <span class="arr" aria-hidden="true">→</span></a></div>
       </div></div>
-      <div class="beat b-brand" data-b="9,9.05,9.65,9.8"><div class="bb">
-        <a class="bb-img sub" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog" aria-label="NENEMI: see the story" data-b="9,9.22,99,99" data-far><img src="/img/nenemi.webp" alt="" loading="lazy" decoding="async"></a>
-        <div class="bb-txt sub" data-b="9.1,9.32,99,99"><p class="eyebrow">ADHD workspace</p><h4 class="st-big">NENEMI</h4><p class="bb-p">Keep your place.</p><a class="bb-more" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog">See the story <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="beat b-brand" data-b="9.4,9.45,10.05,10.2"><div class="bb">
+        <a class="bb-img sub" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog" aria-label="NENEMI: see the story" data-b="9.4,9.62,99,99" data-far><img src="/img/nenemi.webp" alt="" loading="lazy" decoding="async"></a>
+        <div class="bb-txt sub" data-b="9.5,9.72,99,99"><p class="eyebrow">ADHD workspace</p><h4 class="st-big">NENEMI</h4><p class="bb-p">Keep your place.</p><a class="bb-more" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog">See the story <span class="arr" aria-hidden="true">→</span></a></div>
       </div></div>
-      <div class="beat b-brand" data-b="9.8,9.85,10.45,10.6"><div class="bb">
-        <a class="bb-img sub" href="#" data-story="ep-ollin-hires" aria-haspopup="dialog" aria-label="OLLIN:HIRES: see the story" data-b="9.8,10.02,99,99" data-far><img src="/img/ollin-hires-photo.webp" alt="" loading="lazy" decoding="async"></a>
-        <div class="bb-txt sub" data-b="9.9,10.12,99,99"><p class="eyebrow">Recruiting intelligence</p><h4 class="st-big">OLLIN:HIRES</h4><p class="bb-p">The recruiter side of OLLIN. A job order becomes a search target, and a recruiter decides at every gate.</p><a class="bb-more" href="#" data-story="ep-ollin-hires" aria-haspopup="dialog">See the story <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="beat b-brand" data-b="10.2,10.25,10.85,11"><div class="bb">
+        <a class="bb-img sub" href="#" data-story="ep-ollin-hires" aria-haspopup="dialog" aria-label="OLLIN:HIRES: see the story" data-b="10.2,10.42,99,99" data-far><img src="/img/ollin-hires-photo.webp" alt="" loading="lazy" decoding="async"></a>
+        <div class="bb-txt sub" data-b="10.3,10.52,99,99"><p class="eyebrow">Recruiting intelligence</p><h4 class="st-big">OLLIN:HIRES</h4><p class="bb-p">The recruiter side of OLLIN. A job order becomes a search target, and a recruiter decides at every gate.</p><a class="bb-more" href="#" data-story="ep-ollin-hires" aria-haspopup="dialog">See the story <span class="arr" aria-hidden="true">→</span></a></div>
       </div></div>
-      <div class="beat b-brand" data-b="10.6,10.65,11.25,11.4"><div class="bb">
-        <a class="bb-img sub" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog" aria-label="OLLIN: see the story" data-b="10.6,10.82,99,99" data-far><img src="/img/ollin-os.webp" alt="" loading="lazy" decoding="async"></a>
-        <div class="bb-txt sub" data-b="10.7,10.92,99,99"><p class="eyebrow">Staffing intelligence</p><h4 class="st-big">OLLIN</h4><p class="bb-p">We find the signal. You build the relationship. OLLIN GO is built in, and nothing sends without your yes.</p><a class="bb-more" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog">See the story <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="beat b-brand" data-b="11,11.05,11.65,11.8"><div class="bb">
+        <a class="bb-img sub" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog" aria-label="OLLIN: see the story" data-b="11,11.22,99,99" data-far><img src="/img/ollin-os.webp" alt="" loading="lazy" decoding="async"></a>
+        <div class="bb-txt sub" data-b="11.1,11.32,99,99"><p class="eyebrow">Staffing intelligence</p><h4 class="st-big">OLLIN</h4><p class="bb-p">We find the signal. You build the relationship. OLLIN GO is built in, and nothing sends without your yes.</p><a class="bb-more" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog">See the story <span class="arr" aria-hidden="true">→</span></a></div>
       </div></div>
-      <div class="beat b-contact" data-b="11.6,11.8,99,99"><a class="st-cta" href="#contact">Contact us <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="beat b-contact" data-b="12,12.2,99,99"><a class="st-cta" href="#contact">Contact us <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </section>
   </div>
