@@ -113,8 +113,11 @@
   .hero-mark { width: 96px; height: 96px; margin: 0 auto 36px; color: var(--ink); display: block; }
   /* hero photo: full-bleed image under a dark scrim, text in white; the mark's sage core is untouched */
   .frame.hero-photo { position: relative; overflow: hidden; isolation: isolate; background: #0B0F19; box-shadow: none; }
-  .frame.hero-photo .hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-pos, center); }
-  .frame.hero-photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11,15,25,.62) 0%, rgba(11,15,25,.5) 45%, rgba(11,15,25,.78) 100%); }
+  .frame.hero-photo .hero-bg, .frame.hero-photo .hero-ppl { position: absolute; inset: 0; z-index: -4; width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-pos, center); }
+  .frame.hero-photo::before { content: ""; position: absolute; inset: 0; z-index: -3; background: linear-gradient(180deg, rgba(11,15,25,.5) 0%, rgba(11,15,25,.3) 55%, rgba(11,15,25,.5) 100%); }
+  .frame.hero-photo .hero-ppl { z-index: -1; filter: brightness(.94); }
+  .frame.hero-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(11,15,25,0) 48%, rgba(11,15,25,.9) 100%); }
+  .frame.hero-photo { min-height: min(92vh, 900px); display: grid; align-content: end; }
   .frame.hero-photo .hero, .frame.hero-photo .hero-mark { color: #FFFFFF; }
   .frame.hero-photo .hero .eyebrow { color: rgba(255,255,255,.82); }
   .frame.hero-photo .hero .lead { color: rgba(255,255,255,.9); }
@@ -122,7 +125,19 @@
   .frame.hero-photo .btn-quiet:hover { border-color: #FFFFFF; }
   .frame.hero-photo .btn-primary:hover { background: #FFFFFF; color: #111827; }
   /* giant wordmark behind the hero copy */
-  .hero-word { position: absolute; z-index: -1; left: 50%; top: 4%; translate: -50% 0; font-family: var(--font-display); font-weight: 800; font-size: 25vw; line-height: .8; letter-spacing: -.06em; color: #FFFFFF; opacity: .1; white-space: nowrap; pointer-events: none; user-select: none; }
+  .hero-word { position: absolute; z-index: -2; left: 0; right: 0; top: clamp(16px, 3vh, 34px); display: grid; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 21vw; line-height: .8; letter-spacing: -.055em; color: #FFFFFF; white-space: nowrap; pointer-events: none; user-select: none; }
+  .hero-word i { display: block; margin-top: .14em; font-style: normal; font-family: var(--font-mono); font-weight: 500; font-size: max(11px, .07em); line-height: 1; letter-spacing: .62em; margin-right: -.3em; text-align: right; text-transform: uppercase; }
+  /* hero copy sits at the foot of the photo so the wordmark owns the top */
+  .frame.hero-photo .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); column-gap: 48px; align-items: end; text-align: left; }
+  .frame.hero-photo .hero .eyebrow { grid-column: 1 / -1; }
+  .frame.hero-photo .hero h1 { margin-top: 14px; font-size: clamp(40px, 5.4vw, 76px); }
+  .frame.hero-photo .hero .lead { margin: 0; font-size: clamp(16px, 1.4vw, 19px); }
+  .frame.hero-photo .hero .btns { margin-top: 22px; justify-content: flex-start; }
+  @media (max-width: 860px) {
+    .frame.hero-photo .hero { grid-template-columns: minmax(0, 1fr); text-align: center; }
+    .frame.hero-photo .hero .lead { margin: 16px auto 0; } .frame.hero-photo .hero .btns { justify-content: center; }
+    .hero-word { font-size: 23vw; }
+  }
   /* hero scene. Off by default: scene and stage vanish and the hero is a normal panel. */
   .scene, .stage { display: contents; }
   .col, .hero-b2, .col-cap { display: none; }
@@ -131,12 +146,13 @@
   html.scn .stage { display: block; position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); container-type: size; overflow: clip; }
   html.scn .stage > .frame.hero-photo { position: absolute; padding: 0; left: calc(var(--a) * (40% + .4 * var(--g))); right: calc(var(--a) * (40% + .4 * var(--g))); top: calc(var(--a) * 10%); bottom: 0; border-radius: calc(var(--panel-r) + var(--a) * (10px - var(--panel-r))); }
   html.scn .frame.hero-photo::before { opacity: calc(1 - var(--a)); }
-  html.scn .frame.hero-photo .hero { position: absolute; left: 50%; top: 50%; width: calc(100cqw - 2 * clamp(26px, 4.4vw, 64px)); translate: -50% -50%; opacity: calc(1 - var(--a) * 2.4); scale: calc(1 - var(--a) * .08); }
-  html.scn .hero-word { font-size: 25cqw; left: 50%; width: 100cqw; text-align: center; opacity: calc(.1 - var(--a) * .3); top: calc(4% - var(--a) * 12%); }
+  html.scn .frame.hero-photo .hero { position: absolute; left: 50%; bottom: clamp(30px, 6vh, 64px); width: calc(100cqw - 2 * clamp(26px, 4.4vw, 64px)); translate: -50% 0; transform-origin: 50% 100%; opacity: calc(1 - var(--a) * 2.4); scale: calc(1 - var(--a) * .08); }
+  html.scn .hero-word { font-size: 21cqw; left: 50%; right: auto; width: 100cqw; translate: -50% 0; opacity: calc(1 - var(--a) * 2.6); top: calc(clamp(16px, 3vh, 34px) - var(--a) * 6%); }
+  @media (max-width: 860px) { html.scn .hero-word { font-size: 23cqw; } }
+  html.scn .frame.hero-photo .hero-ppl { opacity: calc(1 - var(--a) * 2.2); }
+  html.scn .frame.hero-photo::after { opacity: calc(1 - var(--a)); }
   html.scn .scene.gone .hero { visibility: hidden; }
-  html.scn .hero h1 { font-size: clamp(40px, min(8.4vw, 13vh), 112px); }
-  html.scn .hero-mark { width: min(96px, 11vh); height: min(96px, 11vh); margin-bottom: min(36px, 4vh); }
-  html.scn .hero .lead { margin-top: min(28px, 3vh); } html.scn .hero .btns { margin-top: min(44px, 5vh); }
+  html.scn .frame.hero-photo .hero h1 { font-size: clamp(36px, min(5.4vw, 9vh), 76px); }
   html.scn .hero-b2 { display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: var(--c); }
   html.scn .col { display: block; position: absolute; width: calc((100% - 4 * var(--g)) / 5); border-radius: 10px; overflow: hidden; background: #0B0F19; color: #FFFFFF; text-decoration: none; }
   html.scn .col img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -212,7 +228,6 @@
   /* each sheet is at least one full screen, so it lands whole before the next one starts; the gap after it is a short hold */
   html.pin .sheet { display: grid; grid-template-columns: minmax(0, 1fr); min-height: calc(100vh - var(--under, 96px)); min-height: calc(100dvh - var(--under, 96px)); margin-bottom: 22vh; }
   html.pin .sheet:first-child, html.pin .sheet:last-child { margin-bottom: 0; }
-  html.pin:not(.scn) .frame.hero-photo { display: grid; align-content: center; }
   html.pin .sheet > .row.r-2 > .cell { display: flex; flex-direction: column; justify-content: center; }
   html.pin .sheet::after { content: ""; position: absolute; inset: 0; z-index: 50; border-radius: inherit; background: #0B0F19; opacity: var(--dim, 0); pointer-events: none; will-change: opacity; }
 
@@ -524,7 +539,7 @@
   html.m .tiles5.in .row:first-child .tile:nth-child(2) { animation-delay: .1s; } html.m .tiles5.in .row:first-child .tile:nth-child(3) { animation-delay: .2s; }
   html.m .tiles5.in .row + .row .tile { animation-delay: .3s; } html.m .tiles5.in .row + .row .tile + .tile { animation-delay: .4s; }
   /* hero photo: a slow drift so the page is alive before the first scroll */
-  .frame.hero-photo .hero-bg { animation: drift 28s ease-in-out infinite alternate; transform-origin: 40% 55%; }
+  .frame.hero-photo .hero-bg, .frame.hero-photo .hero-ppl { animation: drift 28s ease-in-out infinite alternate; transform-origin: 40% 55%; }
   @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-1.2%, -1%); } }
   /* word-by-word focus: each word of the line sharpens as you scroll toward it */
   .wbw .wd { opacity: .16; filter: blur(7px); transition: opacity .3s ease, filter .3s ease; }
@@ -578,14 +593,15 @@
   <div class="sheet flow">
   <!-- 1. Hero scene: as you scroll, the hero narrows to the middle column and the other brands slide in beside it -->
   <div class="scene" id="scene"><div class="stage">
-  <section class="frame hero-photo" id="top" aria-label="Introduction"><img class="hero-bg" src="/img/hero-people.webp" width="1448" height="1086" alt="" fetchpriority="high" decoding="async"><img class="hero-b2" src="/img/nenemi.webp" width="1100" height="1100" alt="" loading="lazy" decoding="async"><span class="hero-word" aria-hidden="true">ELIPAN</span><div class="w hero" data-float>
-    <svg class="hero-mark" viewBox="0 0 200 200" role="img" aria-label="ELIPAN mark: five nested hexagons around a sage core"><g fill="none" stroke="currentColor"><polygon class="ring" stroke-width="9" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55"/><polygon class="ring" stroke-width="10.95" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 92) scale(0.822) translate(-100 -100)"/><polygon class="ring" stroke-width="13.98" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 84) scale(0.644) translate(-100 -100)"/><polygon class="ring" stroke-width="19.27" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 76) scale(0.467) translate(-100 -100)"/><polygon class="ring" stroke-width="31.1" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 68) scale(0.289) translate(-100 -100)"/></g><g transform="translate(100 62) scale(0.13) translate(-100 -100)"><polygon class="core" fill="#8FAE8B" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55"/></g></svg>
+  <section class="frame hero-photo" id="top" aria-label="Introduction"><img class="hero-bg" src="/img/hero-walk.webp" width="1672" height="941" alt="" fetchpriority="high" decoding="async"><span class="hero-word" aria-hidden="true">ELIPAN<i>Group</i></span><img class="hero-ppl" src="/img/hero-walk-people.webp" width="1672" height="941" alt="" fetchpriority="high" decoding="async"><img class="hero-b2" src="/img/nenemi.webp" width="1100" height="1100" alt="" loading="lazy" decoding="async"><div class="w hero" data-float>
     <p class="eyebrow">Intelligent design to enhance human life.</p>
     <h1><span class="ln"><span>AI, built around</span></span> <span class="ln"><span>human life.</span></span></h1>
-    <p class="lead">ELIPAN Group builds independent brands that make hard systems simpler.</p>
-    <div class="btns">
-      <a class="btn btn-quiet" href="#brands">Explore our brands <span class="arr down" aria-hidden="true">↓</span></a>
-      <a class="btn btn-primary" href="#contact">Get in touch <span class="arr" aria-hidden="true">→</span></a>
+    <div class="hero-side">
+      <p class="lead">ELIPAN Group builds independent brands that make hard systems simpler.</p>
+      <div class="btns">
+        <a class="btn btn-quiet" href="#brands">Explore our brands <span class="arr down" aria-hidden="true">↓</span></a>
+        <a class="btn btn-primary" href="#contact">Get in touch <span class="arr" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </div>
   <a class="col-cap col-mid" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog" tabindex="-1"><small>ADHD workspace</small><b>NENEMI</b></a></section>
