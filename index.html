@@ -103,6 +103,16 @@
   .hero .lead { margin: 28px auto 0; font-size: clamp(18px, 1.9vw, 22px); line-height: 1.5; color: var(--muted); max-width: 620px; text-wrap: balance; }
   .hero .btns { margin-top: 44px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .hero-mark { width: 96px; height: 96px; margin: 0 auto 36px; color: var(--ink); display: block; }
+  /* hero photo: full-bleed image under a dark scrim, text in white; the mark's sage core is untouched */
+  .frame.hero-photo { position: relative; overflow: hidden; isolation: isolate; background: #0B0F19; box-shadow: none; }
+  .frame.hero-photo .hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-pos, center); }
+  .frame.hero-photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11,15,25,.62) 0%, rgba(11,15,25,.5) 45%, rgba(11,15,25,.78) 100%); }
+  .frame.hero-photo .hero, .frame.hero-photo .hero-mark { color: #FFFFFF; }
+  .frame.hero-photo .hero .eyebrow { color: rgba(255,255,255,.82); }
+  .frame.hero-photo .hero .lead { color: rgba(255,255,255,.9); }
+  .frame.hero-photo .btn-quiet { color: #FFFFFF; border-color: rgba(255,255,255,.45); background: rgba(11,15,25,.25); }
+  .frame.hero-photo .btn-quiet:hover { border-color: #FFFFFF; }
+  .frame.hero-photo .btn-primary:hover { background: #FFFFFF; color: #111827; }
 
   /* sections */
   /* every section is its own big rounded panel, inset from the screen edge (padding on the sides) */
@@ -441,7 +451,7 @@
 
 <main id="main">
   <!-- 1. Hero -->
-  <section class="frame" id="top" aria-label="Introduction"><div class="w hero" data-float>
+  <section class="frame hero-photo" id="top" aria-label="Introduction"><img class="hero-bg" src="/img/hero-people.webp" width="1448" height="1086" alt="" fetchpriority="high" decoding="async"><div class="w hero" data-float>
     <svg class="hero-mark" viewBox="0 0 200 200" role="img" aria-label="ELIPAN mark: five nested hexagons around a sage core"><g fill="none" stroke="currentColor"><polygon class="ring" stroke-width="9" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55"/><polygon class="ring" stroke-width="10.95" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 92) scale(0.822) translate(-100 -100)"/><polygon class="ring" stroke-width="13.98" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 84) scale(0.644) translate(-100 -100)"/><polygon class="ring" stroke-width="19.27" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 76) scale(0.467) translate(-100 -100)"/><polygon class="ring" stroke-width="31.1" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 68) scale(0.289) translate(-100 -100)"/></g><g transform="translate(100 62) scale(0.13) translate(-100 -100)"><polygon class="core" fill="#8FAE8B" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55"/></g></svg>
     <p class="eyebrow">Intelligent design to enhance human life.</p>
     <h1><span class="ln"><span>AI, built around</span></span> <span class="ln"><span>human life.</span></span></h1>
