@@ -144,15 +144,14 @@
   /* hero scene. Off by default: scene and stage vanish and the hero is a normal panel. */
   .scene, .stage { display: contents; }
   .col, .hero-b2, .col-cap { display: none; }
-  html.scn .scene { display: block; height: calc(100vh - var(--under, 96px) - var(--gap) + 240vh); height: calc(100dvh - var(--under, 96px) - var(--gap) + 240vh); --p: 0; --g: clamp(6px, 1vw, 14px);
-    --up: clamp(0, var(--p) / .22, 1); --a: clamp(0, (var(--p) - .22) / .42, 1); --b1: clamp(0, (var(--p) - .46) / .36, 1); --b2: clamp(0, (var(--p) - .36) / .36, 1); --c: clamp(0, (var(--p) - .72) / .18, 1); }
+  html.scn .scene { display: block; height: calc(100vh - var(--under, 96px) - var(--gap) + 190vh); height: calc(100dvh - var(--under, 96px) - var(--gap) + 190vh); --p: 0; --g: clamp(6px, 1vw, 14px);
+    --a: clamp(0, var(--p) / .5, 1); --b1: clamp(0, (var(--p) - .3) / .42, 1); --b2: clamp(0, (var(--p) - .18) / .42, 1); --c: clamp(0, (var(--p) - .66) / .2, 1); }
   html.scn .stage { display: block; position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); container-type: size; overflow: clip; }
   html.scn .stage > .frame.hero-photo { position: absolute; padding: 0; left: calc(var(--a) * (40% + .4 * var(--g))); right: calc(var(--a) * (40% + .4 * var(--g))); top: calc(var(--a) * 10%); bottom: 0; border-radius: calc(var(--panel-r) + var(--a) * (10px - var(--panel-r))); }
   html.scn .frame.hero-photo::before { opacity: calc(1 - var(--a)); }
   html.scn .frame.hero-photo .hero { position: absolute; left: 50%; bottom: clamp(30px, 6vh, 64px); width: calc(100cqw - 2 * clamp(26px, 4.4vw, 64px)); translate: -50% 0; transform-origin: 50% 100%; opacity: calc(1 - var(--a) * 2.4); scale: calc(1 - var(--a) * .08); }
   html.scn .hero-word { font-size: 21cqw; left: 50%; right: auto; width: 100cqw; translate: -50% 0; opacity: calc(1 - var(--a) * 2.6); top: calc(40cqh - 10cqw - var(--a) * 6%); }
-  @media (max-width: 860px) { html.scn .hero-word { font-size: 23cqw; --t0: clamp(16px, 3vh, 34px); top: calc(var(--t0) + var(--up) * (40cqh - 10cqw - var(--t0)) - var(--a) * 6%); } .hero-word { top: clamp(16px, 3vh, 34px); } }
-  html.scn .frame.hero-photo .hero-ppl { opacity: calc(1 - var(--up)); }
+  @media (max-width: 860px) { html.scn .hero-word { font-size: 23cqw; top: calc(clamp(16px, 3vh, 34px) - var(--a) * 6%); } .hero-word { top: clamp(16px, 3vh, 34px); } }
   html.scn .frame.hero-photo::after { opacity: calc(1 - var(--a)); }
   html.scn .scene.gone .hero { visibility: hidden; }
   html.scn .frame.hero-photo .hero h1 { font-size: clamp(36px, min(5.4vw, 9vh), 76px); }
@@ -800,7 +799,7 @@
         if (scene.__p !== sp) {
           scene.__p = sp; scene.style.setProperty('--p', sp);
           var done = sp > .84; if (scene.__done !== done) { scene.__done = done; scene.classList.toggle('done', done); scene.querySelectorAll('.col, .col-mid').forEach(function (c) { c.tabIndex = done ? 0 : -1; }); }
-          scene.classList.toggle('gone', sp > .42);
+          scene.classList.toggle('gone', sp > .25);
         }
       }
       if (story) {
