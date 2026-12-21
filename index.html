@@ -152,6 +152,47 @@
   html.scn .col { pointer-events: none; }
   html.scn .col:focus-visible, html.scn .col-mid:focus-visible { outline: 2px solid #FFFFFF; outline-offset: -4px; }
   .col.ep-hide { visibility: hidden; }
+  html.pin .sheet.flow { position: relative; top: auto; margin-bottom: 0; }
+  html.pin .sheet.flow::after { display: none; }
+  /* the story. Default (no JS / reduced motion): a dark panel with every beat stacked and readable. */
+  .story { position: relative; }
+  .st-stage { background: #0B0F19; color: #FFFFFF; border-radius: var(--panel-r); padding: clamp(40px, 7vw, 96px) clamp(26px, 5vw, 80px); display: grid; gap: clamp(56px, 9vw, 120px); }
+  .st-stage .eyebrow { color: #7DD3C8; margin-bottom: 18px; }
+  .st-big { font-family: var(--font-display); font-weight: 800; font-size: clamp(38px, 6.4vw, 92px); line-height: 1; letter-spacing: -.045em; text-wrap: balance; margin: 0; }
+  .st-mid { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; margin: clamp(28px, 4vw, 56px) 0 0; max-width: 18em; }
+  .st-sub { margin-top: 20px; font-size: clamp(18px, 2vw, 26px); line-height: 1.4; color: rgba(255,255,255,.78); max-width: 30em; text-wrap: balance; }
+  .st-copy { display: grid; gap: 1em; max-width: 34em; font-size: clamp(19px, 2.35vw, 32px); line-height: 1.42; letter-spacing: -.01em; }
+  .st-copy p { margin: 0; }
+  .st-steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 32px); max-width: 980px; }
+  .st-steps li { display: grid; justify-items: start; gap: 8px; font-size: clamp(16px, 1.7vw, 22px); }
+  .st-steps small { color: rgba(255,255,255,.7); font-size: clamp(13px, 1.2vw, 16px); line-height: 1.35; }
+  .st-steps .node { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); color: #FFFFFF; font-family: var(--font-mono); font-size: 14px; animation: none; box-shadow: none; }
+  .st-cta { display: inline-flex; align-items: center; gap: .3em; font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 8vw, 120px); letter-spacing: -.05em; line-height: 1; color: #FFFFFF; text-decoration: none; }
+  .st-cta .arr { color: var(--sage); transition: translate .25s var(--ease); }
+  .st-cta:hover .arr { translate: .12em 0; }
+  .st-cta:focus-visible { outline: 3px solid var(--sage); outline-offset: 10px; border-radius: 10px; }
+  @media (max-width: 640px) { .st-steps { grid-template-columns: 1fr 1fr; row-gap: 26px; } }
+  .mark { display: none; }
+  /* the story, pinned: one stage, beats layered in the middle, each one driven by scroll */
+  html.scn .story { height: calc(100vh - var(--under, 96px) - var(--gap) + 780vh); --k: 0; }
+  html.scn .mark { display: block; position: absolute; left: 0; top: calc(var(--at) * 100vh); width: 1px; height: 1px; }
+  html.scn .st-stage { position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); display: block; padding: 0; overflow: clip; background: color-mix(in srgb, #0B0F19 calc(var(--k) * 100%), var(--bg)); }
+  html.scn .beat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(22px, 6vw, 110px); opacity: var(--o, 0); transform: translateY(calc(var(--y, 0) * 1px)); visibility: hidden; will-change: opacity, transform; }
+  html.scn .beat.live { visibility: visible; }
+  html.scn .b-line { color: var(--ink); align-items: center; text-align: center; }
+  html.scn .b-line .st-big { max-width: 12em; }
+  html.scn .b-say, html.scn .b-contact { align-items: center; text-align: center; }
+  html.scn .b-say .st-big { font-size: clamp(44px, 8.6vw, 128px); }
+  html.scn .sub { opacity: var(--o, 0); transform: translateY(calc(var(--y, 0) * 1px)); }
+  html.scn .wd { opacity: .14; transition: opacity .35s ease, filter .35s ease; }
+  html.scn .b-line .wd { filter: blur(8px); }
+  html.scn .wd.on { opacity: 1; filter: none; }
+  html.scn .st-steps li { opacity: .32; transition: opacity .35s ease; }
+  html.scn .st-steps li.on { opacity: 1; }
+  html.scn .st-steps .node { transition: background-color .35s ease, color .35s ease, scale .35s cubic-bezier(.2,.7,.2,1); }
+  html.scn .st-steps li.on .node { background: var(--sage); color: var(--on-sage); scale: 1.1; }
+  html.scn .b-contact.live .st-cta { animation: hover-air 4.5s ease-in-out infinite; }
+  @keyframes hover-air { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
   @media (max-width: 760px) {
     html.scn .col-cap { padding: 10px 6px; align-items: center; }
     html.scn .col-cap small { display: none; }
@@ -529,7 +570,7 @@
 </header>
 
 <main id="main">
-  <div class="sheet">
+  <div class="sheet flow">
   <!-- 1. Hero scene: as you scroll, the hero narrows to the middle column and the other brands slide in beside it -->
   <div class="scene" id="scene"><div class="stage">
   <section class="frame hero-photo" id="top" aria-label="Introduction"><img class="hero-bg" src="/img/hero-people.webp" width="1448" height="1086" alt="" fetchpriority="high" decoding="async"><img class="hero-b2" src="/img/nenemi.webp" width="1100" height="1100" alt="" loading="lazy" decoding="async"><span class="hero-word" aria-hidden="true">ELIPAN</span><div class="w hero" data-float>
@@ -551,32 +592,38 @@
   </div>
 
   <div class="sheet">
-  <!-- 2. Why we exist + CHIMAL, side by side -->
-  <div class="row r-2">
-    <section class="cell why-cell" id="why" aria-labelledby="why-h" data-float>
-      <p class="eyebrow">Why we exist</p>
-      <h2 id="why-h" class="cell-h">Too much time on systems. Not enough left for life.</h2>
-      <p class="why-start">That&rsquo;s where ELIPAN started.</p>
-      <div class="why-copy">
-        <p><b>It started with the work.</b> I spent 14+ years in staffing, and I learned and built everything from that seat. So I see AI through process, workflow, hiring and the people doing the job.</p>
-        <p>OLLIN came from the staffing desk. NENEMI came from having ADHD and needing support that none of the tools I tried really gave me.</p>
-        <p>Both came the same way: start with the work, understand the people doing it, and build from there. ELIPAN is the answer we keep building. Each brand makes one of those systems easier.</p>
+  <!-- 2. The story: one pinned stage. Scroll moves through the beats: the line, the dark, how it started, CHIMAL, how we work, contact. -->
+  <section class="story" id="why" aria-labelledby="why-h">
+    <span class="mark" id="philosophy" style="--at: 4.3" aria-hidden="true"></span>
+    <div class="st-stage">
+      <div class="beat b-line" data-b="-9,-9,.45,.6">
+        <h2 id="why-h" class="st-big" data-words="-.5,.1">Too much time on systems. Not enough time to enjoy life.</h2>
       </div>
-    </section>
-    <section class="cell" aria-labelledby="chimal-h" data-float>
-      <p class="eyebrow">CHIMAL · Our promise to you</p>
-      <h2 id="chimal-h" class="cell-h">From the get-go, nothing ships until it survives its own audit.</h2>
-      <div class="pipe" role="img" aria-label="Diagram: every draft moves through four checks in order: Protect, Challenge, Verify, then Human in the Middle, before anything is sent.">
-        <div class="pipe-track"><span class="pipe-dot"></span></div>
-        <ol class="pipe-steps">
-          <li style="--i:0"><span class="node">1</span><b>Protect</b><small>Cites its source</small></li>
-          <li style="--i:1"><span class="node">2</span><b>Challenge</b><small>A second AI tries to break it</small></li>
-          <li style="--i:2"><span class="node">3</span><b>Verify</b><small>Checked line by line</small></li>
-          <li style="--i:3"><span class="node">4</span><b>Human</b><small>A person decides</small></li>
+      <div class="beat b-story" data-b=".7,.85,2.35,2.5">
+        <p class="eyebrow">That&rsquo;s where ELIPAN started</p>
+        <div class="st-copy" data-words=".8,2.1">
+          <p>It started with the work. I spent 14+ years in staffing, and I learned and built everything from that seat. So I see AI through process, workflow, hiring and the people doing the job.</p>
+          <p>OLLIN came from the staffing desk. NENEMI came from having ADHD and needing support that none of the tools I tried really gave me.</p>
+          <p>Both came the same way: start with the work, understand the people doing it, and build from there. ELIPAN is the answer we keep building.</p>
+        </div>
+      </div>
+      <div class="beat b-chimal" data-b="2.75,2.9,3.95,4.1">
+        <p class="eyebrow">CHIMAL · Our promise to you</p>
+        <ol class="st-steps" data-steps="2.9,3.4" aria-label="Every draft moves through four checks in order: Protect, Challenge, Verify, then a human decides.">
+          <li><span class="node">1</span><b>Protect</b><small>Cites its source</small></li>
+          <li><span class="node">2</span><b>Challenge</b><small>A second AI tries to break it</small></li>
+          <li><span class="node">3</span><b>Verify</b><small>Checked line by line</small></li>
+          <li><span class="node">4</span><b>Human</b><small>A person decides</small></li>
         </ol>
+        <h3 class="st-mid sub" data-b="3.4,3.6,3.95,4.1">From the get-go, nothing ships until it survives its own audit.</h3>
       </div>
-    </section>
-  </div>
+      <div class="beat b-say" data-b="4.2,4.35,4.75,4.9" data-far><p class="eyebrow">How we work · 01</p><h3 class="st-big">Research first</h3><p class="st-sub">We start by listening to the people living the problem.</p></div>
+      <div class="beat b-say" data-b="4.9,5.05,5.45,5.6" data-far><p class="eyebrow">How we work · 02</p><h3 class="st-big">Purposeful design</h3><p class="st-sub">Every feature has to earn its place.</p></div>
+      <div class="beat b-say" data-b="5.6,5.75,6.15,6.3" data-far><p class="eyebrow">How we work · 03</p><h3 class="st-big">Secure by default</h3><p class="st-sub">Your data is protected and only used for what you asked.</p></div>
+      <div class="beat b-say" data-b="6.3,6.45,6.85,7" data-far><p class="eyebrow">How we work · 04</p><h3 class="st-big">Human in the middle</h3><p class="st-sub">Keeps our AI honest.</p></div>
+      <div class="beat b-contact" data-b="7.1,7.3,99,99"><a class="st-cta" href="#contact">Contact us <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
   </div>
 
   <div class="sheet">
@@ -624,53 +671,6 @@
       </article>
     </div>
     <p class="more">More in the works now.</p>
-  </section>
-  </div>
-
-  <div class="sheet">
-  <!-- 4. How we work: three panels, the middle one black -->
-  <section class="section" id="philosophy" aria-labelledby="philo-h">
-    <div class="section-heading" data-float>
-      <span class="sec-rule"><span>02</span><span>How we work</span></span>
-      <h2 id="philo-h">Intelligence behind the work. People at the center.</h2>
-      <p>We map the real workstreams and workflows people deal with every day. Then every design decision has to pass one test: will this actually make a difference in their lives? If not, it doesn&rsquo;t ship.</p>
-    </div>
-    <div class="tiles5" data-float>
-    <div class="row r-3">
-      <article class="cell tile">
-        <span class="tile-n">01</span>
-        <h3>Research first</h3>
-        <p>We start by listening to the people living the problem.</p>
-        <div class="bars" aria-hidden="true"><i style="--h:38%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:70%"></i><i style="--h:92%"></i></div>
-      </article>
-      <article class="cell tile night">
-        <span class="tile-n">02</span>
-        <h3>Purposeful design</h3>
-        <p>Every feature has to earn its place.</p>
-        <div class="orbit" aria-hidden="true"><span></span><span></span><span></span></div>
-      </article>
-      <article class="cell tile">
-        <span class="tile-n">03</span>
-        <h3>Secure by default</h3>
-        <p>Your data is protected and only used for what you asked.</p>
-        <svg class="lock" viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="52" width="76" height="58" rx="14" fill="var(--sage-tint)"/><path d="M40 52V38a20 20 0 0 1 40 0v14" fill="none" stroke="var(--sage)" stroke-width="10" stroke-linecap="round"/><circle cx="60" cy="78" r="8" fill="var(--sage)"/><rect x="56" y="80" width="8" height="16" rx="4" fill="var(--sage)"/></svg>
-      </article>
-    </div>
-    <div class="row r-2">
-      <article class="cell tile night">
-        <span class="tile-n">04</span>
-        <h3>Honest AI</h3>
-        <p>It checks its own work and would rather leave a gap than make something up.</p>
-        <ul class="facts" aria-hidden="true"><li class="ok">Sourced</li><li class="ok">Checked</li><li class="gap">Unable to verify</li></ul>
-      </article>
-      <article class="cell tile">
-        <span class="tile-n">05</span>
-        <h3>People decide</h3>
-        <p>AI drafts and suggests. You make the call.</p>
-        <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 120 120" role="img" aria-label="Four of four checks passed"><circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring-fg" cx="60" cy="60" r="50"/></svg><span class="ring-t"><b>4/4</b>checks</span></div>
-      </article>
-    </div>
-    </div>
   </section>
   </div>
 
@@ -751,15 +751,22 @@
     if (!sheets.length || !(window.CSS && CSS.supports('position', 'sticky'))) return;
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, tick = false;
     root.classList.add('pin'); pinned = true;
-    var wline = !calm && document.getElementById('why-h'), words = [];
-    if (wline) {
-      var txt = wline.textContent.trim(); wline.setAttribute('aria-label', txt); wline.textContent = ''; wline.classList.add('wbw');
-      txt.split(/\s+/).forEach(function (w, i) { if (i) wline.appendChild(document.createTextNode(' ')); var sp = document.createElement('span'); sp.className = 'wd'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = w; wline.appendChild(sp); words.push(sp); });
-    }
     var scene = !calm && CSS.supports('container-type', 'size') && document.getElementById('scene'), stage = scene && scene.querySelector('.stage');
     if (scene) root.classList.add('scn');
-    var pipe = !calm && document.querySelector('.pipe'), pipeSteps = [], pipeNext = null;
-    if (pipe) { pipeNext = sheets[sheets.indexOf(pipe.closest('.sheet')) + 1]; if (pipeNext) { pipe.classList.add('scrub'); pipeSteps = Array.prototype.slice.call(pipe.querySelectorAll('.pipe-steps li')); } else pipe = null; }
+    var story = scene && document.querySelector('.story'), stStage = story && story.querySelector('.st-stage'), beats = [], wordSets = [], steps = null;
+    if (story) {
+      beats = Array.prototype.slice.call(story.querySelectorAll('[data-b]'));
+      beats.forEach(function (bt) { bt.__w = bt.getAttribute('data-b').split(',').map(Number); bt.__far = bt.hasAttribute('data-far') ? 140 : 44; });
+      story.querySelectorAll('[data-words]').forEach(function (el) {
+        var r = el.getAttribute('data-words').split(',').map(Number), set = { a: r[0], b: r[1], w: [], n: -1 };
+        (el.children.length ? Array.prototype.slice.call(el.children) : [el]).forEach(function (blk) {
+          var txt = blk.textContent.trim(); blk.setAttribute('aria-label', txt); if (blk.tagName === 'P') blk.setAttribute('role', 'paragraph'); blk.textContent = '';
+          txt.split(/\s+/).forEach(function (w, i) { if (i) blk.appendChild(document.createTextNode(' ')); var sp = document.createElement('span'); sp.className = 'wd'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = w; blk.appendChild(sp); set.w.push(sp); });
+        });
+        wordSets.push(set);
+      });
+      var so = story.querySelector('[data-steps]'); if (so) { var sr = so.getAttribute('data-steps').split(',').map(Number); steps = { a: sr[0], b: sr[1], li: Array.prototype.slice.call(so.children) }; }
+    }
     function measure() { root.style.setProperty('--under', (navEl.offsetHeight + 24) + 'px'); sheets.forEach(function (sh) { sh.style.setProperty('--h', sh.offsetHeight + 'px'); }); }
     // where a sheet sits in the page when nothing is pinned
     function naturalTop(sh) {
@@ -772,7 +779,7 @@
       tick = false;
       if (!calm) sheets.forEach(function (sh, i) {
         var next = sheets[i + 1], d = 0;
-        if (next) d = Math.max(0, Math.min(1, (innerHeight - next.getBoundingClientRect().top) / (innerHeight * .9))) * .45;
+        if (next && !sh.classList.contains('flow')) d = Math.max(0, Math.min(1, (innerHeight - next.getBoundingClientRect().top) / (innerHeight * .9))) * .45;
         d = d.toFixed(3); if (sh.__d !== d) { sh.__d = d; sh.style.setProperty('--dim', d); }
       });
       if (scene) {
@@ -784,18 +791,19 @@
           scene.classList.toggle('gone', sp > .25);
         }
       }
-      if (wline) {
-        var at = placeOf(wline) - scrollY, lp = (innerHeight * .88 - at) / (innerHeight * .4), n = Math.round(Math.max(0, Math.min(1, lp)) * words.length);
-        if (wline.__n !== n) { wline.__n = n; words.forEach(function (sp, i) { sp.classList.toggle('on', i < n); }); }
-      }
-      if (pipe) {
-        var from = placeOf(pipe) - innerHeight * .8, to = naturalTop(pipeNext) - innerHeight; if (to < from + 200) to = from + 200;
-        var pr = Math.max(0, Math.min(1, (scrollY - from) / (to - from)));
-        pipe.style.setProperty('--p', pr.toFixed(3));
-        pipeSteps.forEach(function (li, i) { li.classList.toggle('on', pr >= [.1, .37, .64, .9][i]); });
+      if (story) {
+        var t = (parseFloat(getComputedStyle(stStage).top) - story.getBoundingClientRect().top) / innerHeight;
+        story.style.setProperty('--k', Math.max(0, Math.min(1, (t - .45) / .25)).toFixed(3));
+        beats.forEach(function (bt) {
+          var w = bt.__w, o = t < w[0] ? 0 : t < w[1] ? (t - w[0]) / (w[1] - w[0]) : t <= w[2] ? 1 : t < w[3] ? 1 - (t - w[2]) / (w[3] - w[2]) : 0;
+          var y = (t < w[1] ? 1 - o : t > w[2] ? o - 1 : 0) * bt.__far; o = o.toFixed(3);
+          if (bt.__o !== o) { bt.__o = o; bt.style.setProperty('--o', o); bt.style.setProperty('--y', y.toFixed(1)); bt.classList.toggle('live', o > 0); }
+        });
+        wordSets.forEach(function (ws) { var n = Math.round(Math.max(0, Math.min(1, (t - ws.a) / (ws.b - ws.a))) * ws.w.length); if (ws.n !== n) { ws.n = n; ws.w.forEach(function (sp, i) { sp.classList.toggle('on', i < n); }); } });
+        if (steps) { var sn = Math.max(0, Math.min(1, (t - steps.a) / (steps.b - steps.a))); steps.li.forEach(function (li, i) { li.classList.toggle('on', sn >= [.08, .36, .64, .92][i]); }); }
       }
       var line = scrollY + innerHeight * .45, cur = '';
-      ['brands', 'philosophy', 'founder'].forEach(function (id) { var el = document.getElementById(id); if (el && placeOf(el) <= line) cur = id; });
+      ['philosophy', 'brands', 'founder'].forEach(function (id) { var el = document.getElementById(id); if (el && placeOf(el) <= line) cur = id; });
       var contact = document.getElementById('contact'); if (contact && placeOf(contact) <= line) cur = '';
       document.querySelectorAll('.links a.l').forEach(function (a) { a.setAttribute('aria-current', cur && a.getAttribute('href') === '#' + cur ? 'true' : 'false'); });
     }
