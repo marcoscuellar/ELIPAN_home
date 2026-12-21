@@ -84,6 +84,14 @@
   .links a.l:hover, .links a.l[aria-current="true"] { color: var(--ink); }
   .links a.l[aria-current="true"]::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sage); margin-left: 8px; }
   @media (max-width: 760px) { .links a.l { display: none; } }
+  /* floating nav: the bar is a pill that sits over the page, the page scrolls past behind it */
+  header.nav { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; pointer-events: none; padding-top: 12px; }
+  header.nav.solid { box-shadow: none; }
+  header.nav .nav-in { pointer-events: auto; height: 60px; max-width: 1000px; margin: 0 auto; padding: 0 8px 0 22px; border-radius: 999px; border: 1px solid transparent; transition: background-color .3s ease, border-color .3s ease; }
+  /* clear at the very top, a frosted pill once you scroll */
+  header.nav.solid .nav-in { border-color: var(--line); background: color-mix(in srgb, var(--card) 84%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  header.nav .btn { border-radius: 999px; }
+  @media (max-width: 600px) { header.nav .nav-in { height: 56px; padding: 0 4px 0 10px; gap: 8px; } header.nav .logo { gap: 8px; } header.nav .wm-g { letter-spacing: .3em; } header.nav .btn { padding: 0 16px; min-height: 44px; } }
 
   /* buttons */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 26px; border-radius: var(--r-md); font-family: var(--font-body); font-weight: 700; font-size: 16px; line-height: 1; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease; }
@@ -113,6 +121,42 @@
   .frame.hero-photo .btn-quiet { color: #FFFFFF; border-color: rgba(255,255,255,.45); background: rgba(11,15,25,.25); }
   .frame.hero-photo .btn-quiet:hover { border-color: #FFFFFF; }
   .frame.hero-photo .btn-primary:hover { background: #FFFFFF; color: #111827; }
+  /* giant wordmark behind the hero copy */
+  .hero-word { position: absolute; z-index: -1; left: 50%; top: 4%; translate: -50% 0; font-family: var(--font-display); font-weight: 800; font-size: 25vw; line-height: .8; letter-spacing: -.06em; color: #FFFFFF; opacity: .1; white-space: nowrap; pointer-events: none; user-select: none; }
+  /* hero scene. Off by default: scene and stage vanish and the hero is a normal panel. */
+  .scene, .stage { display: contents; }
+  .col, .hero-b2, .col-cap { display: none; }
+  html.scn .scene { display: block; height: calc(100vh - var(--under, 96px) - var(--gap) + 190vh); height: calc(100dvh - var(--under, 96px) - var(--gap) + 190vh); --p: 0; --g: clamp(6px, 1vw, 14px);
+    --a: clamp(0, var(--p) / .5, 1); --b1: clamp(0, (var(--p) - .3) / .42, 1); --b2: clamp(0, (var(--p) - .18) / .42, 1); --c: clamp(0, (var(--p) - .66) / .2, 1); }
+  html.scn .stage { display: block; position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); container-type: size; overflow: clip; }
+  html.scn .stage > .frame.hero-photo { position: absolute; padding: 0; left: calc(var(--a) * (40% + .4 * var(--g))); right: calc(var(--a) * (40% + .4 * var(--g))); top: calc(var(--a) * 10%); bottom: 0; border-radius: calc(var(--panel-r) + var(--a) * (10px - var(--panel-r))); }
+  html.scn .frame.hero-photo::before { opacity: calc(1 - var(--a)); }
+  html.scn .frame.hero-photo .hero { position: absolute; left: 50%; top: 50%; width: calc(100cqw - 2 * clamp(26px, 4.4vw, 64px)); translate: -50% -50%; opacity: calc(1 - var(--a) * 2.4); scale: calc(1 - var(--a) * .08); }
+  html.scn .hero-word { font-size: 25cqw; left: 50%; width: 100cqw; text-align: center; opacity: calc(.1 - var(--a) * .3); top: calc(4% - var(--a) * 12%); }
+  html.scn .scene.gone .hero { visibility: hidden; }
+  html.scn .hero h1 { font-size: clamp(40px, min(8.4vw, 13vh), 112px); }
+  html.scn .hero-mark { width: min(96px, 11vh); height: min(96px, 11vh); margin-bottom: min(36px, 4vh); }
+  html.scn .hero .lead { margin-top: min(28px, 3vh); } html.scn .hero .btns { margin-top: min(44px, 5vh); }
+  html.scn .hero-b2 { display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: var(--c); }
+  html.scn .col { display: block; position: absolute; width: calc((100% - 4 * var(--g)) / 5); border-radius: 10px; overflow: hidden; background: #0B0F19; color: #FFFFFF; text-decoration: none; }
+  html.scn .col img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  html.scn .col.c1 { left: 0; top: 5%; bottom: 5%; transform: translateX(calc((1 - var(--b1)) * -60cqw)); }
+  html.scn .col.c2 { left: calc(20% + .2 * var(--g)); top: 0; bottom: 10%; transform: translateX(calc((1 - var(--b2)) * -60cqw)); }
+  html.scn .col.c4 { left: calc(60% + .6 * var(--g)); top: 0; bottom: 10%; transform: translateX(calc((1 - var(--b2)) * 60cqw)); }
+  html.scn .col.c5 { left: calc(80% + .8 * var(--g)); top: 5%; bottom: 5%; transform: translateX(calc((1 - var(--b1)) * 60cqw)); }
+  html.scn .col.c2 img { object-position: 42% center; } html.scn .col.c1 img { object-position: 40% center; }
+  html.scn .col-cap { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; position: absolute; inset: 0; padding: clamp(12px, 1.6vw, 24px); color: #FFFFFF; text-decoration: none; opacity: var(--c); pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.82) 100%); }
+  html.scn .col-cap small { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .82; }
+  html.scn .col-cap b { font-family: var(--font-display); font-weight: 800; font-size: clamp(20px, 2.1vw, 32px); letter-spacing: -.02em; line-height: 1.05; }
+  html.scn .scene.done .col-mid, html.scn .scene.done .col { pointer-events: auto; }
+  html.scn .col { pointer-events: none; }
+  html.scn .col:focus-visible, html.scn .col-mid:focus-visible { outline: 2px solid #FFFFFF; outline-offset: -4px; }
+  .col.ep-hide { visibility: hidden; }
+  @media (max-width: 760px) {
+    html.scn .col-cap { padding: 10px 6px; align-items: center; }
+    html.scn .col-cap small { display: none; }
+    html.scn .col-cap b { writing-mode: vertical-rl; rotate: 180deg; font-size: 17px; white-space: nowrap; }
+  }
   /* cover reveal: every section is a sheet. Each one pins (by its top if it fits the screen, by its bottom if it is taller)
      and the next sheet slides up over it. Without JavaScript the sheets vanish and the page is a plain grid. */
   .sheet { display: contents; }
@@ -122,7 +166,7 @@
   /* each sheet is at least one full screen, so it lands whole before the next one starts; the gap after it is a short hold */
   html.pin .sheet { display: grid; grid-template-columns: minmax(0, 1fr); min-height: calc(100vh - var(--under, 96px)); min-height: calc(100dvh - var(--under, 96px)); margin-bottom: 22vh; }
   html.pin .sheet:first-child, html.pin .sheet:last-child { margin-bottom: 0; }
-  html.pin .sheet > .frame.hero-photo { display: grid; align-content: center; }
+  html.pin:not(.scn) .frame.hero-photo { display: grid; align-content: center; }
   html.pin .sheet > .row.r-2 > .cell { display: flex; flex-direction: column; justify-content: center; }
   html.pin .sheet::after { content: ""; position: absolute; inset: 0; z-index: 50; border-radius: inherit; background: #0B0F19; opacity: var(--dim, 0); pointer-events: none; will-change: opacity; }
 
@@ -436,6 +480,10 @@
   /* hero photo: a slow drift so the page is alive before the first scroll */
   .frame.hero-photo .hero-bg { animation: drift 28s ease-in-out infinite alternate; transform-origin: 40% 55%; }
   @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-1.2%, -1%); } }
+  /* word-by-word focus: each word of the line sharpens as you scroll toward it */
+  .wbw .wd { opacity: .16; filter: blur(7px); transition: opacity .3s ease, filter .3s ease; }
+  .wbw .wd.on { opacity: 1; filter: none; }
+  html.m [data-float].in > h2.wbw { animation-name: rise; }
   /* CHIMAL: when the page is pinned, the four checks light up as you scroll, in order, and stay lit */
   .pipe.scrub .pipe-dot { animation: none; opacity: 1; left: calc(var(--p, 0) * (100% - 12px)); }
   .pipe.scrub .node { animation: none; transition: background-color .35s ease, color .35s ease, scale .35s cubic-bezier(.2,.7,.2,1); }
@@ -482,8 +530,9 @@
 
 <main id="main">
   <div class="sheet">
-  <!-- 1. Hero -->
-  <section class="frame hero-photo" id="top" aria-label="Introduction"><img class="hero-bg" src="/img/hero-people.webp" width="1448" height="1086" alt="" fetchpriority="high" decoding="async"><div class="w hero" data-float>
+  <!-- 1. Hero scene: as you scroll, the hero narrows to the middle column and the other brands slide in beside it -->
+  <div class="scene" id="scene"><div class="stage">
+  <section class="frame hero-photo" id="top" aria-label="Introduction"><img class="hero-bg" src="/img/hero-people.webp" width="1448" height="1086" alt="" fetchpriority="high" decoding="async"><img class="hero-b2" src="/img/nenemi.webp" width="1100" height="1100" alt="" loading="lazy" decoding="async"><span class="hero-word" aria-hidden="true">ELIPAN</span><div class="w hero" data-float>
     <svg class="hero-mark" viewBox="0 0 200 200" role="img" aria-label="ELIPAN mark: five nested hexagons around a sage core"><g fill="none" stroke="currentColor"><polygon class="ring" stroke-width="9" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55"/><polygon class="ring" stroke-width="10.95" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 92) scale(0.822) translate(-100 -100)"/><polygon class="ring" stroke-width="13.98" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 84) scale(0.644) translate(-100 -100)"/><polygon class="ring" stroke-width="19.27" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 76) scale(0.467) translate(-100 -100)"/><polygon class="ring" stroke-width="31.1" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 68) scale(0.289) translate(-100 -100)"/></g><g transform="translate(100 62) scale(0.13) translate(-100 -100)"><polygon class="core" fill="#8FAE8B" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55"/></g></svg>
     <p class="eyebrow">Intelligent design to enhance human life.</p>
     <h1><span class="ln"><span>AI, built around</span></span> <span class="ln"><span>human life.</span></span></h1>
@@ -492,7 +541,13 @@
       <a class="btn btn-quiet" href="#brands">Explore our brands <span class="arr down" aria-hidden="true">↓</span></a>
       <a class="btn btn-primary" href="#contact">Get in touch <span class="arr" aria-hidden="true">→</span></a>
     </div>
-  </div></section>
+  </div>
+  <a class="col-cap col-mid" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog" tabindex="-1"><small>ADHD workspace</small><b>NENEMI</b></a></section>
+  <a class="col c1" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog" tabindex="-1"><img src="/img/ollin-os.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Staffing intelligence</small><b>OLLIN</b></span></a>
+  <a class="col c2" href="#" data-story="ep-ollin-hires" aria-haspopup="dialog" tabindex="-1"><img src="/img/ollin-hires-photo.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Recruiting intelligence</small><b>OLLIN:HIRES</b></span></a>
+  <a class="col c4" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog" tabindex="-1"><img src="/img/cuepa-you.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>AI, one-on-one</small><b>VAMOS</b></span></a>
+  <a class="col c5" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog" tabindex="-1"><img src="/img/chicago.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Job search</small><b>maiz</b></span></a>
+  </div></div>
   </div>
 
   <div class="sheet">
@@ -696,6 +751,13 @@
     if (!sheets.length || !(window.CSS && CSS.supports('position', 'sticky'))) return;
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, tick = false;
     root.classList.add('pin'); pinned = true;
+    var wline = !calm && document.getElementById('why-h'), words = [];
+    if (wline) {
+      var txt = wline.textContent.trim(); wline.setAttribute('aria-label', txt); wline.textContent = ''; wline.classList.add('wbw');
+      txt.split(/\s+/).forEach(function (w, i) { if (i) wline.appendChild(document.createTextNode(' ')); var sp = document.createElement('span'); sp.className = 'wd'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = w; wline.appendChild(sp); words.push(sp); });
+    }
+    var scene = !calm && CSS.supports('container-type', 'size') && document.getElementById('scene'), stage = scene && scene.querySelector('.stage');
+    if (scene) root.classList.add('scn');
     var pipe = !calm && document.querySelector('.pipe'), pipeSteps = [], pipeNext = null;
     if (pipe) { pipeNext = sheets[sheets.indexOf(pipe.closest('.sheet')) + 1]; if (pipeNext) { pipe.classList.add('scrub'); pipeSteps = Array.prototype.slice.call(pipe.querySelectorAll('.pipe-steps li')); } else pipe = null; }
     function measure() { root.style.setProperty('--under', (navEl.offsetHeight + 24) + 'px'); sheets.forEach(function (sh) { sh.style.setProperty('--h', sh.offsetHeight + 'px'); }); }
@@ -713,6 +775,19 @@
         if (next) d = Math.max(0, Math.min(1, (innerHeight - next.getBoundingClientRect().top) / (innerHeight * .9))) * .45;
         d = d.toFixed(3); if (sh.__d !== d) { sh.__d = d; sh.style.setProperty('--dim', d); }
       });
+      if (scene) {
+        var travel = scene.offsetHeight - stage.offsetHeight, sp = travel > 0 ? (parseFloat(getComputedStyle(stage).top) - scene.getBoundingClientRect().top) / (travel * .86) : 0;
+        sp = Math.max(0, Math.min(1, sp)).toFixed(4);
+        if (scene.__p !== sp) {
+          scene.__p = sp; scene.style.setProperty('--p', sp);
+          var done = sp > .84; if (scene.__done !== done) { scene.__done = done; scene.classList.toggle('done', done); scene.querySelectorAll('.col, .col-mid').forEach(function (c) { c.tabIndex = done ? 0 : -1; }); }
+          scene.classList.toggle('gone', sp > .25);
+        }
+      }
+      if (wline) {
+        var at = placeOf(wline) - scrollY, lp = (innerHeight * .88 - at) / (innerHeight * .4), n = Math.round(Math.max(0, Math.min(1, lp)) * words.length);
+        if (wline.__n !== n) { wline.__n = n; words.forEach(function (sp, i) { sp.classList.toggle('on', i < n); }); }
+      }
       if (pipe) {
         var from = placeOf(pipe) - innerHeight * .8, to = naturalTop(pipeNext) - innerHeight; if (to < from + 200) to = from + 200;
         var pr = Math.max(0, Math.min(1, (scrollY - from) / (to - from)));
@@ -909,7 +984,7 @@
       if (!current) return; var c = current; current = null;
       swap(c.dlg, c.card, function () { c.dlg.close(); c.card.classList.remove('ep-hide'); }).then(function () { c.card.focus({ preventScroll: true }); });
     }
-    document.querySelectorAll('.brand[data-story]').forEach(function (card) {
+    document.querySelectorAll('.brand[data-story], .col[data-story], .col-mid[data-story]').forEach(function (card) {
       card.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; if (open(card)) e.preventDefault(); });
     });
     document.querySelectorAll('.ep-dlg').forEach(function (dlg) {
