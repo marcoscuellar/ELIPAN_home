@@ -220,6 +220,8 @@
   html.scn .b-brands.live .fl { animation: bob 5s ease-in-out infinite; }
   html.scn .b-brands.live .fl:nth-child(2) { animation-delay: -1.2s; } html.scn .b-brands.live .fl:nth-child(3) { animation-delay: -2.6s; } html.scn .b-brands.live .fl:nth-child(4) { animation-delay: -.6s; } html.scn .b-brands.live .fl:nth-child(5) { animation-delay: -3.4s; }
   @keyframes bob { 50% { translate: 0 -12px; } }
+  html.scn .st-copy { font-size: clamp(16px, min(2.35vw, 3.4vh), 32px); }
+  @media (max-width: 700px) { html.scn .st-copy { font-size: clamp(14px, min(4.6vw, 2.2vh), 19px); gap: .8em; } }
   html.scn .b-hww { justify-content: flex-start; align-items: center; padding-top: clamp(28px, 9vh, 96px); transform: none; }
   html.scn .sub { opacity: var(--o, 0); transform: translateY(calc(var(--y, 0) * 1px)); }
   html.scn .wd { opacity: .14; transition: opacity .35s ease, filter .35s ease; }
@@ -640,10 +642,11 @@
       </div>
       <div class="beat b-story" data-b="2.15,2.3,3.8,3.95">
         <p class="eyebrow">That&rsquo;s where ELIPAN started</p>
-        <div class="st-copy" data-words="2.25,3.55">
-          <p>It started with the work. I spent 14+ years in staffing, and I learned and built everything from that seat. So I see AI through process, workflow, hiring and the people doing the job.</p>
-          <p>OLLIN came from the staffing desk. NENEMI came from having ADHD and needing support that none of the tools I tried really gave me.</p>
-          <p>Both came the same way: start with the work, understand the people doing it, and build from there. ELIPAN is the answer we keep building.</p>
+        <div class="st-copy">
+          <p class="sub" data-b="2.25,2.45,99,99">I was the busiest I had ever been in my career. My clients were happy, business was growing, but my days were getting longer, and I was spending less time enjoying life.</p>
+          <p class="sub" data-b="2.6,2.8,99,99">I knew there had to be a better way. Then AI came along, and honestly, it was my saving grace. It helped me rethink how I worked and gave me back something I desperately needed: time.</p>
+          <p class="sub" data-b="2.95,3.15,99,99">OLLIN grew out of my experience in staffing. NENEMI grew out of my experience living with ADHD. Both came from challenges I experienced firsthand.</p>
+          <p class="sub" data-b="3.3,3.5,99,99">That&rsquo;s why I started ELIPAN: to build technology that makes work easier and leaves more room for life.</p>
         </div>
       </div>
       <div class="beat b-hww" data-b="4.1,4.25,7.05,7.2"><h3 class="st-head">How we work</h3></div>
