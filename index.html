@@ -182,8 +182,8 @@
   .st-sub { margin-top: 20px; font-size: clamp(18px, 2vw, 26px); line-height: 1.4; color: var(--muted); max-width: 30em; text-wrap: balance; }
   .st-copy { display: grid; gap: 1em; max-width: 34em; font-size: clamp(19px, 2.35vw, 32px); line-height: 1.36; letter-spacing: -.025em; font-family: var(--font-display); font-weight: 700; color: var(--ink); }
   .st-copy p { margin: 0; }
-  .st-cta { display: inline-flex; align-items: center; gap: .3em; font-family: var(--font-display); font-weight: 600; font-size: clamp(20px, 2.2vw, 28px); letter-spacing: -.02em; line-height: 1; min-height: 44px; color: var(--ink); text-decoration: none; }
-  .st-cta .arr { color: var(--sage); transition: translate .25s var(--ease); }
+  .st-cta { display: inline-flex; align-items: center; gap: .3em; font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 8vw, 120px); letter-spacing: -.05em; line-height: 1; color: var(--ink); text-decoration: none; }
+  .st-cta .arr { font-size: .3em; font-weight: 500; align-self: center; margin-left: -.5em; opacity: .75; color: var(--sage); transition: translate .25s var(--ease); }
   .st-cta:hover .arr { translate: 0 .16em; }
   .st-cta:focus-visible { outline: 3px solid var(--sage); outline-offset: 10px; border-radius: 10px; }
   .mark { display: none; }
@@ -229,7 +229,7 @@
   html.scn .b-line .wd { filter: blur(8px); }
   html.scn .wd.on { opacity: 1; filter: none; }
   html.scn .b-contact.live .st-cta { animation: hover-air 4.5s ease-in-out infinite; }
-  @keyframes hover-air { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+  @keyframes hover-air { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
   @media (max-width: 760px) {
     html.scn .col-cap { padding: 10px 6px; align-items: center; }
     html.scn .col-cap small { display: none; }
