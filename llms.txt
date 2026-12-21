@@ -3,10 +3,14 @@
 > ELIPAN Group builds independent brands that make hard systems simpler. Each brand keeps its own name, look and audience. Underneath, they all share one standard: research first, purposeful design, secure by default, honest AI, and people decide. Founded by Marcos Cuellar in Chicago.
 
 ## Brands
+- [OLLIN](https://www.ollinos.com/): Staffing intelligence. Verified account signals for staffing sales; OLLIN GO, built in, turns them into outreach a person approves.
 - [NENEMI](https://www.mynenemi.com/): An ADHD workspace. Step away, come back, and see where you left off.
-- [CUEPA for Work](https://www.makingcuepa.com/): Workflows and applied AI for small businesses.
-- [CUEPA for You](https://you.makingcuepa.com/): One-on-one AI coaching for everyday life.
-- [ŌLLIN OS/GO](https://www.ollinos.com/): Verified account signals for staffing sales. ŌLLIN GO, built in, turns them into outreach a person approves.
+- [VAMOS](https://heyvamos.app/): AI, one-on-one. A one-hour live session for anyone who feels behind on AI; you leave with your own setup.
+- [maiz](https://getmaiz.com/): Job search. Every application and every version of your resume in one place.
+- AMPARO: Advisory. Cybersecurity, privacy, workflows and responsible AI for small businesses (assess, protect, maintain). Contact by email.
+
+## Reading
+- The Human Advantage: ELIPAN Group's briefing on what is coming in 2027 for AI and work. Staffing edition first; real estate and education to follow. Ask by email.
 
 ## How we work
 - CHIMAL, our audit: every draft is checked four ways before it ships (cites its source, a second AI tries to break it, checked line by line, a person decides).
@@ -15,10 +19,10 @@
 ## Founder
 - Marcos Cuellar, founder of ELIPAN Group, Chicago.
 - Not an engineer. He learned, built and developed everything in the seat, so he sees AI through process, workflow, hiring and humans.
-- ŌLLIN OS/GO came from his 15+ years in contingent staff augmentation and workforce strategy. NENEMI came from having ADHD and needing support no tool gave him.
+- OLLIN came from his 14+ years in contingent staff augmentation and workforce strategy. NENEMI came from having ADHD and needing support no tool gave him.
 - ELIPAN is named for his mother.
 - Philosophy: will this tool, feature or button make someone more efficient, fulfilled or productive? If not, we don't take it on.
-- Google AI certified.
+- Google AI certified. Cybersecurity certified.
 
 ## Contact
 - Email: marcoscuellar@elipangroup.com
