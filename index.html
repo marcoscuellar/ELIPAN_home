@@ -113,14 +113,13 @@
   .frame.hero-photo .btn-quiet { color: #FFFFFF; border-color: rgba(255,255,255,.45); background: rgba(11,15,25,.25); }
   .frame.hero-photo .btn-quiet:hover { border-color: #FFFFFF; }
   .frame.hero-photo .btn-primary:hover { background: #FFFFFF; color: #111827; }
-  /* cover reveal: the hero pins under the nav and the rest of the page slides up over it */
-  .cover { position: relative; z-index: 1; display: grid; gap: var(--gap); background: var(--bg); border-radius: var(--panel-r) var(--panel-r) 0 0; }
-  html.pin .frame.hero-photo { position: sticky; top: var(--hero-top, 96px); z-index: 0; }
-  html.pin .cover { margin: 0 calc(-1 * var(--side)); padding: 0 var(--side); }
-  @supports (animation-timeline: scroll()) {
-    html.pin .frame.hero-photo { transform-origin: 50% 0; animation: hero-under linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
-    @keyframes hero-under { to { scale: .96; filter: brightness(.6); } }
-  }
+  /* cover reveal: every section is a sheet. Each one pins (by its top if it fits the screen, by its bottom if it is taller)
+     and the next sheet slides up over it. Without JavaScript the sheets vanish and the page is a plain grid. */
+  .sheet { display: contents; }
+  html.pin main { gap: 0; }
+  html.pin .sheet { display: block; position: sticky; top: min(var(--under, 96px), calc(100vh - var(--h, 0px))); top: min(var(--under, 96px), calc(100dvh - var(--h, 0px))); margin: 0 calc(-1 * var(--side)); padding: 0 var(--side) var(--gap); background: var(--bg); border-radius: var(--panel-r) var(--panel-r) 0 0; }
+  html.pin .sheet:last-child { padding-bottom: 0; }
+  html.pin .sheet::after { content: ""; position: absolute; inset: 0; z-index: 50; border-radius: inherit; background: #0B0F19; opacity: var(--dim, 0); pointer-events: none; will-change: opacity; }
 
   /* sections */
   /* every section is its own big rounded panel, inset from the screen edge (padding on the sides) */
@@ -458,6 +457,7 @@
 </header>
 
 <main id="main">
+  <div class="sheet">
   <!-- 1. Hero -->
   <section class="frame hero-photo" id="top" aria-label="Introduction"><img class="hero-bg" src="/img/hero-people.webp" width="1448" height="1086" alt="" fetchpriority="high" decoding="async"><div class="w hero" data-float>
     <svg class="hero-mark" viewBox="0 0 200 200" role="img" aria-label="ELIPAN mark: five nested hexagons around a sage core"><g fill="none" stroke="currentColor"><polygon class="ring" stroke-width="9" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55"/><polygon class="ring" stroke-width="10.95" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 92) scale(0.822) translate(-100 -100)"/><polygon class="ring" stroke-width="13.98" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 84) scale(0.644) translate(-100 -100)"/><polygon class="ring" stroke-width="19.27" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 76) scale(0.467) translate(-100 -100)"/><polygon class="ring" stroke-width="31.1" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55" transform="translate(100 68) scale(0.289) translate(-100 -100)"/></g><g transform="translate(100 62) scale(0.13) translate(-100 -100)"><polygon class="core" fill="#8FAE8B" points="100,10 177.9,55 177.9,145 100,190 22.1,145 22.1,55"/></g></svg>
@@ -469,9 +469,9 @@
       <a class="btn btn-primary" href="#contact">Get in touch <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div></section>
+  </div>
 
-  <!-- Everything after the hero rides in one sheet that slides up over the pinned hero -->
-  <div class="cover">
+  <div class="sheet">
   <!-- 2. Why we exist + CHIMAL, side by side -->
   <div class="row r-2">
     <section class="cell why-cell" id="why" aria-labelledby="why-h" data-float>
@@ -498,7 +498,9 @@
       </div>
     </section>
   </div>
+  </div>
 
+  <div class="sheet">
   <!-- 3. Brands -->
   <section class="section" id="brands" aria-labelledby="brands-h">
     <div class="section-heading" data-float>
@@ -544,7 +546,9 @@
     </div>
     <p class="more">More in the works now.</p>
   </section>
+  </div>
 
+  <div class="sheet">
   <!-- 4. How we work: three panels, the middle one black -->
   <section class="section" id="philosophy" aria-labelledby="philo-h">
     <div class="section-heading" data-float>
@@ -589,7 +593,9 @@
     </div>
     </div>
   </section>
+  </div>
 
+  <div class="sheet">
   <!-- Founder: same layout as the founder section on ollinos.com -->
   <section class="founder" id="founder" aria-labelledby="founder-h">
     <div class="founder-image"><img src="/img/founder.webp" width="1402" height="1122" alt="Marcos Cuellar, founder of ELIPAN Group, seated and smiling" decoding="async"><div class="founder-cap"><span>Marcos Cuellar</span><span>Founder, ELIPAN Group</span></div></div>
@@ -609,7 +615,9 @@
       </ul>
     </div>
   </section>
+  </div>
 
+  <div class="sheet">
   <!-- 6. Contact + what happens next -->
   <div class="row" id="contact">
     <section class="cell contact-cell" aria-labelledby="contact-h" data-float>
@@ -655,17 +663,51 @@
 </footer>
 
 <script>
-  // cover reveal: pin the hero; if it is taller than the screen, pin it by its bottom edge so nothing is cut off
+  // cover reveal: every .sheet pins and the next one slides over it. Layout only: measures heights, dims the sheet being covered,
+  // and keeps anchor links and the nav marker pointing at each section's real place in the page.
+  var pinned = false;
   (function () {
-    var hero = document.querySelector('.frame.hero-photo'), navEl = document.getElementById('nav');
-    if (!hero || !navEl || !(window.CSS && CSS.supports('position', 'sticky'))) return;
-    function place() {
-      var under = navEl.offsetHeight + 24;
-      document.documentElement.style.setProperty('--hero-top', Math.min(under, innerHeight - hero.offsetHeight - 12) + 'px');
+    var root = document.documentElement, main = document.getElementById('main'), navEl = document.getElementById('nav');
+    var sheets = Array.prototype.slice.call(document.querySelectorAll('main > .sheet'));
+    if (!sheets.length || !(window.CSS && CSS.supports('position', 'sticky'))) return;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, tick = false;
+    root.classList.add('pin'); pinned = true;
+    function measure() { root.style.setProperty('--under', (navEl.offsetHeight + 24) + 'px'); sheets.forEach(function (sh) { sh.style.setProperty('--h', sh.offsetHeight + 'px'); }); }
+    // where a sheet sits in the page when nothing is pinned
+    function naturalTop(sh) {
+      var y = main.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(main).paddingTop);
+      for (var i = 0; sheets[i] !== sh; i++) y += sheets[i].offsetHeight;
+      return y;
     }
-    place(); document.documentElement.classList.add('pin');
-    addEventListener('resize', place);
-    if ('ResizeObserver' in window) new ResizeObserver(place).observe(hero);
+    function placeOf(el) { var sh = el.closest('.sheet'); return sh ? naturalTop(sh) + el.getBoundingClientRect().top - sh.getBoundingClientRect().top : el.getBoundingClientRect().top + scrollY; }
+    function paint() {
+      tick = false;
+      if (!calm) sheets.forEach(function (sh, i) {
+        var next = sheets[i + 1], d = 0;
+        if (next) d = Math.max(0, Math.min(1, (innerHeight - next.getBoundingClientRect().top) / (innerHeight * .9))) * .45;
+        d = d.toFixed(3); if (sh.__d !== d) { sh.__d = d; sh.style.setProperty('--dim', d); }
+      });
+      var line = scrollY + innerHeight * .45, cur = '';
+      ['brands', 'philosophy', 'founder'].forEach(function (id) { var el = document.getElementById(id); if (el && placeOf(el) <= line) cur = id; });
+      var contact = document.getElementById('contact'); if (contact && placeOf(contact) <= line) cur = '';
+      document.querySelectorAll('.links a.l').forEach(function (a) { a.setAttribute('aria-current', cur && a.getAttribute('href') === '#' + cur ? 'true' : 'false'); });
+    }
+    function queue() { if (!tick) { tick = true; requestAnimationFrame(paint); } }
+    function go(hash, push) {
+      var el = hash.length > 1 && document.getElementById(hash.slice(1)); if (!el || !main.contains(el)) return false;
+      scrollTo({ top: Math.max(0, hash === '#top' ? 0 : placeOf(el) - 88) });
+      if (push) history.pushState(null, '', hash);
+      return true;
+    }
+    measure(); paint();
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { measure(); queue(); }); sheets.forEach(function (sh) { ro.observe(sh); }); }
+    addEventListener('resize', function () { measure(); queue(); });
+    addEventListener('scroll', queue, { passive: true });
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a || a.hasAttribute('data-story')) return;
+      if (go(a.getAttribute('href'), true)) ev.preventDefault();
+    });
+    addEventListener('load', function () { measure(); if (location.hash) go(location.hash, false); });
   })();
   // nav: add a hairline once you scroll
   var nav = document.getElementById('nav');
@@ -673,7 +715,7 @@
 
   // show where you are in the nav
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.links a.l'));
-  if ('IntersectionObserver' in window) {
+  if (!pinned && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) navLinks.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'); }); });
     }, { rootMargin: '-45% 0px -50% 0px' });
