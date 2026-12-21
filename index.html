@@ -147,7 +147,7 @@
   html.scn .scene { display: block; height: calc(100vh - var(--under, 96px) - var(--gap) + 190vh); height: calc(100dvh - var(--under, 96px) - var(--gap) + 190vh); --p: 0; --g: clamp(6px, 1vw, 14px);
     --a: clamp(0, var(--p) / .5, 1); --b1: clamp(0, (var(--p) - .3) / .42, 1); --b2: clamp(0, (var(--p) - .18) / .42, 1); --c: clamp(0, (var(--p) - .66) / .2, 1); }
   html.scn .stage { display: block; position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); container-type: size; overflow: clip; }
-  html.scn .stage > .frame.hero-photo { position: absolute; padding: 0; left: calc(var(--a) * (40% + .4 * var(--g))); right: calc(var(--a) * (40% + .4 * var(--g))); top: calc(var(--a) * 10%); bottom: 0; border-radius: calc(var(--panel-r) + var(--a) * (10px - var(--panel-r))); }
+  html.scn .stage > .frame.hero-photo { position: absolute; min-height: 0; padding: 0; left: calc(var(--a) * (40% + .4 * var(--g))); right: calc(var(--a) * (40% + .4 * var(--g))); top: calc(var(--a) * 10%); bottom: 0; border-radius: calc(var(--panel-r) + var(--a) * (10px - var(--panel-r))); }
   html.scn .frame.hero-photo::before { opacity: calc(1 - var(--a)); }
   html.scn .frame.hero-photo .hero { position: absolute; left: 50%; bottom: clamp(30px, 6vh, 64px); width: calc(100cqw - 2 * clamp(26px, 4.4vw, 64px)); translate: -50% 0; transform-origin: 50% 100%; opacity: calc(1 - var(--a) * 2.4); scale: calc(1 - var(--a) * .08); }
   html.scn .hero-word { font-size: 21cqw; left: 50%; right: auto; width: 100cqw; translate: -50% 0; opacity: calc(1 - var(--a) * 2.6); top: calc(40cqh - 10cqw - var(--a) * 6%); }
