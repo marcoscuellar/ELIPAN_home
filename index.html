@@ -162,13 +162,11 @@
   .brand .dom { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; }
   .brand .go .arr { display: inline-block; transition: transform 200ms ease; }
   .brand:hover .go .arr { transform: translateX(3px); }
-  /* bento brand grid (motion.dev style): one big tile, two small, one wide */
-  /* brands: four equal tiles, no brand above another */
+  /* brand grid: two columns, two rows of equal tiles, then one full-width tile (.wide) */
   .brands.bento { grid-template-columns: 1fr 1fr; }
   .brands.bento > .brand { grid-column: auto; cursor: pointer; }
   .brands.bento > .brand.wide { grid-column: 1 / -1; min-height: clamp(260px, 22vw, 340px); }
   .brands.bento > .brand.wide .photo img { object-fit: cover; object-position: center 35%; }
-  .brands.bento > .brand.b-h .photo img { object-fit: cover; object-position: 78% 30%; }
   @media (max-width: 640px) { .brands.bento { grid-template-columns: 1fr; } }
   /* Executive card system — Signal & Obsidian, as in the AI Executive Report card previewer and The Human Advantage.
      Status variant: white surface, 1px #E7E5E4, 10px radius, 20px 24px, no shadow; 7px dot + 11px uppercase eyebrow; 16/600 title; 14/1.55 body. */
@@ -220,6 +218,16 @@
   .brands.bento .brand .go { border-top-color: rgba(255,255,255,.22); color: #FFFFFF; }
   .brands.bento .brand .dom { color: rgba(255,255,255,.75); }
   .brands.bento .brand .more-i i { background: rgba(255,255,255,.2); color: #FFFFFF; }
+  .brands.bento .brand .go { gap: 12px; }
+  .brands.bento .brand .more-i { white-space: nowrap; flex: none; }
+  /* OLLIN:HIRES: the mark is pinned top-right on its own navy, sized to stay clear of the text */
+  .brands.bento > .brand.b-h .photo { display: block; background: #0A1E3E; }
+  .brands.bento > .brand.b-h .photo img { position: absolute; top: 0; right: 0; width: min(100%, 520px); height: auto; transform-origin: 80% 36%; }
+  /* one column: every tile the same height, tall enough that the text sits on the dark part of the image */
+  @media (max-width: 640px) {
+    .brands.bento > .brand, .brands.bento > .brand.wide { min-height: 440px; }
+    .brands.bento .photo::after { background: linear-gradient(180deg, rgba(0,0,0,0) 18%, rgba(0,0,0,.6) 42%, rgba(0,0,0,.92) 100%); }
+  }
   .ep-ph { aspect-ratio: 4 / 3; margin: 0; border-radius: 0; }
   .ep-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.5) 55%, rgba(0,0,0,.9) 100%); pointer-events: none; }
   .ep-body > .ep-sec:first-child { border-top: 0; padding-top: 4px; }
@@ -450,9 +458,9 @@
       <h2 id="why-h" class="cell-h">Too much time on systems. Not enough left for life.</h2>
       <p class="why-start">That&rsquo;s where ELIPAN started.</p>
       <div class="why-copy">
-        <p><b>It started with curiosity.</b> I&rsquo;m not an engineer. I learned, built and developed everything while I was in the seat, so I see AI through process, workflow, hiring and humans.</p>
-        <p>OLLIN came from 14+ years in contingent staff augmentation and workforce strategy. NENEMI came from having ADHD and needing support that none of the tools I tried really gave me.</p>
-        <p>Both came from the same place. ELIPAN is the answer we keep building. Each brand makes one of those systems easier.</p>
+        <p><b>It started with the work.</b> I spent 14+ years in staffing, and I learned and built everything from that seat. So I see AI through process, workflow, hiring and the people doing the job.</p>
+        <p>OLLIN came from the staffing desk. NENEMI came from having ADHD and needing support that none of the tools I tried really gave me.</p>
+        <p>Both came the same way: start with the work, understand the people doing it, and build from there. ELIPAN is the answer we keep building. Each brand makes one of those systems easier.</p>
       </div>
     </section>
     <section class="cell" aria-labelledby="chimal-h" data-float>
