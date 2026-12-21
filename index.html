@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ELIPAN Group · AI, built around human life</title>
-<meta name="description" content="ELIPAN Group builds independent brands that make hard systems simpler: OLLIN, NENEMI, VAMOS and maiz, plus AMPARO advisory. Founded in Chicago.">
+<meta name="description" content="ELIPAN Group builds independent brands that make hard systems simpler: OLLIN, OLLIN:HIRES, NENEMI, VAMOS and maiz, plus AMPARO advisory. Founded in Chicago.">
 <link rel="canonical" href="https://www.elipangroup.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ELIPAN Group">
 <meta property="og:title" content="ELIPAN Group · AI, built around human life">
-<meta property="og:description" content="ELIPAN Group builds independent brands that make hard systems simpler: OLLIN, NENEMI, VAMOS and maiz, plus AMPARO advisory. Founded in Chicago.">
+<meta property="og:description" content="ELIPAN Group builds independent brands that make hard systems simpler: OLLIN, OLLIN:HIRES, NENEMI, VAMOS and maiz, plus AMPARO advisory. Founded in Chicago.">
 <meta property="og:url" content="https://www.elipangroup.com/">
 <meta property="og:image" content="https://www.elipangroup.com/img/og-elipan.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,11 +17,11 @@
 <meta property="og:image:alt" content="A busy downtown Chicago street at golden hour">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ELIPAN Group · AI, built around human life">
-<meta name="twitter:description" content="ELIPAN Group builds independent brands that make hard systems simpler: OLLIN, NENEMI, VAMOS and maiz, plus AMPARO advisory. Founded in Chicago.">
+<meta name="twitter:description" content="ELIPAN Group builds independent brands that make hard systems simpler: OLLIN, OLLIN:HIRES, NENEMI, VAMOS and maiz, plus AMPARO advisory. Founded in Chicago.">
 <meta name="twitter:image" content="https://www.elipangroup.com/img/og-elipan.jpg">
 <meta name="theme-color" content="#FAFAF9">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20200%20200%27%3E%3Crect%20width=%27200%27%20height=%27200%27%20rx=%2744%27%20fill=%27%230A0A0A%27/%3E%3Cpolygon%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%2718%27%20points=%27100,26%20164,63%20164,137%20100,174%2036,137%2036,63%27/%3E%3Cpolygon%20fill=%27%238FAE8B%27%20points=%27100,10%20177.9,55%20177.9,145%20100,190%2022.1,145%2022.1,55%27%20transform=%27translate(100%20100)%20scale(0.32)%20translate(-100%20-100)%27/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ELIPAN Group","url":"https://www.elipangroup.com/","slogan":"Intelligent design to enhance human life.","email":"marcoscuellar@elipangroup.com","description":"ELIPAN Group builds independent brands that make hard systems simpler: OLLIN, NENEMI, VAMOS and maiz, plus AMPARO advisory. Founded in Chicago.","logo":"https://www.elipangroup.com/img/og-elipan.jpg","founder":{"@type":"Person","name":"Marcos Cuellar","jobTitle":"Founder","url":"https://www.elipangroup.com/#founder","image":"https://www.elipangroup.com/img/founder.webp","description":"Founder of ELIPAN Group in Chicago. 14+ years in staffing and workforce strategy; built OLLIN from the staffing desk and NENEMI from living with ADHD. The work came before the technology.","knowsAbout":["Applied AI","Contingent staff augmentation","Workforce strategy","ADHD productivity tools","Workflow design"]},"address":{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"},"brand":[{"@type":"Brand","name":"OLLIN","url":"https://www.ollinos.com/"},{"@type":"Brand","name":"NENEMI","url":"https://www.mynenemi.com/"},{"@type":"Brand","name":"VAMOS","url":"https://heyvamos.app/"},{"@type":"Brand","name":"maiz","url":"https://getmaiz.com/"},{"@type":"Brand","name":"AMPARO"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ELIPAN Group","url":"https://www.elipangroup.com/","slogan":"Intelligent design to enhance human life.","email":"marcoscuellar@elipangroup.com","description":"ELIPAN Group builds independent brands that make hard systems simpler: OLLIN, OLLIN:HIRES, NENEMI, VAMOS and maiz, plus AMPARO advisory. Founded in Chicago.","logo":"https://www.elipangroup.com/img/og-elipan.jpg","founder":{"@type":"Person","name":"Marcos Cuellar","jobTitle":"Founder","url":"https://www.elipangroup.com/#founder","image":"https://www.elipangroup.com/img/founder.webp","description":"Founder of ELIPAN Group in Chicago. 14+ years in staffing and workforce strategy; built OLLIN from the staffing desk and NENEMI from living with ADHD. The work came before the technology.","knowsAbout":["Applied AI","Contingent staff augmentation","Workforce strategy","ADHD productivity tools","Workflow design"]},"address":{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"},"brand":[{"@type":"Brand","name":"OLLIN","url":"https://www.ollinos.com/"},{"@type":"Brand","name":"OLLIN:HIRES"},{"@type":"Brand","name":"NENEMI","url":"https://www.mynenemi.com/"},{"@type":"Brand","name":"VAMOS","url":"https://heyvamos.app/"},{"@type":"Brand","name":"maiz","url":"https://getmaiz.com/"},{"@type":"Brand","name":"AMPARO"}]}</script>
 <script>
   // Light leads. A visitor's own saved choice wins.
   try { var t = localStorage.getItem('elipan_theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -166,6 +166,8 @@
   /* brands: four equal tiles, no brand above another */
   .brands.bento { grid-template-columns: 1fr 1fr; }
   .brands.bento > .brand { grid-column: auto; cursor: pointer; }
+  .brands.bento > .brand.wide { grid-column: 1 / -1; min-height: clamp(260px, 22vw, 340px); }
+  .brands.bento > .brand.wide .photo img { object-fit: cover; object-position: center 40%; }
   @media (max-width: 640px) { .brands.bento { grid-template-columns: 1fr; } }
   /* Executive card system — Signal & Obsidian, as in the AI Executive Report card previewer and The Human Advantage.
      Status variant: white surface, 1px #E7E5E4, 10px radius, 20px 24px, no shadow; 7px dot + 11px uppercase eyebrow; 16/600 title; 14/1.55 body. */
@@ -479,6 +481,10 @@
           <div class="photo"><img src="/img/ollin-os.webp" width="1024" height="576" loading="lazy" decoding="async" alt="Three professionals talking and laughing over a laptop at a busy rooftop networking event"></div>
           <div class="brand-body"><span class="tag">Staffing intelligence</span><h3>OLLIN</h3><p>We find the signal. You build the relationship. OLLIN GO is built in, and nothing sends without your yes.</p><div class="go"><span class="dom">ollinos.com</span><span class="more-i">See the story <i aria-hidden="true">+</i></span></div></div>
         </a>
+        <a class="brand b-h wide" href="#" data-story="ep-ollin-hires" aria-haspopup="dialog">
+          <div class="photo"><img src="/img/ollin-hires.webp" width="2048" height="760" loading="lazy" decoding="async" alt="OLLIN:HIRES wordmark with the interlocking H mark. Human-Led Intelligence."></div>
+          <div class="brand-body"><span class="tag">Recruiting intelligence</span><h3>OLLIN:HIRES</h3><p>The recruiter side of OLLIN. A job order becomes a search target, and a recruiter decides at every gate.</p><div class="go"><span class="dom">Human-Led Intelligence</span><span class="more-i">See the story <i aria-hidden="true">+</i></span></div></div>
+        </a>
         <a class="brand b-n" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog">
           <div class="photo"><img src="/img/nenemi.webp" width="1024" height="576" loading="lazy" decoding="async" alt="A couple laughing while putting groceries away in a bright kitchen, a parent smiling nearby and the dog watching"></div>
           <div class="brand-body"><span class="tag">ADHD workspace</span><h3>NENEMI</h3><p>Keep your place.</p><div class="go"><span class="dom">mynenemi.com</span><span class="more-i">See the story <i aria-hidden="true">+</i></span></div></div>
@@ -731,6 +737,20 @@
    <div class="ep-sec"><h3>What you get</h3><ul><li>One place for every application and where it stands</li><li>One master resume, tailored for each job</li><li>Built by a recruiter, from the other side of the desk</li></ul></div>
    <div class="ep-sec"><h3>The name</h3><p>Spanish: corn, the staple. What everything else gets built on.</p></div>
    <a class="btn btn-primary ep-go" href="https://getmaiz.com/" target="_blank" rel="noopener">Visit getmaiz.com <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+ </div>
+</dialog>
+<dialog class="ep-dlg" id="ep-ollin-hires" aria-labelledby="ep-ollin-hires-t">
+ <div class="ep-in">
+  <div class="ep-ph"><img src="/img/ollin-hires.webp" alt="" decoding="async">
+   <div class="ep-over"><div class="ep-tags"><span class="tag ep-st">In the works</span><span class="tag">Recruiting intelligence</span></div><h2 id="ep-ollin-hires-t">OLLIN:HIRES</h2><p class="ep-tag">Human-Led Intelligence.</p></div>
+   <button class="ep-x" type="button" aria-label="Close">×</button></div>
+  <div class="ep-body">
+   <div class="ep-sec"><h3>The problem</h3><p>The search is automated now. The judgment isn&rsquo;t. Recruiters spend their day feeding tools instead of talking to people.</p></div>
+   <div class="ep-sec"><h3>Who it&rsquo;s for</h3><p>Recruiters and delivery teams in staffing.</p></div>
+   <div class="ep-sec"><h3>What you get</h3><ul><li>A job order turned into a client-approved search target</li><li>OLLIN drafts and scores against it</li><li>A recruiter decides at every gate</li><li>The sales side and the delivery side, finally on one engine</li></ul></div>
+   <div class="ep-sec"><h3>The name</h3><p>OLLIN, Nahuatl for &ldquo;movement,&rdquo; and the part of the engine that hires.</p></div>
+   <a class="btn btn-primary ep-go" href="#contact">Ask about HIRES <span class="arr" aria-hidden="true">→</span></a>
   </div>
  </div>
 </dialog>
