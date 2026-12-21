@@ -165,13 +165,18 @@
   .brands.bento { grid-template-columns: 1fr 1fr; }
   .brands.bento > .brand { grid-column: auto; cursor: pointer; }
   @media (max-width: 640px) { .brands.bento { grid-template-columns: 1fr; } }
-  .advisory, .reading { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; margin-top: 18px; padding: 28px 32px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
-  .advisory h3, .reading h3 { margin: 10px 0 6px; font-size: clamp(26px, 2.6vw, 34px); }
-  .advisory p, .reading p { margin: 0; max-width: 62ch; color: var(--muted); }
-  .reading { background: #000000; color: #FFFFFF; border-color: #000000; }
-  .reading h3 { color: #FFFFFF; } .reading p { color: rgba(255,255,255,.82); } .reading .tag { background: rgba(255,255,255,.14); color: #FFFFFF; }
-  .reading .btn-quiet { color: #FFFFFF; border-color: rgba(255,255,255,.4); }
-  @media (max-width: 640px) { .advisory, .reading { grid-template-columns: 1fr; } }
+  /* Executive card system (shared with The Human Advantage): white card, 1px line, 10px corners, no shadow; status dot + micro-eyebrow */
+  .xcards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .xcard { display: flex; flex-direction: column; gap: 6px; padding: 20px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: none; transition: border-color 150ms ease; }
+  .xcard:hover { border-color: var(--divider); }
+  .xrow { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .xdot { width: 7px; height: 7px; border-radius: 9999px; background: #8FAE8B; flex: none; }
+  .xeyebrow { font: 600 11px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .xcard h3 { margin: 0; font-size: clamp(22px, 2vw, 28px); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+  .xcard p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 58ch; }
+  .xlink { margin-top: 10px; align-self: flex-start; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .xlink:hover { border-color: var(--ink); }
+  @media (max-width: 760px) { .xcards { grid-template-columns: 1fr; } }
 
   .brand .more-i { display: inline-flex; align-items: center; gap: 6px; }
   .brand .more-i i { font-style: normal; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--sage-tint); color: var(--sage-ink); font-size: 16px; line-height: 1; transition: transform 250ms var(--ease); }
@@ -484,13 +489,19 @@
           <div class="brand-body"><span class="tag">Job search</span><h3>maiz</h3><p>Run your search like a project. Every application, every version of you, in one place.</p><div class="go"><span class="dom">getmaiz.com</span><span class="more-i">See the story <i aria-hidden="true">+</i></span></div></div>
         </a>
       </div>
-    <div class="advisory" data-float>
-      <div><span class="tag">Advisory</span><h3>AMPARO</h3><p>Cybersecurity, privacy, workflows and responsible AI for small businesses. We assess, we protect, we maintain. The same standard our brands are built on, applied to your business.</p></div>
-      <a class="btn btn-primary" href="#contact">Talk to us <span class="arr" aria-hidden="true">→</span></a>
-    </div>
-    <div class="reading" data-float>
-      <div><span class="tag">Reading</span><h3>The Human Advantage.</h3><p>What we see coming in 2027 for AI and work. The staffing edition is first; real estate and education follow.</p></div>
-      <a class="btn btn-quiet" href="mailto:marcoscuellar@elipangroup.com?subject=The%20Human%20Advantage%20briefing">Ask for the briefing <span class="arr" aria-hidden="true">→</span></a>
+    <div class="xcards" data-float>
+      <article class="xcard" data-variant="status">
+        <div class="xrow"><span class="xdot" aria-hidden="true"></span><span class="xeyebrow">Advisory · Now booking</span></div>
+        <h3>AMPARO</h3>
+        <p>Cybersecurity, privacy, workflows and responsible AI for small businesses. We assess, we protect, we maintain. The same standard our brands are built on, applied to your business.</p>
+        <a class="xlink" href="#contact">Talk to us <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      <article class="xcard" data-variant="status">
+        <div class="xrow"><span class="xdot" aria-hidden="true"></span><span class="xeyebrow">Reading · Staffing edition</span></div>
+        <h3>The Human Advantage.</h3>
+        <p>What we see coming in 2027 for AI and work. The staffing edition is first; real estate and education follow.</p>
+        <a class="xlink" href="mailto:marcoscuellar@elipangroup.com?subject=The%20Human%20Advantage%20briefing">Ask for the briefing <span class="arr" aria-hidden="true">→</span></a>
+      </article>
     </div>
     <p class="more">More in the works now.</p>
   </section>
