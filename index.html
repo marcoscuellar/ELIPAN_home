@@ -125,7 +125,7 @@
   .frame.hero-photo .btn-quiet:hover { border-color: #FFFFFF; }
   .frame.hero-photo .btn-primary:hover { background: #FFFFFF; color: #111827; }
   /* giant wordmark behind the hero copy */
-  .hero-word { position: absolute; z-index: -2; left: 0; right: 0; top: clamp(16px, 3vh, 34px); display: grid; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 21vw; line-height: .8; letter-spacing: -.055em; color: #FFFFFF; white-space: nowrap; pointer-events: none; user-select: none; }
+  .hero-word { position: absolute; z-index: -2; left: 0; right: 0; top: 22%; display: grid; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 21vw; line-height: .8; letter-spacing: -.055em; color: #FFFFFF; white-space: nowrap; pointer-events: none; user-select: none; }
   .hero-word i { display: block; margin-top: .14em; font-style: normal; font-family: var(--font-mono); font-weight: 500; font-size: max(11px, .07em); line-height: 1; letter-spacing: .62em; margin-right: -.3em; text-align: right; text-transform: uppercase; }
   /* hero copy sits at the foot of the photo so the wordmark owns the top */
   .frame.hero-photo .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); column-gap: 48px; align-items: end; text-align: left; }
@@ -147,8 +147,8 @@
   html.scn .stage > .frame.hero-photo { position: absolute; padding: 0; left: calc(var(--a) * (40% + .4 * var(--g))); right: calc(var(--a) * (40% + .4 * var(--g))); top: calc(var(--a) * 10%); bottom: 0; border-radius: calc(var(--panel-r) + var(--a) * (10px - var(--panel-r))); }
   html.scn .frame.hero-photo::before { opacity: calc(1 - var(--a)); }
   html.scn .frame.hero-photo .hero { position: absolute; left: 50%; bottom: clamp(30px, 6vh, 64px); width: calc(100cqw - 2 * clamp(26px, 4.4vw, 64px)); translate: -50% 0; transform-origin: 50% 100%; opacity: calc(1 - var(--a) * 2.4); scale: calc(1 - var(--a) * .08); }
-  html.scn .hero-word { font-size: 21cqw; left: 50%; right: auto; width: 100cqw; translate: -50% 0; opacity: calc(1 - var(--a) * 2.6); --t0: clamp(16px, 3vh, 34px); top: calc(var(--t0) + var(--up) * (40cqh - 10cqw - var(--t0)) - var(--a) * 6%); }
-  @media (max-width: 860px) { html.scn .hero-word { font-size: 23cqw; } }
+  html.scn .hero-word { font-size: 21cqw; left: 50%; right: auto; width: 100cqw; translate: -50% 0; opacity: calc(1 - var(--a) * 2.6); top: calc(40cqh - 10cqw - var(--a) * 6%); }
+  @media (max-width: 860px) { html.scn .hero-word { font-size: 23cqw; --t0: clamp(16px, 3vh, 34px); top: calc(var(--t0) + var(--up) * (40cqh - 10cqw - var(--t0)) - var(--a) * 6%); } .hero-word { top: clamp(16px, 3vh, 34px); } }
   html.scn .frame.hero-photo .hero-ppl { translate: 0 calc(var(--up) * var(--up) * -104%); }
   html.scn .frame.hero-photo::after { opacity: calc(1 - var(--a)); }
   html.scn .scene.gone .hero { visibility: hidden; }
