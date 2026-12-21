@@ -119,6 +119,11 @@
   html.pin main { gap: 0; }
   html.pin .sheet { display: block; position: sticky; top: min(var(--under, 96px), calc(100vh - var(--h, 0px))); top: min(var(--under, 96px), calc(100dvh - var(--h, 0px))); margin: 0 calc(-1 * var(--side)); padding: 0 var(--side) var(--gap); background: var(--bg); border-radius: var(--panel-r) var(--panel-r) 0 0; }
   html.pin .sheet:last-child { padding-bottom: 0; }
+  /* each sheet is at least one full screen, so it lands whole before the next one starts; the gap after it is a short hold */
+  html.pin .sheet { display: grid; grid-template-columns: minmax(0, 1fr); min-height: calc(100vh - var(--under, 96px)); min-height: calc(100dvh - var(--under, 96px)); margin-bottom: 22vh; }
+  html.pin .sheet:first-child, html.pin .sheet:last-child { margin-bottom: 0; }
+  html.pin .sheet > .frame.hero-photo { display: grid; align-content: center; }
+  html.pin .sheet > .row.r-2 > .cell { display: flex; flex-direction: column; justify-content: center; }
   html.pin .sheet::after { content: ""; position: absolute; inset: 0; z-index: 50; border-radius: inherit; background: #0B0F19; opacity: var(--dim, 0); pointer-events: none; will-change: opacity; }
 
   /* sections */
@@ -676,7 +681,7 @@
     // where a sheet sits in the page when nothing is pinned
     function naturalTop(sh) {
       var y = main.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(main).paddingTop);
-      for (var i = 0; sheets[i] !== sh; i++) y += sheets[i].offsetHeight;
+      for (var i = 0; sheets[i] !== sh; i++) y += sheets[i].offsetHeight + parseFloat(getComputedStyle(sheets[i]).marginBottom);
       return y;
     }
     function placeOf(el) { var sh = el.closest('.sheet'); return sh ? naturalTop(sh) + el.getBoundingClientRect().top - sh.getBoundingClientRect().top : el.getBoundingClientRect().top + scrollY; }
