@@ -174,24 +174,20 @@
   .story { position: relative; }
   .st-stage { background: #0B0F19; color: #FFFFFF; border-radius: var(--panel-r); padding: clamp(40px, 7vw, 96px) clamp(26px, 5vw, 80px); display: grid; gap: clamp(56px, 9vw, 120px); }
   .st-stage .eyebrow { color: #7DD3C8; margin-bottom: 18px; }
+  .st-head { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: clamp(13px, 1.3vw, 16px); line-height: 1; letter-spacing: .3em; text-transform: uppercase; color: #FFFFFF; padding: 12px 20px 12px calc(20px + .3em); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; justify-self: start; width: fit-content; }
   .st-big { font-family: var(--font-display); font-weight: 800; font-size: clamp(38px, 6.4vw, 92px); line-height: 1; letter-spacing: -.045em; text-wrap: balance; margin: 0; }
   .st-mid { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; margin: clamp(28px, 4vw, 56px) 0 0; max-width: 18em; }
   .st-sub { margin-top: 20px; font-size: clamp(18px, 2vw, 26px); line-height: 1.4; color: rgba(255,255,255,.78); max-width: 30em; text-wrap: balance; }
   .st-copy { display: grid; gap: 1em; max-width: 34em; font-size: clamp(19px, 2.35vw, 32px); line-height: 1.42; letter-spacing: -.01em; }
   .st-copy p { margin: 0; }
-  .st-steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 32px); max-width: 980px; }
-  .st-steps li { display: grid; justify-items: start; gap: 8px; font-size: clamp(16px, 1.7vw, 22px); }
-  .st-steps small { color: rgba(255,255,255,.7); font-size: clamp(13px, 1.2vw, 16px); line-height: 1.35; }
-  .st-steps .node { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); color: #FFFFFF; font-family: var(--font-mono); font-size: 14px; animation: none; box-shadow: none; }
   .st-cta { display: inline-flex; align-items: center; gap: .3em; font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 8vw, 120px); letter-spacing: -.05em; line-height: 1; color: #FFFFFF; text-decoration: none; }
   .st-cta .arr { color: var(--sage); transition: translate .25s var(--ease); }
   .st-cta:hover .arr { translate: .12em 0; }
   .st-cta:focus-visible { outline: 3px solid var(--sage); outline-offset: 10px; border-radius: 10px; }
-  @media (max-width: 640px) { .st-steps { grid-template-columns: 1fr 1fr; row-gap: 26px; } }
   .mark { display: none; }
   .ln, .rot { display: block; } .rot i { font-style: normal; } .rot i:not(:last-child) { display: none; }
   /* the story, pinned: one stage, beats layered in the middle, each one driven by scroll */
-  html.scn .story { height: calc(100vh - var(--under, 96px) - var(--gap) + 895vh); --k: 0; }
+  html.scn .story { height: calc(100vh - var(--under, 96px) - var(--gap) + 765vh); --k: 0; }
   html.scn .mark { display: block; position: absolute; left: 0; top: calc(var(--at) * 100vh); width: 1px; height: 1px; }
   html.scn .st-stage { position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); display: block; padding: 0; overflow: clip; background: color-mix(in srgb, #0B0F19 calc(var(--k) * 100%), var(--bg)); }
   html.scn .beat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(22px, 6vw, 110px); opacity: var(--o, 0); transform: translateY(calc(var(--y, 0) * 1px)); visibility: hidden; will-change: opacity, transform; }
@@ -204,14 +200,13 @@
   html.scn .rot-in { display: block; transform: translateY(calc(var(--n, 0) * -1.12em)); transition: transform .55s cubic-bezier(.2,.7,.2,1); }
   html.scn .b-say, html.scn .b-contact { align-items: center; text-align: center; }
   html.scn .b-say .st-big { font-size: clamp(44px, 8.6vw, 128px); }
+  /* how we work: the heading holds still, each line tilts in from below and tips away upward */
+  html.scn .b-say { transform: perspective(1100px) translateY(calc(var(--y, 0) * 1px)) rotateX(calc(var(--y, 0) * -.4deg)); }
+  html.scn .b-hww { justify-content: flex-start; align-items: center; padding-top: clamp(28px, 9vh, 96px); transform: none; }
   html.scn .sub { opacity: var(--o, 0); transform: translateY(calc(var(--y, 0) * 1px)); }
   html.scn .wd { opacity: .14; transition: opacity .35s ease, filter .35s ease; }
   html.scn .b-line .wd { filter: blur(8px); }
   html.scn .wd.on { opacity: 1; filter: none; }
-  html.scn .st-steps li { opacity: .32; transition: opacity .35s ease; }
-  html.scn .st-steps li.on { opacity: 1; }
-  html.scn .st-steps .node { transition: background-color .35s ease, color .35s ease, scale .35s cubic-bezier(.2,.7,.2,1); }
-  html.scn .st-steps li.on .node { background: var(--sage); color: var(--on-sage); scale: 1.1; }
   html.scn .b-contact.live .st-cta { animation: hover-air 4.5s ease-in-out infinite; }
   @keyframes hover-air { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
   @media (max-width: 760px) {
@@ -613,9 +608,9 @@
   </div>
 
   <div class="sheet">
-  <!-- 2. The story: one pinned stage. Scroll moves through the beats: the line, the dark, how it started, CHIMAL, how we work, contact. -->
+  <!-- 2. The story: one pinned stage. Scroll moves through the beats: the line, the dark, how it started, how we work, contact. -->
   <section class="story" id="why" aria-labelledby="why-h">
-    <span class="mark" id="philosophy" style="--at: 5.45" aria-hidden="true"></span>
+    <span class="mark" id="philosophy" style="--at: 4.2" aria-hidden="true"></span>
     <div class="st-stage">
       <div class="beat b-line" data-b="0,.04,1.6,1.75">
         <h2 id="why-h" class="st-big" aria-label="Too much time on systems. Not enough time to enjoy family, friends, clients, life.">
@@ -632,21 +627,12 @@
           <p>Both came the same way: start with the work, understand the people doing it, and build from there. ELIPAN is the answer we keep building.</p>
         </div>
       </div>
-      <div class="beat b-chimal" data-b="3.9,4.05,5.1,5.25">
-        <p class="eyebrow">CHIMAL · Our promise to you</p>
-        <ol class="st-steps" data-steps="4.05,4.55" aria-label="Every draft moves through four checks in order: Protect, Challenge, Verify, then a human decides.">
-          <li><span class="node">1</span><b>Protect</b><small>Cites its source</small></li>
-          <li><span class="node">2</span><b>Challenge</b><small>A second AI tries to break it</small></li>
-          <li><span class="node">3</span><b>Verify</b><small>Checked line by line</small></li>
-          <li><span class="node">4</span><b>Human</b><small>A person decides</small></li>
-        </ol>
-        <h3 class="st-mid sub" data-b="4.55,4.75,5.1,5.25">From the get-go, nothing ships until it survives its own audit.</h3>
-      </div>
-      <div class="beat b-say" data-b="5.35,5.5,5.9,6.05" data-far><p class="eyebrow">How we work · 01</p><h3 class="st-big">Research first</h3><p class="st-sub">We start by listening to the people living the problem.</p></div>
-      <div class="beat b-say" data-b="6.05,6.2,6.6,6.75" data-far><p class="eyebrow">How we work · 02</p><h3 class="st-big">Purposeful design</h3><p class="st-sub">Every feature has to earn its place.</p></div>
-      <div class="beat b-say" data-b="6.75,6.9,7.3,7.45" data-far><p class="eyebrow">How we work · 03</p><h3 class="st-big">Secure by default</h3><p class="st-sub">Your data is protected and only used for what you asked.</p></div>
-      <div class="beat b-say" data-b="7.45,7.6,8,8.15" data-far><p class="eyebrow">How we work · 04</p><h3 class="st-big">Human in the middle</h3><p class="st-sub">Keeps our AI honest.</p></div>
-      <div class="beat b-contact" data-b="8.25,8.45,99,99"><a class="st-cta" href="#contact">Contact us <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="beat b-hww" data-b="3.8,3.95,6.75,6.9"><h3 class="st-head">How we work</h3></div>
+      <div class="beat b-say" data-b="4,4.15,4.55,4.7" data-far><p class="eyebrow">01 / 04</p><h4 class="st-big">Research first</h4><p class="st-sub">We start by listening to the people living the problem.</p></div>
+      <div class="beat b-say" data-b="4.7,4.85,5.25,5.4" data-far><p class="eyebrow">02 / 04</p><h4 class="st-big">Purposeful design</h4><p class="st-sub">Every feature has to earn its place.</p></div>
+      <div class="beat b-say" data-b="5.4,5.55,5.95,6.1" data-far><p class="eyebrow">03 / 04</p><h4 class="st-big">Secure by default</h4><p class="st-sub">Your data is protected and only used for what you asked.</p></div>
+      <div class="beat b-say" data-b="6.1,6.25,6.65,6.8" data-far><p class="eyebrow">04 / 04</p><h4 class="st-big">Human in the middle</h4><p class="st-sub">Keeps our AI honest.</p></div>
+      <div class="beat b-contact" data-b="6.95,7.15,99,99"><a class="st-cta" href="#contact">Contact us <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </section>
   </div>
@@ -778,7 +764,7 @@
     root.classList.add('pin'); pinned = true;
     var scene = !calm && CSS.supports('container-type', 'size') && document.getElementById('scene'), stage = scene && scene.querySelector('.stage');
     if (scene) root.classList.add('scn');
-    var story = scene && document.querySelector('.story'), stStage = story && story.querySelector('.st-stage'), beats = [], wordSets = [], steps = null;
+    var story = scene && document.querySelector('.story'), stStage = story && story.querySelector('.st-stage'), beats = [], wordSets = [];
     if (story) {
       beats = Array.prototype.slice.call(story.querySelectorAll('[data-b]'));
       beats.forEach(function (bt) { bt.__w = bt.getAttribute('data-b').split(',').map(Number); bt.__far = bt.hasAttribute('data-far') ? 140 : 44; });
@@ -791,7 +777,6 @@
         wordSets.push(set);
       });
       var ro2 = story.querySelector('[data-rot]'), rot = null; if (ro2) { var rr = ro2.getAttribute('data-rot').split(',').map(Number); rot = { a: rr[0], b: rr[1], el: ro2.querySelector('.rot-in'), n: -1 }; }
-      var so = story.querySelector('[data-steps]'); if (so) { var sr = so.getAttribute('data-steps').split(',').map(Number); steps = { a: sr[0], b: sr[1], li: Array.prototype.slice.call(so.children) }; }
     }
     function measure() { root.style.setProperty('--under', (navEl.offsetHeight + 24) + 'px'); sheets.forEach(function (sh) { sh.style.setProperty('--h', sh.offsetHeight + 'px'); }); }
     // where a sheet sits in the page when nothing is pinned
@@ -827,7 +812,6 @@
         });
         wordSets.forEach(function (ws) { var n = Math.round(Math.max(0, Math.min(1, (t - ws.a) / (ws.b - ws.a))) * ws.w.length); if (ws.n !== n) { ws.n = n; ws.w.forEach(function (sp, i) { sp.classList.toggle('on', i < n); }); } });
         if (rot) { var rn = Math.min(3, Math.floor(Math.max(0, (t - rot.a) / (rot.b - rot.a)) * 4)); if (rot.n !== rn) { rot.n = rn; rot.el.style.setProperty('--n', rn); } }
-        if (steps) { var sn = Math.max(0, Math.min(1, (t - steps.a) / (steps.b - steps.a))); steps.li.forEach(function (li, i) { li.classList.toggle('on', sn >= [.08, .36, .64, .92][i]); }); }
       }
       var line = scrollY + innerHeight * .45, cur = '';
       ['philosophy', 'brands', 'founder'].forEach(function (id) { var el = document.getElementById(id); if (el && placeOf(el) <= line) cur = id; });
