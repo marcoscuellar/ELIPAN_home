@@ -559,7 +559,7 @@
   html.m .tiles5.in .row + .row .tile { animation-delay: .3s; } html.m .tiles5.in .row + .row .tile + .tile { animation-delay: .4s; }
   /* hero photo: a slow drift so the page is alive before the first scroll */
   .frame.hero-photo .hero-bg, .frame.hero-photo .hero-ppl { animation: drift 28s ease-in-out infinite alternate; transform-origin: 40% 55%; }
-  @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-1.2%, -1%); } }
+  @keyframes drift { from { transform: scale(1); } to { transform: scale(1.04) translate(-.5%, -.4%); } }
   /* word-by-word focus: each word of the line sharpens as you scroll toward it */
   .wbw .wd { opacity: .16; filter: blur(7px); transition: opacity .3s ease, filter .3s ease; }
   .wbw .wd.on { opacity: 1; filter: none; }
