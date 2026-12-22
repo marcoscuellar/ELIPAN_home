@@ -144,10 +144,12 @@
   /* hero scene. Off by default: scene and stage vanish and the hero is a normal panel. */
   .scene, .stage { display: contents; }
   .col, .hero-b2, .col-cap { display: none; }
-  html.scn .scene { display: block; height: calc(100vh - var(--under, 96px) - var(--gap) + 190vh); height: calc(100dvh - var(--under, 96px) - var(--gap) + 190vh); --p: 0; --g: clamp(6px, 1vw, 14px);
-    --a: clamp(0, var(--p) / .5, 1); --b1: clamp(0, (var(--p) - .3) / .42, 1); --b2: clamp(0, (var(--p) - .18) / .42, 1); --c: clamp(0, (var(--p) - .66) / .2, 1); }
+  html.scn .scene { display: block; height: calc(100vh - var(--under, 96px) - var(--gap) + 280vh); height: calc(100dvh - var(--under, 96px) - var(--gap) + 280vh); --p: 0; --g: clamp(6px, 1vw, 14px);
+    --a: clamp(0, var(--p) / .34, 1); --b1: clamp(0, (var(--p) - .204) / .285, 1); --b2: clamp(0, (var(--p) - .122) / .285, 1); --c: clamp(0, (var(--p) - .448) / .136, 1);
+    /* round two: a fourth row arrives and the grid makes room for it */
+    --d: clamp(0, (var(--p) - .68) / .2, 1); --d2: clamp(0, (var(--p) - .8) / .18, 1); --R: calc(3 + var(--d)); --rh: calc((100% - (var(--R) - 1) * var(--g)) / var(--R)); --row: calc(var(--rh) + var(--g)); }
   html.scn .stage { display: block; position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); container-type: size; overflow: clip; }
-  html.scn .stage > .frame.hero-photo { position: absolute; min-height: 0; padding: 0; left: calc(var(--a) * (33.3333% + .3333 * var(--g))); right: calc(var(--a) * (33.3333% + .3333 * var(--g))); top: calc(var(--a) * (33.3333% + .3333 * var(--g))); bottom: calc(var(--a) * (33.3333% + .3333 * var(--g))); border-radius: calc(var(--panel-r) + var(--a) * (10px - var(--panel-r))); }
+  html.scn .stage > .frame.hero-photo { position: absolute; min-height: 0; padding: 0; left: calc(var(--a) * (33.3333% + .3333 * var(--g))); right: calc(var(--a) * (33.3333% + .3333 * var(--g))); top: calc(var(--a) * var(--row)); bottom: calc(var(--a) * (100% - 2 * var(--rh) - var(--g))); border-radius: calc(var(--panel-r) + var(--a) * (10px - var(--panel-r))); }
   html.scn .frame.hero-photo::before { opacity: calc(1 - var(--a)); }
   html.scn .frame.hero-photo .hero { position: absolute; left: 50%; bottom: clamp(30px, 6vh, 64px); width: calc(100cqw - 2 * clamp(26px, 4.4vw, 64px)); translate: -50% 0; transform-origin: 50% 100%; opacity: calc(1 - var(--a) * 2.4); scale: calc(1 - var(--a) * .08); }
   html.scn .hero-word { font-size: 27cqw; left: 50%; right: auto; width: 100cqw; translate: -50% 0; opacity: calc(1 - var(--a) * 2.6); top: calc(40cqh - 13cqw - var(--a) * 6%); }
@@ -158,29 +160,30 @@
   html.scn .frame.hero-photo .hero h1 { font-size: clamp(27px, min(4.3vw, 6.6vh), 60px); }
   html.scn .hero-b2 { display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: var(--c); }
   /* the hero shrinks into the centre of a 3 x 3 grid; the eight cards around it scale in, sides first, then top and bottom */
-  html.scn .col { display: block; position: absolute; width: calc((100% - 2 * var(--g)) / 3); height: calc((100% - 2 * var(--g)) / 3); border-radius: 10px; overflow: hidden; background: #0B0F19; color: #FFFFFF; text-decoration: none; --k: var(--b2); opacity: var(--k); transform: scale(calc(.35 + .65 * var(--k))); }
+  html.scn .col { display: block; position: absolute; width: calc((100% - 2 * var(--g)) / 3); height: var(--rh); border-radius: 10px; overflow: hidden; background: #0B0F19; color: #FFFFFF; text-decoration: none; --k: var(--b2); opacity: var(--k); transform: scale(calc(.35 + .65 * var(--k))); }
   html.scn .col img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  html.scn .col.c1, html.scn .col.c2, html.scn .col.c6 { left: 0; }
-  html.scn .col.c4, html.scn .col.c5, html.scn .col.cF { right: 0; }
-  html.scn .col.cP { left: calc(33.3333% + .3333 * var(--g)); --k: var(--b1); }
+  html.scn .col.c1, html.scn .col.c2, html.scn .col.c6, html.scn .col.cP2 { left: 0; }
+  html.scn .col.c4, html.scn .col.c5, html.scn .col.cF, html.scn .col.cC { right: 0; }
+  html.scn .col.cP, html.scn .col.cS { left: calc(33.3333% + .3333 * var(--g)); --k: var(--b1); }
   html.scn .col.c1, html.scn .col.cP, html.scn .col.c5 { top: 0; }
-  html.scn .col.c2, html.scn .col.c4 { top: calc(33.3333% + .3333 * var(--g)); }
-  html.scn .col.c6, html.scn .col.cF { bottom: 0; }
-  html.scn .col.cF img { object-position: 50% 18%; }
+  html.scn .col.c2, html.scn .col.c4 { top: var(--row); }
+  html.scn .col.c6, html.scn .col.cS, html.scn .col.cF { top: calc(2 * var(--row)); }
+  html.scn .col.cP2, html.scn .col.cC { top: calc(3 * var(--row)); width: calc((100% - var(--g)) / 2); --k: var(--d2); transform-origin: 50% 0; }
+  html.scn .col.cS { --k: var(--d2); transform-origin: 50% 50%; }
+  html.scn .col.cS, html.scn .col.cP2, html.scn .col.cC { pointer-events: none; }
+  html.scn .scene.full .col.cS, html.scn .scene.full .col.cP2, html.scn .scene.full .col.cC { pointer-events: auto; }
   html.scn .col.c1 { transform-origin: 100% 100%; } html.scn .col.c5 { transform-origin: 0 100%; } html.scn .col.c6 { transform-origin: 100% 0; } html.scn .col.cF { transform-origin: 0 0; }
   html.scn .col.c2 { transform-origin: 100% 50%; } html.scn .col.c4 { transform-origin: 0 50%; } html.scn .col.cP { transform-origin: 50% 100%; }
-  /* bottom middle is not a card either: two plain links, set like the wordmark above */
-  .lc-links { display: none; }
-  html.scn .lc-links { position: absolute; left: calc(33.3333% + .3333 * var(--g)); bottom: 0; width: calc((100% - 2 * var(--g)) / 3); height: calc((100% - 2 * var(--g)) / 3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, 2cqh, 18px); opacity: var(--b1); transform: scale(calc(.35 + .65 * var(--b1))); transform-origin: 50% 0; pointer-events: none; }
-  html.scn .lc-links a { font-family: var(--font-display); font-weight: 800; font-size: clamp(15px, 3cqw, 44px); letter-spacing: -.04em; line-height: 1.1; color: var(--ink); text-decoration: none; white-space: nowrap; }
-  html.scn .lc-links a span { font-weight: 500; font-size: .6em; opacity: .7; }
-  html.scn .lc-links a:hover { opacity: .75; }
-  html.scn .scene.done .lc-links a { pointer-events: auto; }
-  @media (max-width: 760px) { html.scn .lc-links a { white-space: normal; text-align: center; } html.scn .lc-links a span { display: none; } }
+  html.scn .col.cF img { object-position: 50% 18%; }
+  html.scn .col.col-t { background: #161E2E; border: 1px solid #243047; }
+  html.scn .col.col-t .col-cap { background: none; justify-content: center; align-items: center; text-align: center; opacity: 1; }
+  html.scn .col.col-t .col-cap b { font-size: clamp(17px, 3.4cqw, 52px); letter-spacing: -.04em; text-transform: none; }
+  html.scn .col.cC { background: linear-gradient(100deg, #FFFFFF 0%, #E5E7EB 45%, #8B93A1 100%); border: 0; }
+  html.scn .col.cC .col-cap { color: #0B0F19; }
   /* top middle is not a card: the wordmark sits there on the page itself */
   html.scn .col.col-logo { background: none; border: 0; color: var(--ink); display: grid; place-items: center; overflow: visible; }
   html.scn .col-wm { display: grid; justify-items: end; line-height: 1; }
-  html.scn .col-wm b { font-family: var(--font-display); font-weight: 800; font-size: 8.6cqw; letter-spacing: -.055em; line-height: .86; }
+  html.scn .col-wm b { font-family: var(--font-display); font-weight: 800; font-size: min(8.6cqw, calc(26cqh - var(--d) * 6cqh)); letter-spacing: -.055em; line-height: .86; }
   html.scn .col-wm i { font-style: normal; font-family: var(--font-mono); font-weight: 500; font-size: clamp(8px, 1.05cqw, 15px); letter-spacing: .5em; margin-top: .9em; margin-right: -.5em; opacity: .75; }
   html.scn .col-cap { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; position: absolute; inset: 0; padding: clamp(10px, 1.2vw, 20px); color: #FFFFFF; text-decoration: none; opacity: var(--c); pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.82) 100%); }
   html.scn .col-cap small { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .82; }
@@ -678,7 +681,9 @@
   <a class="col c5" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog" tabindex="-1"><img src="/img/maiz-photo.webp" style="object-position: 60% center" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Job search</small><b>maiz</b></span></a>
   <a class="col c6" href="https://www.makingcuepa.com/" data-story="ep-cuepa" aria-haspopup="dialog" tabindex="-1"><img src="/img/cuepa-photo.webp" style="object-position: 38% center" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Workflows and AI enablement</small><b>CUEPA</b></span></a>
   <a class="col cF" href="/founder" tabindex="-1"><img src="/img/founder-story.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Founder</small><b>Marcos Cuellar</b></span></a>
-  <nav class="lc-links" aria-label="More"><a href="#philosophy" tabindex="-1">Our philosophy <span aria-hidden="true">→</span></a><a href="#contact" tabindex="-1">Contact us <span aria-hidden="true">→</span></a></nav>
+  <a class="col cS col-t" tabindex="-1"><span class="col-cap"><b>Syntax<br>&amp; Snax</b></span></a>
+  <a class="col cP2 col-t" href="#philosophy" tabindex="-1"><span class="col-cap"><b>Our philosophy</b></span></a>
+  <a class="col cC col-t" href="#contact" tabindex="-1"><span class="col-cap"><b>Contact us</b></span></a>
   <a class="col cP col-logo" href="#top" tabindex="-1" aria-label="ELIPAN Group: back to top"><span class="col-wm" aria-hidden="true"><b>ELIPAN</b><i>GROUP</i></span></a>
   <script>
   // rotating hero: each visit features the next brand. The featured brand takes the hero photo and the middle column;
@@ -848,8 +853,8 @@
         sp = Math.max(0, Math.min(1, sp)).toFixed(4);
         if (scene.__p !== sp) {
           scene.__p = sp; scene.style.setProperty('--p', sp);
-          var done = sp > .84; if (scene.__done !== done) { scene.__done = done; scene.classList.toggle('done', done); scene.querySelectorAll('.col, .col-mid, .lc-links a').forEach(function (c) { c.tabIndex = done ? 0 : -1; }); }
-          scene.classList.toggle('gone', sp > .25);
+          var done = sp > .57; if (scene.__done !== done) { scene.__done = done; scene.classList.toggle('done', done); scene.querySelectorAll('.col[href], .col-mid').forEach(function (c) { c.tabIndex = done ? 0 : -1; }); }
+          scene.classList.toggle('gone', sp > .17); scene.classList.toggle('full', sp > .97);
         }
       }
       if (story) {
