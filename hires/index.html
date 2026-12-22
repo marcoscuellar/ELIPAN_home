@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLLIN:HIRES · Demos by appointment only</title>
+<meta name="description" content="OLLIN:HIRES, the recruiter side of OLLIN. We are only showing demos by appointment. Request yours.">
+<link rel="canonical" href="https://hires.ollinos.com/">
+<meta property="og:title" content="OLLIN:HIRES · Demos by appointment only">
+<meta property="og:description" content="The recruiter side of OLLIN. Human-Led Intelligence.">
+<meta property="og:url" content="https://hires.ollinos.com/">
+<meta property="og:image" content="https://www.elipangroup.com/img/ollin-hires-photo.webp">
+<link rel="icon" href="/img/ollin-hires-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--body:#1F2937;--muted:#5B6472;--line:#D6D3D1;--amber:#F59E0B;--error:#B91C1C}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--body);font:17px/1.6 Inter,system-ui,sans-serif}
+h1,h2,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:100vh;min-height:100svh}
+.copy{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:36px clamp(20px,5vw,80px)}
+.logo{display:flex;align-items:center;gap:14px;font:800 20px/1 Archivo,Inter,sans-serif;letter-spacing:.16em;color:var(--ink)}
+.logo img{width:44px;height:auto}
+h1{font:900 clamp(46px,6.4vw,96px)/.95 Archivo,Inter,sans-serif;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.lede{margin-top:22px;max-width:48ch}
+form{margin-top:30px;max-width:520px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:600;font-size:15px;color:var(--ink)}
+input{display:block;width:100%;height:50px;margin-top:5px;padding:0 14px;border:1px solid #8A919C;border-radius:10px;background:#fff;color:var(--ink);font:16px Inter,sans-serif}
+button{grid-column:1/-1;height:54px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:700 17px Inter,sans-serif;cursor:pointer}
+button:hover{background:#000}button:disabled{opacity:.6;cursor:default}
+.hp{position:absolute;left:-9999px}
+#msg{margin-top:14px;font-weight:600;max-width:520px}#msg.err{color:var(--error)}
+footer{font-size:14px;color:var(--muted)}
+.photo{position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% center}
+.photo p{position:absolute;left:0;bottom:0;background:var(--amber);color:var(--ink);font:800 20px/1.2 Archivo,Inter,sans-serif;padding:18px 24px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);min-height:0}.photo{height:300px;order:-1}.photo img{object-position:center 40%}.copy{padding-block:26px 30px;gap:30px}.photo p{font-size:16px;padding:12px 20px}}
+@media(max-width:480px){form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<div class="copy">
+<div class="logo"><img src="/img/ollin-hires-mark.png" alt="">OLLIN:HIRES</div>
+<div>
+<h1>Demos by appointment only.</h1>
+<p class="lede">OLLIN:HIRES is the recruiter side of OLLIN. A job order becomes a search target, and a recruiter decides at every gate.</p>
+<form id="f">
+<label>Name<input id="name" name="name" autocomplete="name" maxlength="120" required></label>
+<label>Work email<input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<div class="hp" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div>
+<button id="go">Request an appointment</button>
+</form>
+<p id="msg" role="status"></p>
+</div>
+<footer>An <a href="https://www.elipangroup.com/">ELIPAN Group</a> brand · Chicago</footer>
+</div>
+<div class="photo"><img src="/img/ollin-hires-photo.webp" alt="Three colleagues talking as they walk through a sunlit office atrium"><p>Human-Led Intelligence</p></div>
+</main>
+<script>
+{
+const f=document.getElementById('f'),m=document.getElementById('msg'),b=document.getElementById('go');
+const say=(t,e)=>{m.textContent=t;m.className=e?'err':''};
+f.addEventListener('submit',async ev=>{
+  ev.preventDefault();b.disabled=true;say('Sending…');
+  const d=new FormData(f);
+  try{
+    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.get('name'),email:d.get('email'),company:d.get('company'),message:'OLLIN:HIRES demo request (hires.ollinos.com). Please set up an appointment.'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error);
+    f.hidden=true;say('Got it. We’ll email you to set up a time.');
+  }catch(e){b.disabled=false;say(e.message&&!/fetch|load/i.test(e.message)?e.message:'That didn’t send. Please try again, or email marcoscuellar@elipangroup.com.',true)}
+});
+}
+</script>
+</body>
+</html>
