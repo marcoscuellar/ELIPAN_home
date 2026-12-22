@@ -186,12 +186,15 @@
   .st-cta .arr { font-size: .3em; font-weight: 500; align-self: center; margin-left: -.5em; opacity: .75; color: var(--sage); transition: translate .25s var(--ease); }
   .st-cta:hover .arr { translate: 0 .16em; }
   .st-cta:focus-visible { outline: 3px solid var(--sage); outline-offset: 10px; border-radius: 10px; }
-  .mark { display: none; }
+  .mark, .st-black { display: none; }
+  /* the founder story sits on black that covers the whole screen, edge to edge */
+  html.scn .st-black { display: block; position: fixed; inset: 0; background: #0B0F19; opacity: var(--k); pointer-events: none; }
+  html.scn .b-story { color: #F8FAFC; } html.scn .b-story .st-copy { color: #F8FAFC; } html.scn .b-story .eyebrow { color: #7DD3C8; }
   .ln, .rot { display: block; } .rot i { font-style: normal; } .rot i:not(:last-child) { display: none; }
   /* the story, pinned: one stage, beats layered in the middle, each one driven by scroll */
   html.scn .story { height: calc(100vh - var(--under, 96px) - var(--gap) + 1270vh); --k: 0; }
   html.scn .mark { display: block; position: absolute; left: 0; top: calc(var(--at) * 100vh); width: 1px; height: 1px; }
-  html.scn .st-stage { position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); display: block; padding: 0; overflow: clip; background: var(--bg); }
+  html.scn .st-stage { position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); display: block; padding: 0; overflow: clip; background: transparent; }
   html.scn .beat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(22px, 6vw, 110px); opacity: var(--o, 0); transform: translateY(calc(var(--y, 0) * 1px)); visibility: hidden; will-change: opacity, transform; }
   html.scn .beat.live { visibility: visible; }
   html.scn .b-line { color: var(--ink); align-items: center; text-align: center; }
@@ -632,6 +635,7 @@
   <section class="story" id="why" aria-labelledby="why-h">
     <span class="mark" id="philosophy" style="--at: 4.9" aria-hidden="true"></span>
     <span class="mark" id="brands" style="--at: 8.2" aria-hidden="true"></span>
+    <div class="st-black" aria-hidden="true"></div>
     <div class="st-stage">
       <div class="beat b-line" data-b="0,.04,1.9,2.05">
         <h2 id="why-h" class="st-big" aria-label="Too much time on systems. Not enough time to enjoy family, friends, clients, life.">
@@ -802,7 +806,7 @@
       }
       if (story) {
         var t = (parseFloat(getComputedStyle(stStage).top) - story.getBoundingClientRect().top) / innerHeight;
-        story.style.setProperty('--k', Math.max(0, Math.min(1, (t - 1.9) / .25)).toFixed(3));
+        story.style.setProperty('--k', Math.max(0, Math.min(1, (t - 1.9) / .2, (4.5 - t) / .2)).toFixed(3));
         beats.forEach(function (bt) {
           var w = bt.__w, o = t < w[0] ? 0 : t < w[1] ? (t - w[0]) / (w[1] - w[0]) : t <= w[2] ? 1 : t < w[3] ? 1 - (t - w[2]) / (w[3] - w[2]) : 0;
           var y = (t < w[1] ? 1 - o : t > w[2] ? o - 1 : 0) * bt.__far; o = o.toFixed(3);
