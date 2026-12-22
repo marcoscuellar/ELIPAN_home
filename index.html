@@ -160,23 +160,20 @@
   /* the hero shrinks into the centre of a 3 x 3 grid; the eight cards around it scale in, sides first, then top and bottom */
   html.scn .col { display: block; position: absolute; width: calc((100% - 2 * var(--g)) / 3); height: calc((100% - 2 * var(--g)) / 3); border-radius: 10px; overflow: hidden; background: #0B0F19; color: #FFFFFF; text-decoration: none; --k: var(--b2); opacity: var(--k); transform: scale(calc(.35 + .65 * var(--k))); }
   html.scn .col img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  html.scn .col.c2, html.scn .col.c6 { left: 0; }
-  html.scn .col.c4, html.scn .col.c5 { right: 0; }
-  html.scn .col.c1 { left: calc(33.3333% + .3333 * var(--g)); --k: var(--b1); }
+  html.scn .col.c1, html.scn .col.c2, html.scn .col.c6 { left: 0; }
+  html.scn .col.c4, html.scn .col.c5, html.scn .col.cF { right: 0; }
+  html.scn .col.cP { left: calc(33.3333% + .3333 * var(--g)); --k: var(--b1); }
+  html.scn .col.c1, html.scn .col.cP, html.scn .col.c5 { top: 0; }
   html.scn .col.c2, html.scn .col.c4 { top: calc(33.3333% + .3333 * var(--g)); }
-  html.scn .col.c6, html.scn .col.c1, html.scn .col.c5 { bottom: 0; }
-  html.scn .col.c6 { transform-origin: 100% 0; } html.scn .col.c5 { transform-origin: 0 0; } html.scn .col.c1 { transform-origin: 50% 0; }
-  html.scn .col.c2 { transform-origin: 100% 50%; } html.scn .col.c4 { transform-origin: 0 50%; }
-  /* the top row is not cards: the wordmark fills it, with three plain links underneath */
-  .logo-cell { display: none; }
-  html.scn .logo-cell { position: absolute; left: 0; right: 0; top: 0; height: calc((100% - 2 * var(--g)) / 3); display: flex; flex-direction: row; align-items: center; justify-content: center; gap: clamp(16px, 5cqw, 80px); color: var(--ink); opacity: var(--b1); transform: scale(calc(.6 + .4 * var(--b1))); transform-origin: 50% 100%; pointer-events: none; }
+  html.scn .col.c6, html.scn .col.cF { bottom: 0; }
+  html.scn .col.cF img { object-position: 50% 18%; }
+  html.scn .col.c1 { transform-origin: 100% 100%; } html.scn .col.c5 { transform-origin: 0 100%; } html.scn .col.c6 { transform-origin: 100% 0; } html.scn .col.cF { transform-origin: 0 0; }
+  html.scn .col.c2 { transform-origin: 100% 50%; } html.scn .col.c4 { transform-origin: 0 50%; } html.scn .col.cP { transform-origin: 50% 100%; }
+  /* top middle is not a card: the wordmark sits there on the page itself */
+  html.scn .col.col-logo { background: none; border: 0; color: var(--ink); display: grid; place-items: center; overflow: visible; }
   html.scn .col-wm { display: grid; justify-items: end; line-height: 1; }
-  html.scn .col-wm b { font-family: var(--font-display); font-weight: 800; font-size: min(17cqw, 22cqh); letter-spacing: -.055em; line-height: .8; }
-  html.scn .col-wm i { font-style: normal; font-family: var(--font-mono); font-weight: 500; font-size: clamp(8px, 1.3cqw, 16px); letter-spacing: .5em; margin-top: .7em; margin-right: -.5em; opacity: .75; }
-  html.scn .lc-links { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(2px, 1cqh, 10px); }
-  html.scn .lc-links a { font-family: var(--font-mono); font-size: clamp(10px, 1.3cqw, 16px); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); text-decoration: none; opacity: .85; padding: 6px 0; white-space: nowrap; border-bottom: 1px solid currentColor; }
-  html.scn .lc-links a:hover { opacity: 1; }
-  html.scn .scene.done .lc-links a { pointer-events: auto; }
+  html.scn .col-wm b { font-family: var(--font-display); font-weight: 800; font-size: 8.6cqw; letter-spacing: -.055em; line-height: .86; }
+  html.scn .col-wm i { font-style: normal; font-family: var(--font-mono); font-weight: 500; font-size: clamp(8px, 1.05cqw, 15px); letter-spacing: .5em; margin-top: .9em; margin-right: -.5em; opacity: .75; }
   html.scn .col-cap { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; position: absolute; inset: 0; padding: clamp(10px, 1.2vw, 20px); color: #FFFFFF; text-decoration: none; opacity: var(--c); pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.82) 100%); }
   html.scn .col-cap small { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .82; }
   html.scn .col-cap b { font-family: var(--font-display); font-weight: 800; font-size: clamp(15px, 1.55vw, 24px); letter-spacing: -.02em; line-height: 1.05; }
@@ -672,7 +669,8 @@
   <a class="col c4" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog" tabindex="-1"><img src="/img/nenemi.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>AI, one-on-one</small><b>VAMOS</b></span></a>
   <a class="col c5" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog" tabindex="-1"><img src="/img/maiz-photo.webp" style="object-position: 60% center" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Job search</small><b>maiz</b></span></a>
   <a class="col c6" href="https://www.makingcuepa.com/" data-story="ep-cuepa" aria-haspopup="dialog" tabindex="-1"><img src="/img/cuepa-photo.webp" style="object-position: 38% center" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Workflows and AI enablement</small><b>CUEPA</b></span></a>
-  <div class="logo-cell"><span class="col-wm" aria-hidden="true"><b>ELIPAN</b><i>GROUP</i></span><nav class="lc-links" aria-label="More"><a href="/founder" tabindex="-1">Founder</a><a href="#philosophy" tabindex="-1">Our philosophy</a><a href="#contact" tabindex="-1">Contact</a></nav></div>
+  <a class="col cF" href="/founder" tabindex="-1"><img src="/img/founder-story.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Founder</small><b>Marcos Cuellar</b></span></a>
+  <a class="col cP col-logo" href="#top" tabindex="-1" aria-label="ELIPAN Group: back to top"><span class="col-wm" aria-hidden="true"><b>ELIPAN</b><i>GROUP</i></span></a>
   <script>
   // rotating hero: each visit features the next brand. The featured brand takes the hero photo and the middle column;
   // OLLIN:SALES then takes that brand's place in the row. ?hero=nenemi (or maiz, vamos, hires, cuepa, sales) shows one on demand.
@@ -841,7 +839,7 @@
         sp = Math.max(0, Math.min(1, sp)).toFixed(4);
         if (scene.__p !== sp) {
           scene.__p = sp; scene.style.setProperty('--p', sp);
-          var done = sp > .84; if (scene.__done !== done) { scene.__done = done; scene.classList.toggle('done', done); scene.querySelectorAll('.col, .col-mid, .lc-links a').forEach(function (c) { c.tabIndex = done ? 0 : -1; }); }
+          var done = sp > .84; if (scene.__done !== done) { scene.__done = done; scene.classList.toggle('done', done); scene.querySelectorAll('.col, .col-mid').forEach(function (c) { c.tabIndex = done ? 0 : -1; }); }
           scene.classList.toggle('gone', sp > .25);
         }
       }
