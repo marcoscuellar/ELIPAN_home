@@ -169,12 +169,12 @@
   html.scn .col.c2 { transform-origin: 100% 50%; } html.scn .col.c4 { transform-origin: 0 50%; }
   /* the top row is not cards: the wordmark fills it, with three plain links underneath */
   .logo-cell { display: none; }
-  html.scn .logo-cell { position: absolute; left: 0; right: 0; top: 0; height: calc((100% - 2 * var(--g)) / 3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2.2cqh, 20px); color: var(--ink); opacity: var(--b1); transform: scale(calc(.6 + .4 * var(--b1))); transform-origin: 50% 100%; pointer-events: none; }
+  html.scn .logo-cell { position: absolute; left: 0; right: 0; top: 0; height: calc((100% - 2 * var(--g)) / 3); display: flex; flex-direction: row; align-items: center; justify-content: center; gap: clamp(16px, 5cqw, 80px); color: var(--ink); opacity: var(--b1); transform: scale(calc(.6 + .4 * var(--b1))); transform-origin: 50% 100%; pointer-events: none; }
   html.scn .col-wm { display: grid; justify-items: end; line-height: 1; }
-  html.scn .col-wm b { font-family: var(--font-display); font-weight: 800; font-size: min(21cqw, 22cqh); letter-spacing: -.055em; line-height: .8; }
+  html.scn .col-wm b { font-family: var(--font-display); font-weight: 800; font-size: min(17cqw, 22cqh); letter-spacing: -.055em; line-height: .8; }
   html.scn .col-wm i { font-style: normal; font-family: var(--font-mono); font-weight: 500; font-size: clamp(8px, 1.3cqw, 16px); letter-spacing: .5em; margin-top: .7em; margin-right: -.5em; opacity: .75; }
-  html.scn .lc-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(14px, 3cqw, 40px); }
-  html.scn .lc-links a { font-family: var(--font-mono); font-size: clamp(11px, 1.2cqw, 14px); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); text-decoration: none; opacity: .8; padding: 8px 0; border-bottom: 1px solid currentColor; }
+  html.scn .lc-links { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(2px, 1cqh, 10px); }
+  html.scn .lc-links a { font-family: var(--font-mono); font-size: clamp(10px, 1.3cqw, 16px); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); text-decoration: none; opacity: .85; padding: 6px 0; white-space: nowrap; border-bottom: 1px solid currentColor; }
   html.scn .lc-links a:hover { opacity: 1; }
   html.scn .scene.done .lc-links a { pointer-events: auto; }
   html.scn .col-cap { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; position: absolute; inset: 0; padding: clamp(10px, 1.2vw, 20px); color: #FFFFFF; text-decoration: none; opacity: var(--c); pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.82) 100%); }
