@@ -25,7 +25,7 @@ a{color:inherit}
 main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:88vh;min-height:88svh}
 .copy{display:flex;flex-direction:column;gap:clamp(32px,8vh,90px);padding:36px clamp(20px,5vw,80px)}
 .logo{display:flex;align-items:center;gap:14px;font:800 20px/1 Archivo,Inter,sans-serif;letter-spacing:.16em;color:var(--ink)}
-.logo img{width:44px;height:auto}
+.logo img{width:44px;height:auto}.logo .word{width:190px}
 h1{font:900 clamp(46px,6.4vw,96px)/.95 Archivo,Inter,sans-serif;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
 .lede{margin-top:22px;max-width:48ch}
 form{margin-top:30px;max-width:520px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -36,7 +36,7 @@ button:hover{background:#000}button:disabled{opacity:.6;cursor:default}
 .hp{position:absolute;left:-9999px}
 #msg{margin-top:14px;font-weight:600;max-width:520px}#msg.err{color:var(--error)}
 footer{font-size:14px;color:var(--muted)}
-.photo{background:var(--amber);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:clamp(24px,4vw,56px)}
+.photo{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:clamp(24px,4vw,56px)}
 .photo img{display:block;width:min(100%,560px,66vh);height:auto}
 .photo p{color:var(--ink);font:800 clamp(20px,2vw,28px)/1.2 Archivo,Inter,sans-serif}
 .how{background:#0A1F3D;color:#fff;padding:clamp(48px,7vw,96px) clamp(20px,5vw,80px)}
@@ -59,7 +59,7 @@ footer{padding:24px clamp(20px,5vw,80px)}
 <body>
 <main>
 <div class="copy">
-<div class="logo"><img src="/img/ollin-hires-mark.png" alt="">OLLIN:HIRES</div>
+<div class="logo"><img src="/img/ollin-hires-mark.png" alt=""><img class="word" src="/img/ollin-hires-wordmark.png" alt="OLLIN:HIRES"></div>
 <div>
 <h1>Demos by appointment only.</h1>
 <p class="lede">OLLIN:HIRES is the recruiter side of OLLIN. A job order becomes a search target, and a recruiter decides at every gate.</p>
@@ -72,7 +72,7 @@ footer{padding:24px clamp(20px,5vw,80px)}
 <p id="msg" role="status"></p>
 </div>
 </div>
-<div class="photo"><img src="/img/ollin-hires-h-people.webp" width="1100" height="1117" alt="The OLLIN:HIRES H, filled with a photo of three colleagues talking as they walk through a sunlit office"><p>Human-Led Intelligence</p></div>
+<div class="photo"><img src="/img/ollin-hires-h-people.webp" width="1200" height="1224" alt="The OLLIN:HIRES logo mark with three colleagues walking and talking inside it"><p>Human-Led Intelligence</p></div>
 </main>
 <section class="how" id="how">
 <h2>One job order.<br>One approved Matrix.</h2>
