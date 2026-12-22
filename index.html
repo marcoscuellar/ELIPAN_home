@@ -601,7 +601,6 @@
       <a class="l" href="#why">Why we exist</a>
       <a class="l" href="#brands">Brands</a>
       <a class="l" href="#philosophy">How we work</a>
-      <a class="l" href="#founder">About</a>
       <a class="btn btn-primary btn-sm" href="mailto:marcoscuellar@elipangroup.com?subject=The%20Human%20Advantage%20briefing" aria-label="Get the 2027 briefing: The Human Advantage, by email"><span class="nb-l">Get the</span> 2027 briefing</a>
     </nav>
   </div>
@@ -684,27 +683,6 @@
         <div class="bb-txt sub" data-b="11.1,11.32,99,99"><p class="eyebrow">Workforce sales intelligence</p><h4 class="st-big">OLLIN:SALES</h4><p class="bb-p">We find the signal. You build the relationship. OLLIN GO is built in, and nothing sends without your yes.</p><a class="bb-more" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog">See the story <span class="arr" aria-hidden="true">→</span></a></div>
       </div></div>
       <div class="beat b-contact" data-b="12,12.2,99,99"><a class="st-cta" href="#contact">Contact us <span class="arr" aria-hidden="true">↓</span></a></div>
-    </div>
-  </section>
-  </div>
-
-  <div class="sheet">
-  <!-- Founder: same layout as the founder section on ollinos.com -->
-  <section class="founder" id="founder" aria-labelledby="founder-h">
-    <div class="founder-copy" data-float>
-      <span class="eyebrow">Marcos Cuellar · Founder</span>
-      <h2 id="founder-h">The work came <br>before the <br>technology.</h2>
-      <blockquote>&ldquo;Our main philosophy for everything we do: will this tool, feature or button make someone more efficient, fulfilled or productive? If the answer is no, we don&rsquo;t take it on.&rdquo;</blockquote>
-      <p>I spent 14+ years in staffing and workforce strategy, watching the tools change while the way people actually worked stayed the same. That&rsquo;s how I approach AI now: start with the work, understand the people doing it, and build from there.</p>
-      <p>OLLIN came from the staffing desk. NENEMI came from living with ADHD and never finding a tool that fit. Different problems, same approach: figure out what&rsquo;s missing before building anything new.</p>
-      <p>ELIPAN is named for my mother. Her joy, her hard work and her drive to see others thrive are the spirit behind everything we build.</p>
-      <ul class="creds" aria-label="Background">
-        <li><b>14+ years</b><span>Contingent workforce and staff augmentation strategy</span></li>
-        <li><b>Duke University</b><span>Outcomes and purposeful design</span></li>
-        <li><b>Nearly 4 years</b><span>Behind NENEMI</span></li>
-        <li><b>Google</b><span>AI certification</span></li>
-        <li><b>Cybersecurity</b><span>Certified</span></li>
-      </ul>
     </div>
   </section>
   </div>
@@ -816,7 +794,7 @@
         if (rot) { var rn = Math.min(3, Math.floor(Math.max(0, (t - rot.a) / (rot.b - rot.a)) * 4)); if (rot.n !== rn) { rot.n = rn; rot.el.style.setProperty('--n', rn); } }
       }
       var line = scrollY + innerHeight * .45, cur = '';
-      ['philosophy', 'brands', 'founder'].forEach(function (id) { var el = document.getElementById(id); if (el && placeOf(el) <= line) cur = id; });
+      ['philosophy', 'brands'].forEach(function (id) { var el = document.getElementById(id); if (el && placeOf(el) <= line) cur = id; });
       var contact = document.getElementById('contact'); if (contact && placeOf(contact) <= line) cur = '';
       document.querySelectorAll('.links a.l').forEach(function (a) { a.setAttribute('aria-current', cur && a.getAttribute('href') === '#' + cur ? 'true' : 'false'); });
     }
@@ -847,7 +825,7 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) navLinks.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'); }); });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['brands', 'philosophy', 'founder'].forEach(function (id) { io.observe(document.getElementById(id)); });
+    ['brands', 'philosophy'].forEach(function (id) { io.observe(document.getElementById(id)); });
   }
 
   // light / dark switch (light leads)
