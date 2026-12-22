@@ -10,7 +10,7 @@
 - AMPARO: Advisory. Cybersecurity, privacy, workflows and responsible AI for small businesses (assess, protect, maintain). Contact by email.
 
 ## Reading
-- The Human Advantage: ELIPAN Group's briefing on what is coming in 2027 for AI and work. Staffing edition first; real estate and education to follow. Ask by email.
+- [The Human Advantage](https://2027.elipangroup.com/): ELIPAN Group's briefing on what is coming in 2027 for AI and work. Staffing edition first; real estate and education to follow. Free to read.
 
 ## How we work
 - CHIMAL, our audit: every draft is checked four ways before it ships (cites its source, a second AI tries to break it, checked line by line, a person decides).
