@@ -1,3 +1,8 @@
 {
-  "cleanUrls": true
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    { "src": "/", "has": [{ "type": "host", "value": "hires.ollinos.com" }], "dest": "/hires/index.html" },
+    { "src": "/founder/?", "dest": "/founder.html" },
+    { "handle": "filesystem" }
+  ]
 }
