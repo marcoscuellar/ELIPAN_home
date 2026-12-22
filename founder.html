@@ -34,7 +34,7 @@
   :root[data-theme="dark"] {
     /* Carbon Keynote (the card system's dark palette) */
     --bg:#0B0F19; --card:#161E2E; --raised:#1C2538; --ink:#F8FAFC; --body:#E2E8F0; --muted:#94A3B8; --line:#243047; --divider:#34435E;
-    --sage:#38BDF8; --sage-ink:#38BDF8; --sage-tint:#0F2235; --on-sage:#0B0F19; --focus:#38BDF8; --st-blue:#38BDF8; --night:#0B0F19; --error:#F87171;
+    --sage:#F8FAFC; --sage-ink:#F8FAFC; --sage-tint:#1C2538; --on-sage:#0B0F19; --focus:#F8FAFC; --st-blue:#F8FAFC; --grad:linear-gradient(90deg,#F59E0B,#F97316); --night:#0B0F19; --error:#F87171;
     --shadow-card:none;
     --shadow-lift:none;
     color-scheme: dark;
@@ -57,6 +57,7 @@
   .btn { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--sage); color: var(--on-sage); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
   .btn.sq { border-radius: 10px; min-height: 48px; padding: 0 26px; font-size: 16px; }
   .btn:hover { filter: brightness(1.08); }
+  :root[data-theme="dark"] .btn { background: var(--grad); }
   a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 10px; }
   main { padding-top: clamp(40px, 9vh, 96px); padding-bottom: clamp(48px, 9vh, 110px); }
   .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--sage-ink); }
