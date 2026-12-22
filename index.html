@@ -201,6 +201,17 @@
   .mark, .st-black { display: none; }
   /* the founder story sits on black that covers the whole screen, edge to edge */
   html.scn .st-black { display: block; position: fixed; inset: 0; background: #0B0F19; transform: translateY(calc((1 - var(--k1, 0)) * 101% - var(--k2, 0) * 101%)); pointer-events: none; will-change: transform; }
+  /* the founder's photo rides in with the story and stays beside it for both slides */
+  .b-me { display: none; }
+  html.scn .b-me { display: flex; align-items: flex-end; pointer-events: none; }
+  html.scn .b-me img { display: block; width: min(30vw, 62vh, 440px); aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 18%; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); }
+  @media (min-width: 701px) { html.scn .b-story .st-copy, html.scn .b-story .eyebrow { max-width: calc(100% - min(30vw, 62vh, 440px) - clamp(28px, 5vw, 80px)); } }
+  @media (max-width: 700px) {
+    html.scn .beat.b-me { justify-content: flex-start; align-items: flex-start; padding-top: 78px; }
+    html.scn .b-me img { width: clamp(72px, 13vh, 120px); aspect-ratio: 1; object-position: 50% 12%; }
+    html.scn .b-story .st-copy { font-size: clamp(16px, min(5.6vw, 2.75vh), 26px); gap: .8em; }
+    html.scn .beat.b-story { justify-content: flex-start; padding-top: calc(78px + clamp(72px, 13vh, 120px) + clamp(12px, 2.2vh, 22px)); }
+  }
   html.scn .b-story { color: #F8FAFC; } html.scn .b-story .st-copy { color: #F8FAFC; } html.scn .b-story .eyebrow { color: #7DD3C8; }
   /* dark mode: the story panel lifts to the card colour and its label uses the dark accent */
   :root[data-theme="dark"].scn .st-black { background: #161E2E; }
@@ -697,6 +708,7 @@
           <span class="rot sub" data-b=".76,.9,99,99" data-rot=".9,1.75" aria-hidden="true"><span class="rot-in"><i>family.</i><i>friends.</i><i>clients.</i><i>life.</i></span></span>
         </h2>
       </div>
+      <div class="beat b-me" data-b="2.27,2.52,4.44,4.71" data-far><img src="/img/founder-story.webp" width="800" height="951" alt="Marcos Cuellar, founder of ELIPAN Group" loading="lazy" decoding="async"></div>
       <div class="beat b-story" data-b="2.27,2.42,3.22,3.49">
         <p class="eyebrow">That&rsquo;s where ELIPAN started</p>
         <div class="st-copy">
