@@ -173,7 +173,11 @@
   html.scn .col.col-t .col-cap b { font-size: clamp(22px, 3.4vw, 52px); letter-spacing: -.04em; }
   html.scn .col.cC { background: linear-gradient(100deg, #FFFFFF 0%, #E5E7EB 45%, #8B93A1 100%); border: 0; color: #0B0F19; }
   html.scn .col.cC .col-cap { color: #0B0F19; }
-  html.scn .col.cF img { object-position: 50% 18%; }
+  /* top middle is not a card: the wordmark sits there on the page itself */
+  html.scn .col.col-logo { background: none; border: 0; color: var(--ink); display: grid; place-items: center; overflow: visible; }
+  html.scn .col-wm { display: grid; justify-items: end; line-height: 1; }
+  html.scn .col-wm b { font-family: var(--font-display); font-weight: 800; font-size: 8.6cqw; letter-spacing: -.055em; line-height: .86; }
+  html.scn .col-wm i { font-style: normal; font-family: var(--font-mono); font-weight: 500; font-size: clamp(8px, 1.05cqw, 15px); letter-spacing: .5em; margin-top: .9em; margin-right: -.5em; opacity: .75; }
   html.scn .col-cap { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; position: absolute; inset: 0; padding: clamp(10px, 1.2vw, 20px); color: #FFFFFF; text-decoration: none; opacity: var(--c); pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.82) 100%); }
   html.scn .col-cap small { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .82; }
   html.scn .col-cap b { font-family: var(--font-display); font-weight: 800; font-size: clamp(15px, 1.55vw, 24px); letter-spacing: -.02em; line-height: 1.05; }
@@ -670,9 +674,9 @@
   <a class="col c4" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog" tabindex="-1"><img src="/img/nenemi.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>AI, one-on-one</small><b>VAMOS</b></span></a>
   <a class="col c5" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog" tabindex="-1"><img src="/img/maiz-photo.webp" style="object-position: 60% center" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Job search</small><b>maiz</b></span></a>
   <a class="col c6" href="https://www.makingcuepa.com/" data-story="ep-cuepa" aria-haspopup="dialog" tabindex="-1"><img src="/img/cuepa-photo.webp" style="object-position: 38% center" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Workflows and AI enablement</small><b>CUEPA</b></span></a>
-  <a class="col cP col-t" href="#philosophy" tabindex="-1"><span class="col-cap"><small>How we work</small><b>Our philosophy</b></span></a>
+  <a class="col cP col-logo" href="#top" tabindex="-1" aria-label="ELIPAN Group: back to top"><span class="col-wm" aria-hidden="true"><b>ELIPAN</b><i>GROUP</i></span></a>
   <a class="col cC col-t" href="#contact" tabindex="-1"><span class="col-cap"><small>Get in touch</small><b>Contact us</b></span></a>
-  <a class="col cF" href="/founder" tabindex="-1"><img src="/img/founder-story.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Founder</small><b>Marcos Cuellar</b></span></a>
+  <a class="col cF col-t" href="#philosophy" tabindex="-1"><span class="col-cap"><small>How we work</small><b>Our philosophy</b></span></a>
   <script>
   // rotating hero: each visit features the next brand. The featured brand takes the hero photo and the middle column;
   // OLLIN:SALES then takes that brand's place in the row. ?hero=nenemi (or maiz, vamos, hires, cuepa, sales) shows one on demand.
