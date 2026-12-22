@@ -151,6 +151,7 @@
   html.scn .frame.hero-photo::before { opacity: calc(1 - var(--a)); }
   html.scn .frame.hero-photo .hero { position: absolute; left: 50%; bottom: clamp(30px, 6vh, 64px); width: calc(100cqw - 2 * clamp(26px, 4.4vw, 64px)); translate: -50% 0; transform-origin: 50% 100%; opacity: calc(1 - var(--a) * 2.4); scale: calc(1 - var(--a) * .08); }
   html.scn .hero-word { font-size: 27cqw; left: 50%; right: auto; width: 100cqw; translate: -50% 0; opacity: calc(1 - var(--a) * 2.6); top: calc(40cqh - 13cqw - var(--a) * 6%); }
+  @media (max-width: 860px) { .frame.hero-photo .hero-bg, .frame.hero-photo .hero-ppl { object-position: var(--hero-pos-m, var(--hero-pos, center)); } }
   @media (max-width: 860px) { html.scn .hero-word { font-size: 27cqw; top: calc(clamp(16px, 3vh, 34px) - var(--a) * 6%); } .hero-word { top: clamp(16px, 3vh, 34px); } }
   html.scn .frame.hero-photo::after { opacity: calc(1 - var(--a)); }
   html.scn .scene.gone .hero { visibility: hidden; }
@@ -625,7 +626,7 @@
   <div class="sheet flow">
   <!-- 1. Hero scene: as you scroll, the hero narrows to the middle column and the other brands slide in beside it -->
   <div class="scene" id="scene"><div class="stage">
-  <section class="frame hero-photo" id="top" aria-label="Introduction"><img class="hero-bg" src="/img/hero-office.webp" width="1672" height="941" alt="" fetchpriority="high" decoding="async"><span class="hero-word" aria-hidden="true">ELIPAN<i>Group</i></span><img class="hero-ppl" src="/img/hero-office-man.webp" width="1672" height="941" alt="" fetchpriority="high" decoding="async"><div class="w hero" data-float>
+  <section class="frame hero-photo" id="top" aria-label="Introduction"><img class="hero-bg" id="hero-bg" width="1672" height="941" alt="" fetchpriority="high" decoding="async"><noscript><img class="hero-bg" src="/img/hero-office.webp" width="1672" height="941" alt=""></noscript><span class="hero-word" aria-hidden="true">ELIPAN<i>Group</i></span><img class="hero-ppl" id="hero-ppl" width="1672" height="941" alt="" fetchpriority="high" decoding="async"><noscript><img class="hero-ppl" src="/img/hero-office-man.webp" width="1672" height="941" alt=""></noscript><div class="w hero" data-float>
     <p class="eyebrow">Human-centered. Intentionally governed.</p>
     <h1><span class="ln"><span>Building intelligence</span></span> <span class="ln"><span>around the human</span></span> <span class="ln"><span>experience.</span></span></h1>
     <div class="hero-side">
@@ -641,6 +642,36 @@
   <a class="col c2" href="#" data-story="ep-ollin-hires" aria-haspopup="dialog" tabindex="-1"><img src="/img/ollin-hires-photo.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Recruiting intelligence</small><b>OLLIN:HIRES</b></span></a>
   <a class="col c4" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog" tabindex="-1"><img src="/img/nenemi.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>AI, one-on-one</small><b>VAMOS</b></span></a>
   <a class="col c5" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog" tabindex="-1"><img src="/img/maiz-photo.webp" style="object-position: 60% center" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Job search</small><b>maiz</b></span></a>
+  <script>
+  // rotating hero: each visit features the next brand. The featured brand takes the hero photo and the middle column;
+  // OLLIN:SALES then takes that brand's place in the row. ?hero=nenemi (or maiz, vamos, hires, sales) shows one on demand.
+  (function () {
+    var H = [
+      { k: 'sales',  id: 'ep-ollin-os',    f: 'office',  p: 'office-man',  pos: 'center',     m: '62% center' },
+      { k: 'nenemi', id: 'ep-nenemi',      f: 'think',   p: 'think-ppl',   pos: '70% center', m: '73% center' },
+      { k: 'hires',  id: 'ep-ollin-hires', f: 'tour',    p: 'tour-ppl',    pos: 'center',     m: '54% center' },
+      { k: 'vamos',  id: 'ep-vamos',       f: 'coffee',  p: 'coffee-ppl',  pos: 'center',     m: '52% center' },
+      { k: 'maiz',   id: 'ep-maiz',        f: 'meeting', p: 'meeting-ppl', pos: 'center',     m: '56% center' }
+    ];
+    var i = -1, q = /[?&]hero=([a-z]+)/.exec(location.search);
+    if (q) H.forEach(function (h, n) { if (h.k === q[1]) i = n; });
+    if (i < 0) {
+      try { var last = localStorage.getItem('elipan_hero'); i = last === null ? Math.floor(Math.random() * H.length) : (parseInt(last, 10) + 1) % H.length; if (!(i >= 0)) i = 0; localStorage.setItem('elipan_hero', i); }
+      catch (e) { i = Math.floor(Math.random() * H.length); }
+    }
+    var h = H[i], top = document.getElementById('top');
+    top.style.setProperty('--hero-pos', h.pos); top.style.setProperty('--hero-pos-m', h.m); top.setAttribute('data-hero', h.k);
+    document.getElementById('hero-bg').src = '/img/hero-' + h.f + '.webp';
+    document.getElementById('hero-ppl').src = '/img/hero-' + h.p + '.webp';
+    if (i) {
+      var mid = top.querySelector('.col-mid'), col = document.querySelector('.col[data-story="' + h.id + '"]'), cap = col.querySelector('.col-cap'), img = col.querySelector('img');
+      var href = mid.getAttribute('href'), inner = mid.innerHTML;
+      mid.setAttribute('href', col.getAttribute('href')); mid.setAttribute('data-story', h.id); mid.innerHTML = cap.innerHTML;
+      col.setAttribute('href', href); col.setAttribute('data-story', 'ep-ollin-os'); cap.innerHTML = inner;
+      img.src = '/img/ollin-sales-photo.webp'; img.style.objectPosition = '62% center';
+    }
+  })();
+  </script>
   </div></div>
   </div>
 
