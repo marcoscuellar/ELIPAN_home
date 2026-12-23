@@ -58,6 +58,10 @@
   .btn.sq { border-radius: 10px; min-height: 48px; padding: 0 26px; font-size: 16px; }
   .btn:hover { filter: brightness(1.08); }
   :root[data-theme="dark"] .btn { background: var(--grad); }
+  /* dark: the credentials sit on a white card */
+  :root[data-theme="dark"] .creds { background: #FFFFFF; border-radius: 10px; padding: clamp(18px, 2.4vw, 28px); }
+  :root[data-theme="dark"] .creds li { border-top-color: #E7E5E4; color: #1F2937; }
+  :root[data-theme="dark"] .creds b { background: #CCFBF1; color: #0F766E; }
   a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 10px; }
   main.w { padding-top: clamp(36px, 8vh, 88px); padding-bottom: clamp(40px, 7vh, 84px); }
   .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--sage-ink); }
