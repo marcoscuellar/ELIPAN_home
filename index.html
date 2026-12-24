@@ -162,12 +162,12 @@
   /* the wordmark is a window: white letters cut into black. Scrolling fills them with the photo, then flies through the I until the photo owns the screen. */
   html.scn .hero-mask { display: grid; place-items: center; position: absolute; inset: -2px; z-index: 0; background: #000000; mix-blend-mode: multiply; pointer-events: none; transform-origin: 38.55% 50%; transform: scale(calc(1 + var(--z) * var(--z) * var(--z) * 46)); opacity: clamp(0, (1 - var(--z)) * 9, 1); }
   .hm-w { position: relative; display: block; font-family: var(--font-display); font-weight: 800; font-size: 27cqw; line-height: .8; letter-spacing: -.055em; color: #FFFFFF; white-space: nowrap; }
-  .hm-w b { display: inline-block; font-weight: 800; animation: hm-in 1s cubic-bezier(.16,.8,.2,1) both; animation-delay: calc(var(--i) * 80ms + 120ms); }
-  .hm-w i { position: absolute; right: 0; top: 100%; margin: .16em -.3em 0 0; font-style: normal; font-family: var(--font-mono); font-weight: 500; font-size: max(11px, .07em); line-height: 1; letter-spacing: .62em; text-transform: uppercase; animation: hm-fade .9s ease both 1s; }
-  @keyframes hm-in { from { opacity: 0; transform: translateY(.42em) scale(.94); } }
+  .hm-w b { display: inline-block; font-weight: 800; animation: hm-in 2.6s cubic-bezier(.3,.1,.2,1) both; animation-delay: calc(var(--i) * 110ms + 250ms); }
+  .hm-w i { position: absolute; right: 0; top: 100%; margin: .16em -.3em 0 0; font-style: normal; font-family: var(--font-mono); font-weight: 500; font-size: max(11px, .07em); line-height: 1; letter-spacing: .62em; text-transform: uppercase; animation: hm-fade 1.4s ease both 2.4s; }
+  @keyframes hm-in { from { opacity: 0; filter: blur(14px); } }
   @keyframes hm-fade { from { opacity: 0; } }
-  html.scn .stage .frame.hero-photo .hero { animation: hm-fade .9s ease both 1.2s; }
-  html.scn .cue { display: grid; justify-items: center; gap: 8px; position: absolute; z-index: 1; left: 50%; bottom: 12px; translate: -50% 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: .34em; text-transform: uppercase; color: rgba(255,255,255,.7); opacity: calc(1 - var(--z) * 8); pointer-events: none; animation: hm-fade .9s ease both 1.6s; }
+  html.scn .stage .frame.hero-photo .hero { animation: hm-fade 1.4s ease both 2.9s; }
+  html.scn .cue { display: grid; justify-items: center; gap: 8px; position: absolute; z-index: 1; left: 50%; bottom: 12px; translate: -50% 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: .34em; text-transform: uppercase; color: rgba(255,255,255,.7); opacity: calc(1 - var(--z) * 8); pointer-events: none; animation: hm-fade 1.2s ease both 3.6s; }
   html.scn .cue::after { content: ""; width: 1px; height: 26px; background: linear-gradient(180deg, #FFFFFF, rgba(255,255,255,0)); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
   @keyframes cue { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
   html.scn .frame.hero-photo .hero { bottom: clamp(64px, 11vh, 104px); }
@@ -261,6 +261,11 @@
   .bb-still { cursor: default; } .b-phil .bb-txt, .b-std .bb-txt { min-width: 0; }
   @media (min-width: 761px) { html.scn .b-phil { text-align: left; } html.scn .b-phil .st-copy { margin-left: 0; } html.scn .b-std .st-sub { margin-left: 0; } }
   @media (max-width: 760px) { .b-phil .bb-img { display: none; } }
+  /* philosophy: always left-aligned; each paragraph unfolds from its top edge as it fades in */
+  html.scn .b-phil, html.scn .b-phil .bb { text-align: left; } html.scn .b-phil .st-copy { margin-left: 0; margin-right: 0; }
+  html.scn .b-phil .st-big { max-width: 12em; }
+  html.scn .b-phil .st-copy .sub { transform-origin: 0 0; transform: perspective(900px) translateY(calc(var(--y, 0) * .35px)) rotateX(calc(var(--y, 0) * -1.9deg)); }
+  html.scn .b-phil .bb-img.sub { transform-origin: 0 50%; transform: perspective(1400px) rotateY(calc(var(--y, 0) * .3deg)) translateY(calc(var(--y, 0) * .3px)); }
   /* from principle to practice: five photo cards, staggered */
   .pr { width: min(100%, 1180px); margin: 0 auto; } .pr-h { text-align: center; } .pr-h .st-sub { margin-left: auto; margin-right: auto; }
   .pr-g { list-style: none; margin: clamp(18px, 3.6vh, 36px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 16px); }
