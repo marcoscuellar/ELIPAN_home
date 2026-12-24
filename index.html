@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="ELIPAN Group · Building intelligence around the human experience">
 <meta name="twitter:description" content="ELIPAN Group builds human-governed AI brands that simplify how we live and work: OLLIN, OLLIN:HIRES, NENEMI, VAMOS, maiz and CUEPA, plus AMPARO advisory. Founded in Chicago.">
 <meta name="twitter:image" content="https://www.elipangroup.com/img/og-elipan-quote.jpg">
-<meta name="theme-color" content="#0B0F19">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20200%20200%27%3E%3Crect%20width=%27200%27%20height=%27200%27%20rx=%2744%27%20fill=%27%230A0A0A%27/%3E%3Cpolygon%20fill=%27none%27%20stroke=%27white%27%20stroke-width=%2718%27%20points=%27100,26%20164,63%20164,137%20100,174%2036,137%2036,63%27/%3E%3Cpolygon%20fill=%27%238FAE8B%27%20points=%27100,10%20177.9,55%20177.9,145%20100,190%2022.1,145%2022.1,55%27%20transform=%27translate(100%20100)%20scale(0.32)%20translate(-100%20-100)%27/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ELIPAN Group","url":"https://www.elipangroup.com/","slogan":"Intelligent design to enhance human life.","email":"marcoscuellar@elipangroup.com","description":"ELIPAN Group builds human-governed AI brands that simplify how we live and work: OLLIN, OLLIN:HIRES, NENEMI, VAMOS, maiz and CUEPA, plus AMPARO advisory. Founded in Chicago.","logo":"https://www.elipangroup.com/img/og-elipan.jpg","founder":{"@type":"Person","name":"Marcos Cuellar","jobTitle":"Founder","url":"https://www.elipangroup.com/#founder","image":"https://www.elipangroup.com/img/founder.webp","description":"Founder of ELIPAN Group in Chicago. 14+ years in staffing and workforce strategy; built OLLIN from the staffing desk and NENEMI from living with ADHD. The work came before the technology.","knowsAbout":["Applied AI","Contingent staff augmentation","Workforce strategy","ADHD productivity tools","Workflow design"]},"address":{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"},"brand":[{"@type":"Brand","name":"OLLIN","url":"https://www.ollinos.com/"},{"@type":"Brand","name":"OLLIN:HIRES"},{"@type":"Brand","name":"NENEMI","url":"https://www.mynenemi.com/"},{"@type":"Brand","name":"VAMOS","url":"https://heyvamos.app/"},{"@type":"Brand","name":"maiz","url":"https://getmaiz.com/"},{"@type":"Brand","name":"AMPARO"}]}</script>
 <script>
@@ -45,8 +45,8 @@
   }
   :root[data-theme="dark"] {
     /* Carbon Keynote (the card system's dark palette) */
-    --bg:#0B0F19; --card:#161E2E; --raised:#1C2538; --ink:#FFFFFF; --body:#FFFFFF; --muted:#D1D5DB; --line:#243047; --divider:#34435E;
-    --sage:#FFFFFF; --sage-ink:#2DD4BF; --sage-tint:#1C2538; --on-sage:#0B0F19; --focus:#FFFFFF; --st-blue:#FFFFFF; --grad:linear-gradient(100deg,#FFFFFF 0%,#99F6E4 45%,#2DD4BF 100%); --grad-text:linear-gradient(180deg,#FFFFFF 15%,#2DD4BF 100%); --night:#0B0F19; --error:#F87171;
+    --bg:#000000; --card:#101010; --raised:#1A1A1A; --ink:#FFFFFF; --body:#FFFFFF; --muted:#D1D5DB; --line:#262626; --divider:#3A3A3A;
+    --sage:#FFFFFF; --sage-ink:#2DD4BF; --sage-tint:#1A1A1A; --on-sage:#000000; --focus:#FFFFFF; --st-blue:#FFFFFF; --grad:linear-gradient(100deg,#FFFFFF 0%,#99F6E4 45%,#2DD4BF 100%); --grad-text:linear-gradient(180deg,#FFFFFF 15%,#2DD4BF 100%); --night:#000000; --error:#F87171;
     --shadow-card:none;
     --shadow-lift:none;
     color-scheme: dark;
@@ -112,16 +112,16 @@
   .hero .btns { margin-top: 44px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .hero-mark { width: 96px; height: 96px; margin: 0 auto 36px; color: var(--ink); display: block; }
   /* hero photo: full-bleed image under a dark scrim, text in white; the mark's sage core is untouched */
-  .frame.hero-photo { position: relative; overflow: hidden; isolation: isolate; background: #0B0F19; box-shadow: none; }
+  .frame.hero-photo { position: relative; overflow: hidden; isolation: isolate; background: #000000; box-shadow: none; }
   .frame.hero-photo .hero-bg, .frame.hero-photo .hero-ppl { position: absolute; inset: 0; z-index: -4; width: 100%; height: 100%; object-fit: cover; object-position: calc(var(--hx, 50%) + (var(--cx, var(--hx, 50%)) - var(--hx, 50%)) * var(--a, 0)) var(--hy, 50%); }
-  .frame.hero-photo::before { content: ""; position: absolute; inset: 0; z-index: -3; background: linear-gradient(180deg, rgba(11,15,25,.5) 0%, rgba(11,15,25,.3) 55%, rgba(11,15,25,.5) 100%); }
+  .frame.hero-photo::before { content: ""; position: absolute; inset: 0; z-index: -3; background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.3) 55%, rgba(0,0,0,.5) 100%); }
   .frame.hero-photo .hero-ppl { z-index: -1; filter: brightness(.94); }
-  .frame.hero-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(11,15,25,0) 48%, rgba(11,15,25,.9) 100%); }
+  .frame.hero-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 48%, rgba(0,0,0,.9) 100%); }
   .frame.hero-photo { min-height: min(92vh, 900px); display: grid; align-content: end; }
   .frame.hero-photo .hero, .frame.hero-photo .hero-mark { color: #FFFFFF; }
   .frame.hero-photo .hero .eyebrow { color: rgba(255,255,255,.82); }
   .frame.hero-photo .hero .lead { color: rgba(255,255,255,.9); }
-  .frame.hero-photo .btn-quiet { color: #FFFFFF; border-color: rgba(255,255,255,.45); background: rgba(11,15,25,.25); }
+  .frame.hero-photo .btn-quiet { color: #FFFFFF; border-color: rgba(255,255,255,.45); background: rgba(0,0,0,.25); }
   .frame.hero-photo .btn-quiet:hover { border-color: #FFFFFF; }
   .frame.hero-photo .btn-primary:hover { background: #FFFFFF; color: #111827; }
   /* giant wordmark behind the hero copy */
@@ -157,7 +157,7 @@
   html.scn .scene.gone .hero { visibility: hidden; }
   html.scn .frame.hero-photo .hero h1 { font-size: clamp(27px, min(4.3vw, 6.6vh), 60px); }
   html.scn .hero-b2 { display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: var(--c); }
-  html.scn .col { display: block; position: absolute; width: calc((100% - 5 * var(--g)) / 6); border-radius: 10px; overflow: hidden; background: #0B0F19; color: #FFFFFF; text-decoration: none; }
+  html.scn .col { display: block; position: absolute; width: calc((100% - 5 * var(--g)) / 6); border-radius: 10px; overflow: hidden; background: #000000; color: #FFFFFF; text-decoration: none; }
   html.scn .col img { width: 100%; height: 100%; object-fit: cover; display: block; }
   html.scn .col.c1 { left: 0; top: 5%; bottom: 5%; transform: translateX(calc((1 - var(--b1)) * -60cqw)); }
   html.scn .col.c2 { left: calc(16.6667% + .1667 * var(--g)); top: 0; bottom: 10%; transform: translateX(calc((1 - var(--b2)) * -60cqw)); }
@@ -200,7 +200,7 @@
   .st-cta:focus-visible { outline: 3px solid var(--sage); outline-offset: 10px; border-radius: 10px; }
   .mark, .st-black { display: none; }
   /* the founder story sits on black that covers the whole screen, edge to edge */
-  html.scn .st-black { display: block; position: fixed; inset: 0; background: #0B0F19; transform: translateY(calc((1 - var(--k1, 0)) * 101% - var(--k2, 0) * 101%)); pointer-events: none; will-change: transform; }
+  html.scn .st-black { display: block; position: fixed; inset: 0; background: #000000; transform: translateY(calc((1 - var(--k1, 0)) * 101% - var(--k2, 0) * 101%)); pointer-events: none; will-change: transform; }
   /* the founder's photo rides in with the story and stays beside it for both slides */
   .b-me { display: none; }
   html.scn .b-me { display: flex; align-items: flex-end; pointer-events: none; }
@@ -243,7 +243,7 @@
   .pr-g li { position: relative; aspect-ratio: 3 / 4; max-height: 44vh; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
   .pr-g li:nth-child(even) { margin-top: clamp(12px, 3vh, 30px); }
   .pr-g img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .pr-g li > div { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 6px; padding: 44px 14px 14px; background: linear-gradient(180deg, rgba(11,15,25,0), rgba(11,15,25,.88) 62%); text-align: left; }
+  .pr-g li > div { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 6px; padding: 44px 14px 14px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.88) 62%); text-align: left; }
   .pr-g b { font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #5EEAD4; }
   .pr-g span { font-family: var(--font-display); font-weight: 700; font-size: clamp(14px, 1.25vw, 18px); line-height: 1.25; letter-spacing: -.015em; color: #FFFFFF; }
   html.scn .b-prac .st-big { font-size: clamp(27px, 4vw, 58px); }
@@ -298,9 +298,17 @@
   
   @keyframes hover-air { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
   @media (max-width: 760px) {
-    html.scn .col-cap { padding: 10px 6px; align-items: center; }
+    /* phone: the six brands sit three across, two deep, so each photo is wide enough to show a face */
+    html.scn .stage > .frame.hero-photo { left: calc(var(--a) * (66.6667% + .6667 * var(--g))); right: 0; top: 0; bottom: calc(var(--a) * 54%); }
+    html.scn .col { width: calc((100% - 2 * var(--g)) / 3); }
+    html.scn .col.c1 { left: 0; top: 0; bottom: 54%; }
+    html.scn .col.c2 { left: calc(33.3333% + .3333 * var(--g)); top: 8%; bottom: 46%; }
+    html.scn .col.c4 { left: 0; top: calc(46% + var(--g)); bottom: 8%; }
+    html.scn .col.c5 { left: calc(33.3333% + .3333 * var(--g)); top: calc(54% + var(--g)); bottom: 0; }
+    html.scn .col.c6 { left: calc(66.6667% + .6667 * var(--g)); top: calc(46% + var(--g)); bottom: 8%; }
+    html.scn .col-cap { padding: 10px 8px; }
     html.scn .col-cap small { display: none; }
-    html.scn .col-cap b { writing-mode: vertical-rl; rotate: 180deg; font-size: 17px; white-space: nowrap; }
+    html.scn .col-cap b { font-size: 14px; }
   }
   /* cover reveal: every section is a sheet. Each one pins (by its top if it fits the screen, by its bottom if it is taller)
      and the next sheet slides up over it. Without JavaScript the sheets vanish and the page is a plain grid. */
@@ -312,7 +320,7 @@
   html.pin .sheet { display: grid; grid-template-columns: minmax(0, 1fr); min-height: calc(100vh - var(--under, 96px)); min-height: calc(100dvh - var(--under, 96px)); margin-bottom: 22vh; }
   html.pin .sheet:first-child, html.pin .sheet:last-child { margin-bottom: 0; }
   html.pin .sheet > .row.r-2 > .cell { display: flex; flex-direction: column; justify-content: center; }
-  html.pin .sheet::after { content: ""; position: absolute; inset: 0; z-index: 50; border-radius: inherit; background: #0B0F19; opacity: var(--dim, 0); pointer-events: none; will-change: opacity; }
+  html.pin .sheet::after { content: ""; position: absolute; inset: 0; z-index: 50; border-radius: inherit; background: #000000; opacity: var(--dim, 0); pointer-events: none; will-change: opacity; }
 
   /* sections */
   /* every section is its own big rounded panel, inset from the screen edge (padding on the sides) */
