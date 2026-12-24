@@ -155,6 +155,15 @@
   @media (max-width: 860px) { html.scn .hero-word { font-size: 27cqw; top: calc(clamp(16px, 3vh, 34px) - var(--a) * 6%); } .hero-word { top: clamp(16px, 3vh, 34px); } }
   html.scn .frame.hero-photo::after { opacity: calc(1 - var(--a)); }
   html.scn .scene.gone .hero { visibility: hidden; }
+  /* opening: only the ELIPAN GROUP wordmark, white on black. The photo arrives as the hero becomes a brand tile. */
+  html.scn .frame.hero-photo .hero-bg, html.scn .frame.hero-photo .hero-ppl { opacity: clamp(0, (var(--a) - .12) / .5, 1); }
+  html.scn .frame.hero-photo::before, html.scn .frame.hero-photo::after { display: none; }
+  html.scn .hero-word { top: calc(46cqh - 14cqw - var(--a) * 6%); }
+  html.scn .frame.hero-photo .hero { display: block; text-align: center; }
+  html.scn .frame.hero-photo .hero .eyebrow, html.scn .frame.hero-photo .hero .hero-side { display: none; }
+  html.scn .stage .frame.hero-photo .hero h1 { margin: 0; font-size: clamp(17px, min(2vw, 3.4vh), 28px); font-weight: 700; letter-spacing: -.02em; color: rgba(255,255,255,.86); }
+  .ob { display: none; }
+  html.scn .ob { display: block; position: absolute; z-index: 6; top: 8px; left: 50%; translate: -50% 0; opacity: var(--c); pointer-events: none; white-space: nowrap; font-family: var(--font-mono); font-weight: 500; font-size: clamp(12px, 1.2vw, 15px); line-height: 1; letter-spacing: .3em; text-transform: uppercase; color: #FFFFFF; background: #000000; padding: 11px 18px 11px calc(18px + .3em); border: 1px solid rgba(255,255,255,.5); border-radius: 999px; }
   html.scn .frame.hero-photo .hero h1 { font-size: clamp(27px, min(4.3vw, 6.6vh), 60px); }
   html.scn .hero-b2 { display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: var(--c); }
   html.scn .col { display: block; position: absolute; width: calc((100% - 5 * var(--g)) / 6); border-radius: 10px; overflow: hidden; background: #000000; color: #FFFFFF; text-decoration: none; }
@@ -229,14 +238,15 @@
   .b-phil .st-copy { margin-top: clamp(18px, 3.4vh, 34px); font-weight: 600; } .b-phil .eyebrow { margin-bottom: 14px; }
   html.scn .b-phil .st-copy { margin-left: auto; margin-right: auto; max-width: 30em; font-size: clamp(16px, min(1.7vw, 2.7vh), 23px); line-height: 1.42; letter-spacing: -.015em; }
   /* ELIPAN emblems: one ring, one octagon, one mark per idea */
-  .em { display: block; width: clamp(54px, 9.5vh, 88px); height: auto; margin: 0 0 clamp(14px, 2.6vh, 24px); fill: none; stroke: var(--sage-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-  .em .em-f { opacity: .32; stroke-width: 1; } .em .em-d { fill: var(--sage-ink); stroke: none; }
-  html.scn .b-say .em, html.scn .b-phil .em { margin-left: auto; margin-right: auto; }
+  .em { display: none; }
+  /* scroll story: the emblem sits behind the words, large, white and faint */
+  html.scn .em { display: block; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(86vh, 92vw, 760px); height: auto; translate: -50% -50%; fill: none; stroke: var(--ink); stroke-width: .5; stroke-linecap: round; stroke-linejoin: round; opacity: .11; pointer-events: none; overflow: visible; }
+  html.scn .em .em-f { opacity: .5; stroke-width: .35; } html.scn .em .em-d { fill: var(--ink); stroke: none; }
   /* photo moments inside the story */
   .bb-r { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } .bb-r .bb-img { justify-self: start; }
   .bb-still { cursor: default; } .b-phil .bb-txt, .b-std .bb-txt { min-width: 0; }
-  @media (min-width: 761px) { html.scn .b-phil { text-align: left; } html.scn .b-phil .st-copy { margin-left: 0; } html.scn .bb .em { margin-left: 0; } html.scn .b-std .st-sub { margin-left: 0; } }
-  @media (max-width: 760px) { .b-phil .bb-img { display: none; } .b-std .em { display: none; } }
+  @media (min-width: 761px) { html.scn .b-phil { text-align: left; } html.scn .b-phil .st-copy { margin-left: 0; } html.scn .b-std .st-sub { margin-left: 0; } }
+  @media (max-width: 760px) { .b-phil .bb-img { display: none; } }
   /* from principle to practice: five photo cards, staggered */
   .pr { width: min(100%, 1180px); margin: 0 auto; } .pr-h { text-align: center; } .pr-h .st-sub { margin-left: auto; margin-right: auto; }
   .pr-g { list-style: none; margin: clamp(18px, 3.6vh, 36px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 16px); }
@@ -693,6 +703,7 @@
     </div>
   </div>
   <a class="col-cap col-mid" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog" tabindex="-1"><small>Workforce sales intelligence</small><b>OLLIN:SALES</b></a></section>
+  <span class="ob" aria-hidden="true">Our brands</span>
   <a class="col c1" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog" tabindex="-1"><img src="/img/nenemi-photo.webp" style="object-position: 70% center" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>ADHD workspace</small><b>NENEMI</b></span></a>
   <a class="col c2" href="https://hires.ollinos.com/" data-story="ep-ollin-hires" aria-haspopup="dialog" tabindex="-1"><img src="/img/ollin-hires-photo.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Recruiting intelligence</small><b>OLLIN:HIRES</b></span></a>
   <a class="col c4" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog" tabindex="-1"><img src="/img/nenemi.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>AI, one-on-one</small><b>VAMOS</b></span></a>
