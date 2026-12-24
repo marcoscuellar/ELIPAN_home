@@ -144,25 +144,39 @@
   /* hero scene. Off by default: scene and stage vanish and the hero is a normal panel. */
   .scene, .stage { display: contents; }
   .col, .hero-b2, .col-cap { display: none; }
-  html.scn .scene { display: block; height: calc(100vh - var(--under, 96px) - var(--gap) + 190vh); height: calc(100dvh - var(--under, 96px) - var(--gap) + 190vh); --p: 0; --g: clamp(6px, 1vw, 14px);
-    --a: clamp(0, var(--p) / .5, 1); --b1: clamp(0, (var(--p) - .3) / .42, 1); --b2: clamp(0, (var(--p) - .18) / .42, 1); --c: clamp(0, (var(--p) - .66) / .2, 1); }
+  html.scn .scene { display: block; height: calc(100vh - var(--under, 96px) - var(--gap) + 280vh); height: calc(100dvh - var(--under, 96px) - var(--gap) + 280vh); --p: 0; --g: clamp(6px, 1vw, 14px);
+    --z: clamp(0, var(--p) / .3, 1); --a: clamp(0, (var(--p) - .3) / .4, 1); --b1: clamp(0, (var(--p) - .54) / .34, 1); --b2: clamp(0, (var(--p) - .45) / .35, 1); --c: clamp(0, (var(--p) - .86) / .12, 1); }
   html.scn .stage { display: block; position: sticky; top: var(--under, 96px); height: calc(100vh - var(--under, 96px) - var(--gap)); height: calc(100dvh - var(--under, 96px) - var(--gap)); container-type: size; overflow: clip; }
   html.scn .stage > .frame.hero-photo { position: absolute; min-height: 0; padding: 0; left: calc(var(--a) * (33.3333% + .3333 * var(--g))); right: calc(var(--a) * (50% + .5 * var(--g))); top: calc(var(--a) * 10%); bottom: 0; border-radius: calc(var(--panel-r) + var(--a) * (10px - var(--panel-r))); }
   html.scn .frame.hero-photo::before { opacity: calc(1 - var(--a)); }
-  html.scn .frame.hero-photo .hero { position: absolute; left: 50%; bottom: clamp(30px, 6vh, 64px); width: calc(100cqw - 2 * clamp(26px, 4.4vw, 64px)); translate: -50% 0; transform-origin: 50% 100%; opacity: calc(1 - var(--a) * 2.4); scale: calc(1 - var(--a) * .08); }
+  html.scn .frame.hero-photo .hero { position: absolute; left: 50%; bottom: clamp(30px, 6vh, 64px); width: calc(100cqw - 2 * clamp(26px, 4.4vw, 64px)); translate: -50% 0; transform-origin: 50% 100%; opacity: calc(1 - var(--z) * 4); scale: 1; }
   html.scn .hero-word { font-size: 27cqw; left: 50%; right: auto; width: 100cqw; translate: -50% 0; opacity: calc(1 - var(--a) * 2.6); top: calc(40cqh - 13cqw - var(--a) * 6%); }
   @media (max-width: 860px) { .frame.hero-photo .hero-bg, .frame.hero-photo .hero-ppl { object-position: calc(var(--hxm, 50%) + (var(--cx, var(--hxm, 50%)) - var(--hxm, 50%)) * var(--a, 0)) var(--hy, 50%); } }
   @media (max-width: 860px) { html.scn .hero-word { font-size: 27cqw; top: calc(clamp(16px, 3vh, 34px) - var(--a) * 6%); } .hero-word { top: clamp(16px, 3vh, 34px); } }
   html.scn .frame.hero-photo::after { opacity: calc(1 - var(--a)); }
   html.scn .scene.gone .hero { visibility: hidden; }
   /* opening: only the ELIPAN GROUP wordmark, white on black. The photo arrives as the hero becomes a brand tile. */
-  html.scn .frame.hero-photo .hero-bg, html.scn .frame.hero-photo .hero-ppl { opacity: clamp(0, (var(--a) - .12) / .5, 1); }
+  html.scn .frame.hero-photo .hero-bg, html.scn .frame.hero-photo .hero-ppl { opacity: clamp(0, var(--z) * 6, 1); }
+  html.scn .stage > .frame.hero-photo { background: #FFFFFF; }
+  html.scn .frame.hero-photo .hero-word { display: none; }
+  /* the wordmark is a window: white letters cut into black. Scrolling fills them with the photo, then flies through the I until the photo owns the screen. */
+  html.scn .hero-mask { display: grid; place-items: center; position: absolute; inset: -2px; z-index: 0; background: #000000; mix-blend-mode: multiply; pointer-events: none; transform-origin: 38.55% 50%; transform: scale(calc(1 + var(--z) * var(--z) * var(--z) * 46)); opacity: clamp(0, (1 - var(--z)) * 9, 1); }
+  .hm-w { position: relative; display: block; font-family: var(--font-display); font-weight: 800; font-size: 27cqw; line-height: .8; letter-spacing: -.055em; color: #FFFFFF; white-space: nowrap; }
+  .hm-w b { display: inline-block; font-weight: 800; animation: hm-in 1s cubic-bezier(.16,.8,.2,1) both; animation-delay: calc(var(--i) * 80ms + 120ms); }
+  .hm-w i { position: absolute; right: 0; top: 100%; margin: .16em -.3em 0 0; font-style: normal; font-family: var(--font-mono); font-weight: 500; font-size: max(11px, .07em); line-height: 1; letter-spacing: .62em; text-transform: uppercase; animation: hm-fade .9s ease both 1s; }
+  @keyframes hm-in { from { opacity: 0; transform: translateY(.42em) scale(.94); } }
+  @keyframes hm-fade { from { opacity: 0; } }
+  html.scn .stage .frame.hero-photo .hero { animation: hm-fade .9s ease both 1.2s; }
+  html.scn .cue { display: grid; justify-items: center; gap: 8px; position: absolute; z-index: 1; left: 50%; bottom: 12px; translate: -50% 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: .34em; text-transform: uppercase; color: rgba(255,255,255,.7); opacity: calc(1 - var(--z) * 8); pointer-events: none; animation: hm-fade .9s ease both 1.6s; }
+  html.scn .cue::after { content: ""; width: 1px; height: 26px; background: linear-gradient(180deg, #FFFFFF, rgba(255,255,255,0)); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
+  @keyframes cue { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  html.scn .frame.hero-photo .hero { bottom: clamp(64px, 11vh, 104px); }
   html.scn .frame.hero-photo::before, html.scn .frame.hero-photo::after { display: none; }
   html.scn .hero-word { top: calc(46cqh - 14cqw - var(--a) * 6%); }
   html.scn .frame.hero-photo .hero { display: block; text-align: center; }
   html.scn .frame.hero-photo .hero .eyebrow, html.scn .frame.hero-photo .hero .hero-side { display: none; }
   html.scn .stage .frame.hero-photo .hero h1 { margin: 0; font-size: clamp(17px, min(2vw, 3.4vh), 28px); font-weight: 700; letter-spacing: -.02em; color: rgba(255,255,255,.86); }
-  .ob { display: none; }
+  .ob, .hero-mask, .cue { display: none; }
   html.scn .ob { display: block; position: absolute; z-index: 6; top: 8px; left: 50%; translate: -50% 0; opacity: var(--c); pointer-events: none; white-space: nowrap; font-family: var(--font-mono); font-weight: 500; font-size: clamp(12px, 1.2vw, 15px); line-height: 1; letter-spacing: .3em; text-transform: uppercase; color: #FFFFFF; background: #000000; padding: 11px 18px 11px calc(18px + .3em); border: 1px solid rgba(255,255,255,.5); border-radius: 999px; }
   html.scn .frame.hero-photo .hero h1 { font-size: clamp(27px, min(4.3vw, 6.6vh), 60px); }
   html.scn .hero-b2 { display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: var(--c); }
@@ -692,7 +706,7 @@
   <div class="sheet flow">
   <!-- 1. Hero scene: as you scroll, the hero narrows to the middle column and the other brands slide in beside it -->
   <div class="scene" id="scene"><div class="stage">
-  <section class="frame hero-photo" id="top" aria-label="Introduction"><img class="hero-bg" id="hero-bg" width="1672" height="941" alt="" fetchpriority="high" decoding="async"><noscript><img class="hero-bg" src="/img/hero-office.webp" width="1672" height="941" alt=""></noscript><span class="hero-word" aria-hidden="true">ELIPAN<i>Group</i></span><img class="hero-ppl" id="hero-ppl" width="1672" height="941" alt="" fetchpriority="high" decoding="async"><noscript><img class="hero-ppl" src="/img/hero-office-man.webp" width="1672" height="941" alt=""></noscript><div class="w hero" data-float>
+  <section class="frame hero-photo" id="top" aria-label="Introduction"><img class="hero-bg" id="hero-bg" width="1672" height="941" alt="" fetchpriority="high" decoding="async"><noscript><img class="hero-bg" src="/img/hero-office.webp" width="1672" height="941" alt=""></noscript><span class="hero-word" aria-hidden="true">ELIPAN<i>Group</i></span><img class="hero-ppl" id="hero-ppl" width="1672" height="941" alt="" fetchpriority="high" decoding="async"><noscript><img class="hero-ppl" src="/img/hero-office-man.webp" width="1672" height="941" alt=""></noscript><div class="hero-mask" aria-hidden="true"><span class="hm-w"><b style="--i:0">E</b><b style="--i:1">L</b><b style="--i:2">I</b><b style="--i:3">P</b><b style="--i:4">A</b><b style="--i:5">N</b><i>Group</i></span></div><span class="cue" aria-hidden="true">Scroll</span><div class="w hero" data-float>
     <p class="eyebrow">Human-centered. Intentionally governed.</p>
     <h1><span class="ln"><span>Building intelligence</span></span> <span class="ln"><span>around the human</span></span> <span class="ln"><span>experience.</span></span></h1>
     <div class="hero-side">
@@ -879,7 +893,7 @@
         sp = Math.max(0, Math.min(1, sp)).toFixed(4);
         if (scene.__p !== sp) {
           scene.__p = sp; scene.style.setProperty('--p', sp);
-          var done = sp > .84; if (scene.__done !== done) { scene.__done = done; scene.classList.toggle('done', done); scene.querySelectorAll('.col, .col-mid').forEach(function (c) { c.tabIndex = done ? 0 : -1; }); }
+          var done = sp > .9; if (scene.__done !== done) { scene.__done = done; scene.classList.toggle('done', done); scene.querySelectorAll('.col, .col-mid').forEach(function (c) { c.tabIndex = done ? 0 : -1; }); }
           scene.classList.toggle('gone', sp > .25);
         }
       }
