@@ -182,12 +182,14 @@
   html.scn .stage > :not(.ho) { opacity: 0 !important; pointer-events: none !important; } html.scn .stage > .col, html.scn .stage .col-mid, html.scn .stage > .ob { visibility: hidden; }
   html.scn .ho { display: block; position: absolute; inset: 0; z-index: 20; background: #000; --gp: 10px; }
   .ho-hero, .ho-p { position: absolute; inset: 0; will-change: transform; }
-  .ho-hero { display: grid; align-content: center; justify-items: center; text-align: center; border-radius: clamp(18px, 2.4vw, 34px); background: #0C0C0C; border: 1px solid rgba(255,255,255,.1); transform: translateY(calc(clamp(0, var(--q) * 2, 1) * (-100cqh - var(--gp)))); }
+  .ho-hero { display: grid; align-content: center; justify-items: center; text-align: center; border-radius: clamp(18px, 2.4vw, 34px); background: #0C0C0C; border: 1px solid rgba(255,255,255,.1); z-index: 3; --z: clamp(0, var(--q) / .62, 1); transform: scale(calc(1 + var(--z) * var(--z) * var(--z) * 46)); opacity: clamp(0, (.78 - var(--q)) / .12, 1); pointer-events: none; }
+  .ho-hero > :not(.ho-w) { opacity: calc(1 - var(--z) * 7); }
+  .ho-ttl { --r: 1; } .ho-ttl .ho-tc > * { opacity: clamp(0, (var(--q) - .62) / .2, 1); }
   .ho-w { font-family: var(--font-display); font-weight: 800; font-size: min(21cqw, 40cqh); line-height: .84; letter-spacing: -.05em; color: #FFFFFF; }
   .ho-w b { display: inline-block; font-weight: 800; animation: hm-in 2.6s cubic-bezier(.3,.1,.2,1) both; animation-delay: calc(var(--i) * 110ms + 250ms); }
-  .ho-g { margin-top: 2.4cqh; font-style: normal; font-family: var(--font-mono); font-size: clamp(11px, 1.3cqw, 16px); letter-spacing: .62em; text-indent: .62em; text-transform: uppercase; color: #FFFFFF; animation: hm-fade 1.4s ease both 2.4s; }
-  .ho-t { margin: 3.2cqh 0 0; font-size: clamp(16px, min(2cqw, 3.4cqh), 28px); font-weight: 700; letter-spacing: -.02em; color: rgba(255,255,255,.86); animation: hm-fade 1.4s ease both 2.9s; }
-  .ho-cue { display: grid; justify-items: center; gap: 8px; position: absolute; left: 50%; bottom: 14px; translate: -50% 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: .34em; text-transform: uppercase; color: rgba(255,255,255,.7); animation: hm-fade 1.2s ease both 3.6s; }
+  .ho-g { margin-top: 2.4cqh; font-style: normal; font-family: var(--font-mono); font-size: clamp(11px, 1.3cqw, 16px); letter-spacing: .62em; text-indent: .62em; text-transform: uppercase; color: #FFFFFF; animation: hm-fade 1.4s ease backwards 2.4s; }
+  .ho-t { margin: 3.2cqh 0 0; font-size: clamp(16px, min(2cqw, 3.4cqh), 28px); font-weight: 700; letter-spacing: -.02em; color: rgba(255,255,255,.86); animation: hm-fade 1.4s ease backwards 2.9s; }
+  .ho-cue { display: grid; justify-items: center; gap: 8px; position: absolute; left: 50%; bottom: 14px; translate: -50% 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: .34em; text-transform: uppercase; color: rgba(255,255,255,.7); animation: hm-fade 1.2s ease backwards 3.6s; }
   .ho-cue::after { content: ""; width: 1px; height: 26px; background: linear-gradient(180deg, #FFFFFF, rgba(255,255,255,0)); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
   .ho-p { --r: clamp(0, (var(--q) - var(--i)) * 2, 1); --rn: clamp(0, (var(--q) - var(--i) - 1) * 2, 1); --s: clamp(0, (var(--q) - var(--i) - .5) / .32, 1); --e: calc(var(--s) * var(--s) * (3 - 2 * var(--s))); --t: clamp(0, (var(--s) - .6) / .4, 1);
     transform: translateY(calc((1 - var(--r)) * (100cqh + var(--gp)) - var(--rn) * (100cqh + var(--gp)))); }
@@ -928,6 +930,9 @@
     root.classList.add('pin'); pinned = true;
     var scene = !calm && CSS.supports('container-type', 'size') && document.getElementById('scene'), stage = scene && scene.querySelector('.stage');
     if (scene) root.classList.add('scn');
+    var hoH = scene && scene.querySelector('.ho-hero'), hoI = hoH && hoH.querySelectorAll('.ho-w b')[2];
+    function hoO() { if (hoI) hoH.style.transformOrigin = (hoI.offsetLeft + hoI.offsetWidth / 2) + 'px ' + (hoI.offsetTop + hoI.offsetHeight / 2) + 'px'; }
+    if (hoI) { hoO(); addEventListener('resize', hoO); addEventListener('load', hoO); if (document.fonts && document.fonts.ready) document.fonts.ready.then(hoO); }
     var OUT = 2.2, story = scene && document.querySelector('.story'), stStage = story && story.querySelector('.st-stage'), beats = [], wordSets = [];
     if (story) {
       beats = Array.prototype.slice.call(story.querySelectorAll('[data-b]'));
