@@ -176,6 +176,35 @@
   html.scn .frame.hero-photo .hero { display: block; text-align: center; }
   html.scn .frame.hero-photo .hero .eyebrow, html.scn .frame.hero-photo .hero .hero-side { display: none; }
   html.scn .stage .frame.hero-photo .hero h1 { margin: 0; font-size: clamp(17px, min(2vw, 3.4vh), 28px); font-weight: 700; letter-spacing: -.02em; color: rgba(255,255,255,.86); }
+  /* image handoff intro: the wordmark card, then each brand's photo rises under the last, owns the frame, and settles with its copy either side */
+  .ho { display: none; }
+  html.scn .scene { height: calc(100vh - var(--under, 96px) - var(--gap) + 560vh); height: calc(100dvh - var(--under, 96px) - var(--gap) + 560vh); --q: calc(var(--p) * 5.9); }
+  html.scn .stage > :not(.ho) { opacity: 0 !important; pointer-events: none !important; } html.scn .stage > .col, html.scn .stage .col-mid, html.scn .stage > .ob { visibility: hidden; }
+  html.scn .ho { display: block; position: absolute; inset: 0; z-index: 20; background: #000; --gp: 10px; }
+  .ho-hero, .ho-p { position: absolute; inset: 0; will-change: transform; }
+  .ho-hero { display: grid; align-content: center; justify-items: center; text-align: center; border-radius: clamp(18px, 2.4vw, 34px); background: #0C0C0C; border: 1px solid rgba(255,255,255,.1); transform: translateY(calc(clamp(0, var(--q) * 2, 1) * (-100cqh - var(--gp)))); }
+  .ho-w { font-family: var(--font-display); font-weight: 800; font-size: min(21cqw, 40cqh); line-height: .84; letter-spacing: -.05em; color: #FFFFFF; }
+  .ho-w b { display: inline-block; font-weight: 800; animation: hm-in 2.6s cubic-bezier(.3,.1,.2,1) both; animation-delay: calc(var(--i) * 110ms + 250ms); }
+  .ho-g { margin-top: 2.4cqh; font-style: normal; font-family: var(--font-mono); font-size: clamp(11px, 1.3cqw, 16px); letter-spacing: .62em; text-indent: .62em; text-transform: uppercase; color: #FFFFFF; animation: hm-fade 1.4s ease both 2.4s; }
+  .ho-t { margin: 3.2cqh 0 0; font-size: clamp(16px, min(2cqw, 3.4cqh), 28px); font-weight: 700; letter-spacing: -.02em; color: rgba(255,255,255,.86); animation: hm-fade 1.4s ease both 2.9s; }
+  .ho-cue { display: grid; justify-items: center; gap: 8px; position: absolute; left: 50%; bottom: 14px; translate: -50% 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: .34em; text-transform: uppercase; color: rgba(255,255,255,.7); animation: hm-fade 1.2s ease both 3.6s; }
+  .ho-cue::after { content: ""; width: 1px; height: 26px; background: linear-gradient(180deg, #FFFFFF, rgba(255,255,255,0)); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
+  .ho-p { --r: clamp(0, (var(--q) - var(--i)) * 2, 1); --rn: clamp(0, (var(--q) - var(--i) - 1) * 2, 1); --s: clamp(0, (var(--q) - var(--i) - .5) / .32, 1); --e: calc(var(--s) * var(--s) * (3 - 2 * var(--s))); --t: clamp(0, (var(--s) - .6) / .4, 1);
+    transform: translateY(calc((1 - var(--r)) * (100cqh + var(--gp)) - var(--rn) * (100cqh + var(--gp)))); }
+  .ho-ph { position: absolute; overflow: hidden; top: calc(var(--e) * 15cqh); bottom: calc(var(--e) * 15cqh); left: calc(var(--e) * 31cqw); right: calc(var(--e) * 31cqw); border-radius: clamp(18px, 2.4vw, 34px); background: #101010; }
+  .ho-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ho-l, .ho-r { position: absolute; top: 50%; width: 25cqw; opacity: var(--t); }
+  .ho-l { left: 3cqw; transform: translate(calc((1 - var(--e)) * -6cqw), -50%); } .ho-r { right: 3cqw; transform: translate(calc((1 - var(--e)) * 6cqw), -50%); }
+  .ho-n, .ho-k { margin: 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; } .ho-n { color: var(--muted); } .ho-k { margin-top: 14px; color: var(--sage-ink); }
+  .ho-b { margin: 10px 0 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 4.3cqw, 68px); line-height: .98; letter-spacing: -.04em; color: #FFFFFF; overflow-wrap: anywhere; }
+  .ho-r p { margin: 0; font-size: clamp(15px, 1.35cqw, 19px); line-height: 1.5; color: #FFFFFF; }
+  .ho-more { display: inline-flex; gap: 8px; margin-top: 18px; font-weight: 600; font-size: 14px; color: var(--sage-ink); text-decoration: none; pointer-events: auto; }
+  @media (max-width: 760px) {
+    .ho-ph { top: calc(var(--e) * 3cqh); bottom: calc(var(--e) * 47cqh); left: calc(var(--e) * 5cqw); right: calc(var(--e) * 5cqw); }
+    .ho-l, .ho-r { left: 6cqw; right: 6cqw; width: auto; top: auto; } .ho-l { top: 57cqh; transform: translateY(calc((1 - var(--e)) * 5cqh)); } .ho-r { top: 77cqh; transform: translateY(calc((1 - var(--e)) * 8cqh)); }
+    .ho-b { font-size: clamp(30px, 10cqw, 46px); } .ho-k { margin-top: 8px; } .ho-r p { font-size: 15px; } .ho-more { margin-top: 10px; }
+    .ho-w { font-size: 23cqw; }
+  }
   .ob, .hero-mask, .cue { display: none; }
   html.scn .ob { display: block; position: absolute; z-index: 6; top: 8px; left: 50%; translate: -50% 0; opacity: var(--c); pointer-events: none; white-space: nowrap; font-family: var(--font-mono); font-weight: 500; font-size: clamp(12px, 1.2vw, 15px); line-height: 1; letter-spacing: .3em; text-transform: uppercase; color: #FFFFFF; background: #000000; padding: 11px 18px 11px calc(18px + .3em); border: 1px solid rgba(255,255,255,.5); border-radius: 999px; }
   html.scn .frame.hero-photo .hero h1 { font-size: clamp(27px, min(4.3vw, 6.6vh), 60px); }
@@ -735,6 +764,27 @@
     </div>
   </div>
   <a class="col-cap col-mid" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog" tabindex="-1"><small>Workforce sales intelligence</small><b>OLLIN:SALES</b></a></section>
+  <div class="ho" id="ho">
+    <div class="ho-hero" aria-hidden="true"><span class="ho-w"><b style="--i:0">E</b><b style="--i:1">L</b><b style="--i:2">I</b><b style="--i:3">P</b><b style="--i:4">A</b><b style="--i:5">N</b></span><i class="ho-g">Group</i><p class="ho-t">Building intelligence around the human experience.</p><span class="ho-cue">Scroll</span></div>
+    <div class="ho-p" style="--i:0"><div class="ho-ph"><img src="/img/maiz-photo.webp" style="object-position: 50% 15%" alt="" decoding="async"></div>
+      <div class="ho-l"><p class="ho-n">01 / 06</p><p class="ho-k">Job search</p><p class="ho-b">maiz</p></div>
+      <div class="ho-r"><p>Run your search like a project. Every application, every version of you, in one place.</p><a class="ho-more bb-more" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
+    <div class="ho-p" style="--i:1"><div class="ho-ph"><img src="/img/nenemi.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="ho-l"><p class="ho-n">02 / 06</p><p class="ho-k">AI, one-on-one</p><p class="ho-b">VAMOS</p></div>
+      <div class="ho-r"><p>Feel behind on AI? One hour, just you and us. You leave with your own setup.</p><a class="ho-more bb-more" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
+    <div class="ho-p" style="--i:2"><div class="ho-ph"><img src="/img/nenemi-photo.webp" style="object-position: 70% center" alt="" loading="lazy" decoding="async"></div>
+      <div class="ho-l"><p class="ho-n">03 / 06</p><p class="ho-k">ADHD workspace</p><p class="ho-b">NENEMI</p></div>
+      <div class="ho-r"><p>Keep your place.</p><a class="ho-more bb-more" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
+    <div class="ho-p" style="--i:3"><div class="ho-ph"><img src="/img/ollin-hires-photo.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="ho-l"><p class="ho-n">04 / 06</p><p class="ho-k">Recruiting intelligence</p><p class="ho-b">OLLIN:HIRES</p></div>
+      <div class="ho-r"><p>The recruiter side of OLLIN. A job order becomes a search target, and a recruiter decides at every gate.</p><a class="ho-more bb-more" href="https://hires.ollinos.com/" data-story="ep-ollin-hires" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
+    <div class="ho-p" style="--i:4"><div class="ho-ph"><img src="/img/ollin-sales-photo.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="ho-l"><p class="ho-n">05 / 06</p><p class="ho-k">Workforce sales intelligence</p><p class="ho-b">OLLIN:SALES</p></div>
+      <div class="ho-r"><p>We find the signal. You build the relationship. OLLIN GO is built in, and nothing sends without your yes.</p><a class="ho-more bb-more" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
+    <div class="ho-p" style="--i:5"><div class="ho-ph"><img src="/img/cuepa-photo.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="ho-l"><p class="ho-n">06 / 06</p><p class="ho-k">Workflows and AI enablement</p><p class="ho-b">CUEPA</p></div>
+      <div class="ho-r"><p>Make the work easier to follow.</p><a class="ho-more bb-more" href="https://www.makingcuepa.com/" data-story="ep-cuepa" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
+  </div>
   <span class="ob" aria-hidden="true">Our brands</span>
   <a class="col c1" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog" tabindex="-1"><img src="/img/nenemi-photo.webp" style="object-position: 70% center" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>ADHD workspace</small><b>NENEMI</b></span></a>
   <a class="col c2" href="https://hires.ollinos.com/" data-story="ep-ollin-hires" aria-haspopup="dialog" tabindex="-1"><img src="/img/ollin-hires-photo.webp" alt="" loading="lazy" decoding="async"><span class="col-cap"><small>Recruiting intelligence</small><b>OLLIN:HIRES</b></span></a>
@@ -909,6 +959,7 @@
           scene.__p = sp; scene.style.setProperty('--p', sp);
           var done = sp > .9; if (scene.__done !== done) { scene.__done = done; scene.classList.toggle('done', done); scene.querySelectorAll('.col, .col-mid').forEach(function (c) { c.tabIndex = done ? 0 : -1; }); }
           scene.classList.toggle('gone', sp > .25);
+          var hq = sp * 5.9; scene.querySelectorAll('.ho-more').forEach(function (l, i) { l.tabIndex = hq > i + .7 && hq < i + 1.2 ? 0 : -1; });
         }
       }
       if (story) {
