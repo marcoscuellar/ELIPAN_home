@@ -184,7 +184,7 @@
   .ho-hero, .ho-p { position: absolute; inset: 0; will-change: transform; }
   .ho-hero { display: grid; align-content: center; justify-items: center; text-align: center; border-radius: clamp(18px, 2.4vw, 34px); background: #0C0C0C; border: 1px solid rgba(255,255,255,.1); z-index: 3; --z: clamp(0, var(--q) / .62, 1); transform: scale(calc(1 + var(--z) * var(--z) * var(--z) * 46)); opacity: clamp(0, (.78 - var(--q)) / .12, 1); pointer-events: none; }
   .ho-hero > :not(.ho-w) { opacity: calc(1 - var(--z) * 7); }
-  .ho-ttl { --r: 1; } .ho-ttl .ho-tc > * { opacity: clamp(0, (var(--q) - .62) / .2, 1); }
+ 
   .ho-w { font-family: var(--font-display); font-weight: 800; font-size: min(21cqw, 40cqh); line-height: .84; letter-spacing: -.05em; color: #FFFFFF; }
   .ho-w b { display: inline-block; font-weight: 800; animation: hm-in 2.6s cubic-bezier(.3,.1,.2,1) both; animation-delay: calc(var(--i) * 110ms + 250ms); }
   .ho-g { margin-top: 2.4cqh; font-style: normal; font-family: var(--font-mono); font-size: clamp(11px, 1.3cqw, 16px); letter-spacing: .62em; text-indent: .62em; text-transform: uppercase; color: #FFFFFF; animation: hm-fade 1.4s ease backwards 2.4s; }
@@ -193,10 +193,24 @@
   .ho-cue::after { content: ""; width: 1px; height: 26px; background: linear-gradient(180deg, #FFFFFF, rgba(255,255,255,0)); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
   .ho-p { --r: clamp(0, (var(--q) - var(--i)) * 2, 1); --rn: clamp(0, (var(--q) - var(--i) - 1) * 2, 1); --s: clamp(0, (var(--q) - var(--i) - .5) / .32, 1); --e: calc(var(--s) * var(--s) * (3 - 2 * var(--s))); --t: clamp(0, (var(--s) - .6) / .4, 1);
     transform: translateY(calc((1 - var(--r)) * (100cqh + var(--gp)) - var(--rn) * (100cqh + var(--gp)))); }
-  .ho-tc { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; padding: 0 6cqw; border-radius: clamp(18px, 2.4vw, 34px); background: #FFFFFF; color: #000000; }
-  .ho-ttl .ho-k { margin: 0; color: #000000; opacity: .6; } .ho-tt { margin: 2cqh 0 0; font-family: var(--font-display); font-weight: 800; font-size: min(15cqw, 30cqh); line-height: .9; letter-spacing: -.05em; color: #000000; }
+  /* "Our brands" is a white card whose letters are windows onto the brand photos; scrolling flies through the b into the first brand */
+  html.scn .ho { --zt: clamp(0, (var(--q) - 1) / .5, 1); --ti: clamp(0, (var(--q) - .62) / .2, 1); }
+  .ho-col { position: absolute; inset: 0; z-index: 1; display: flex; overflow: hidden; border-radius: clamp(18px, 2.4vw, 34px); opacity: calc(1 - var(--zt) * 2.2); pointer-events: none; }
+  .ho-col img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; }
+  .ho-p.ho-ttl { z-index: 2; mix-blend-mode: screen; pointer-events: none; transform: scale(calc(1 + var(--zt) * var(--zt) * var(--zt) * 90)); opacity: clamp(0, (1 - var(--zt)) / .08, 1); }
+  .ho-first { --r: 1; }
+  .ho-tc, .ho-tx { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; padding: 0 6cqw; }
+  .ho-tc { border-radius: clamp(18px, 2.4vw, 34px); background: #FFFFFF; }
+  .ho-tt { margin: 2cqh 0 0; font-family: var(--font-display); font-weight: 800; font-size: min(17cqw, 34cqh); line-height: .9; letter-spacing: -.05em; color: #000000; }
+  .ho-tc .ho-tt { opacity: var(--ti); margin-top: calc(2cqh + 11px + 1.4em * 0); } .ho-zb { font-weight: 800; }
+  .ho-tx { z-index: 2; pointer-events: none; opacity: min(var(--ti), calc(1 - var(--zt) * 8)); }
+  .ho-tx .ho-tt { visibility: hidden; } .ho-tx .ho-k { margin: 0; color: #000000; opacity: .6; line-height: 1; }
+  .ho-tc::before { content: "ELIPAN Group"; visibility: hidden; font-family: var(--font-mono); font-size: 11px; line-height: 1; }
+  .ho-tc::after { content: "maiz / VAMOS / NENEMI / OLLIN:HIRES / OLLIN:SALES / CUEPA"; visibility: hidden; margin: 4cqh 0 0; font-family: var(--font-mono); font-size: clamp(11px, 1.15cqw, 15px); letter-spacing: .16em; line-height: 1.9; word-spacing: 1em; }
+  .ho-tc .ho-tt { margin-top: 2cqh; }
   .ho-tn { margin: 4cqh 0 0; font-family: var(--font-mono); font-size: clamp(11px, 1.15cqw, 15px); letter-spacing: .16em; line-height: 1.9; color: #000000; } .ho-tn i { font-style: normal; opacity: .35; margin: 0 .5em; }
   .ho-cue2 { color: rgba(0,0,0,.6); animation: none; } .ho-cue2::after { background: linear-gradient(180deg, #000000, rgba(0,0,0,0)); }
+  .ho-br { display: none; }
   .ho-ph { position: absolute; overflow: hidden; top: calc(var(--e) * 15cqh); bottom: calc(var(--e) * 15cqh); left: calc(var(--e) * 31cqw); right: calc(var(--e) * 31cqw); border-radius: clamp(18px, 2.4vw, 34px); background: #101010; }
   .ho-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ho-l, .ho-r { position: absolute; top: 50%; width: 25cqw; opacity: var(--t); }
@@ -209,7 +223,7 @@
     .ho-ph { top: calc(var(--e) * 3cqh); bottom: calc(var(--e) * 47cqh); left: calc(var(--e) * 5cqw); right: calc(var(--e) * 5cqw); }
     .ho-l, .ho-r { left: 6cqw; right: 6cqw; width: auto; top: auto; } .ho-l { top: 57cqh; transform: translateY(calc((1 - var(--e)) * 5cqh)); } .ho-r { top: 77cqh; transform: translateY(calc((1 - var(--e)) * 8cqh)); }
     .ho-b { font-size: clamp(30px, 10cqw, 46px); } .ho-k { margin-top: 8px; } .ho-r p { font-size: 15px; } .ho-more { margin-top: 10px; }
-    .ho-w { font-size: 23cqw; }
+    .ho-w { font-size: 23cqw; } .ho-tt { font-size: 27cqw; } .ho-br { display: inline; } .ho-tc::after { content: "maiz / VAMOS / NENEMI / OLLIN:HIRES / OLLIN:SALES / CUEPA"; }
   }
   .ob, .hero-mask, .cue { display: none; }
   html.scn .ob { display: block; position: absolute; z-index: 6; top: 8px; left: 50%; translate: -50% 0; opacity: var(--c); pointer-events: none; white-space: nowrap; font-family: var(--font-mono); font-weight: 500; font-size: clamp(12px, 1.2vw, 15px); line-height: 1; letter-spacing: .3em; text-transform: uppercase; color: #FFFFFF; background: #000000; padding: 11px 18px 11px calc(18px + .3em); border: 1px solid rgba(255,255,255,.5); border-radius: 999px; }
@@ -772,8 +786,10 @@
   <a class="col-cap col-mid" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog" tabindex="-1"><small>Workforce sales intelligence</small><b>OLLIN:SALES</b></a></section>
   <div class="ho" id="ho">
     <div class="ho-hero" aria-hidden="true"><span class="ho-w"><b style="--i:0">E</b><b style="--i:1">L</b><b style="--i:2">I</b><b style="--i:3">P</b><b style="--i:4">A</b><b style="--i:5">N</b></span><i class="ho-g">Group</i><p class="ho-t">Building intelligence around the human experience.</p><span class="ho-cue">Scroll</span></div>
-    <div class="ho-p ho-ttl" style="--i:0"><div class="ho-tc"><p class="ho-k">ELIPAN Group</p><h2 class="ho-tt">Our brands</h2><p class="ho-tn">maiz <i>/</i> VAMOS <i>/</i> NENEMI <i>/</i> OLLIN:HIRES <i>/</i> OLLIN:SALES <i>/</i> CUEPA</p><span class="ho-cue ho-cue2" aria-hidden="true">Scroll</span></div></div>
-    <div class="ho-p" style="--i:1"><div class="ho-ph"><img src="/img/maiz-photo.webp" style="object-position: 50% 15%" alt="" decoding="async"></div>
+    <div class="ho-col" aria-hidden="true"><img src="/img/maiz-photo.webp" style="object-position: 50% 15%" alt="" decoding="async"><img src="/img/nenemi.webp" alt="" decoding="async"><img src="/img/nenemi-photo.webp" style="object-position: 70% center" alt="" decoding="async"><img src="/img/ollin-hires-photo.webp" alt="" decoding="async"><img src="/img/ollin-sales-photo.webp" alt="" decoding="async"><img src="/img/cuepa-photo.webp" alt="" decoding="async"></div>
+    <div class="ho-p ho-ttl" style="--i:0"><div class="ho-tc"><h2 class="ho-tt">Our <br class="ho-br"><b class="ho-zb">b</b>rands</h2></div></div>
+    <div class="ho-tx" aria-hidden="true"><p class="ho-k">ELIPAN Group</p><p class="ho-tt">Our <br class="ho-br">brands</p><p class="ho-tn">maiz <i>/</i> VAMOS <i>/</i> NENEMI <i>/</i> OLLIN:HIRES <i>/</i> OLLIN:SALES <i>/</i> CUEPA</p><span class="ho-cue ho-cue2">Scroll</span></div>
+    <div class="ho-p ho-first" style="--i:1"><div class="ho-ph"><img src="/img/maiz-photo.webp" style="object-position: 50% 15%" alt="" decoding="async"></div>
       <div class="ho-l"><p class="ho-n">01 / 06</p><p class="ho-k">Job search</p><p class="ho-b">maiz</p></div>
       <div class="ho-r"><p>Run your search like a project. Every application, every version of you, in one place.</p><a class="ho-more bb-more" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
     <div class="ho-p" style="--i:2"><div class="ho-ph"><img src="/img/nenemi.webp" alt="" loading="lazy" decoding="async"></div>
@@ -932,6 +948,7 @@
     if (scene) root.classList.add('scn');
     var hoH = scene && scene.querySelector('.ho-hero'), hoI = hoH && hoH.querySelectorAll('.ho-w b')[2];
     function hoO() { if (hoI) hoH.style.transformOrigin = (hoI.offsetLeft + hoI.offsetWidth / 2) + 'px ' + (hoI.offsetTop + hoI.offsetHeight / 2) + 'px'; }
+    var hoT = scene && scene.querySelector('.ho-ttl'), hoB = hoT && hoT.querySelector('.ho-zb'), hoO1 = hoO; hoO = function () { hoO1(); if (hoB) hoT.style.transformOrigin = (hoB.offsetLeft + hoB.offsetWidth * .27) + 'px ' + (hoB.offsetTop + hoB.offsetHeight * .46) + 'px'; };
     if (hoI) { hoO(); addEventListener('resize', hoO); addEventListener('load', hoO); if (document.fonts && document.fonts.ready) document.fonts.ready.then(hoO); }
     var OUT = 2.2, story = scene && document.querySelector('.story'), stStage = story && story.querySelector('.st-stage'), beats = [], wordSets = [];
     if (story) {
