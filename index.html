@@ -178,7 +178,7 @@
   html.scn .stage .frame.hero-photo .hero h1 { margin: 0; font-size: clamp(17px, min(2vw, 3.4vh), 28px); font-weight: 700; letter-spacing: -.02em; color: rgba(255,255,255,.86); }
   /* image handoff intro: the wordmark card, then each brand's photo rises under the last, owns the frame, and settles with its copy either side */
   .ho { display: none; }
-  html.scn .scene { height: calc(100vh - var(--under, 96px) - var(--gap) + 560vh); height: calc(100dvh - var(--under, 96px) - var(--gap) + 560vh); --q: calc(var(--p) * 5.9); }
+  html.scn .scene { height: calc(100vh - var(--under, 96px) - var(--gap) + 650vh); height: calc(100dvh - var(--under, 96px) - var(--gap) + 650vh); --q: calc(var(--p) * 6.9); }
   html.scn .stage > :not(.ho) { opacity: 0 !important; pointer-events: none !important; } html.scn .stage > .col, html.scn .stage .col-mid, html.scn .stage > .ob { visibility: hidden; }
   html.scn .ho { display: block; position: absolute; inset: 0; z-index: 20; background: #000; --gp: 10px; }
   .ho-hero, .ho-p { position: absolute; inset: 0; will-change: transform; }
@@ -191,6 +191,10 @@
   .ho-cue::after { content: ""; width: 1px; height: 26px; background: linear-gradient(180deg, #FFFFFF, rgba(255,255,255,0)); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
   .ho-p { --r: clamp(0, (var(--q) - var(--i)) * 2, 1); --rn: clamp(0, (var(--q) - var(--i) - 1) * 2, 1); --s: clamp(0, (var(--q) - var(--i) - .5) / .32, 1); --e: calc(var(--s) * var(--s) * (3 - 2 * var(--s))); --t: clamp(0, (var(--s) - .6) / .4, 1);
     transform: translateY(calc((1 - var(--r)) * (100cqh + var(--gp)) - var(--rn) * (100cqh + var(--gp)))); }
+  .ho-tc { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; text-align: center; padding: 0 6cqw; border-radius: clamp(18px, 2.4vw, 34px); background: #FFFFFF; color: #000000; }
+  .ho-ttl .ho-k { margin: 0; color: #000000; opacity: .6; } .ho-tt { margin: 2cqh 0 0; font-family: var(--font-display); font-weight: 800; font-size: min(15cqw, 30cqh); line-height: .9; letter-spacing: -.05em; color: #000000; }
+  .ho-tn { margin: 4cqh 0 0; font-family: var(--font-mono); font-size: clamp(11px, 1.15cqw, 15px); letter-spacing: .16em; line-height: 1.9; color: #000000; } .ho-tn i { font-style: normal; opacity: .35; margin: 0 .5em; }
+  .ho-cue2 { color: rgba(0,0,0,.6); animation: none; } .ho-cue2::after { background: linear-gradient(180deg, #000000, rgba(0,0,0,0)); }
   .ho-ph { position: absolute; overflow: hidden; top: calc(var(--e) * 15cqh); bottom: calc(var(--e) * 15cqh); left: calc(var(--e) * 31cqw); right: calc(var(--e) * 31cqw); border-radius: clamp(18px, 2.4vw, 34px); background: #101010; }
   .ho-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ho-l, .ho-r { position: absolute; top: 50%; width: 25cqw; opacity: var(--t); }
@@ -766,22 +770,23 @@
   <a class="col-cap col-mid" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog" tabindex="-1"><small>Workforce sales intelligence</small><b>OLLIN:SALES</b></a></section>
   <div class="ho" id="ho">
     <div class="ho-hero" aria-hidden="true"><span class="ho-w"><b style="--i:0">E</b><b style="--i:1">L</b><b style="--i:2">I</b><b style="--i:3">P</b><b style="--i:4">A</b><b style="--i:5">N</b></span><i class="ho-g">Group</i><p class="ho-t">Building intelligence around the human experience.</p><span class="ho-cue">Scroll</span></div>
-    <div class="ho-p" style="--i:0"><div class="ho-ph"><img src="/img/maiz-photo.webp" style="object-position: 50% 15%" alt="" decoding="async"></div>
+    <div class="ho-p ho-ttl" style="--i:0"><div class="ho-tc"><p class="ho-k">ELIPAN Group</p><h2 class="ho-tt">Our brands</h2><p class="ho-tn">maiz <i>/</i> VAMOS <i>/</i> NENEMI <i>/</i> OLLIN:HIRES <i>/</i> OLLIN:SALES <i>/</i> CUEPA</p><span class="ho-cue ho-cue2" aria-hidden="true">Scroll</span></div></div>
+    <div class="ho-p" style="--i:1"><div class="ho-ph"><img src="/img/maiz-photo.webp" style="object-position: 50% 15%" alt="" decoding="async"></div>
       <div class="ho-l"><p class="ho-n">01 / 06</p><p class="ho-k">Job search</p><p class="ho-b">maiz</p></div>
       <div class="ho-r"><p>Run your search like a project. Every application, every version of you, in one place.</p><a class="ho-more bb-more" href="https://getmaiz.com/" data-story="ep-maiz" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
-    <div class="ho-p" style="--i:1"><div class="ho-ph"><img src="/img/nenemi.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="ho-p" style="--i:2"><div class="ho-ph"><img src="/img/nenemi.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="ho-l"><p class="ho-n">02 / 06</p><p class="ho-k">AI, one-on-one</p><p class="ho-b">VAMOS</p></div>
       <div class="ho-r"><p>Feel behind on AI? One hour, just you and us. You leave with your own setup.</p><a class="ho-more bb-more" href="https://heyvamos.app/" data-story="ep-vamos" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
-    <div class="ho-p" style="--i:2"><div class="ho-ph"><img src="/img/nenemi-photo.webp" style="object-position: 70% center" alt="" loading="lazy" decoding="async"></div>
+    <div class="ho-p" style="--i:3"><div class="ho-ph"><img src="/img/nenemi-photo.webp" style="object-position: 70% center" alt="" loading="lazy" decoding="async"></div>
       <div class="ho-l"><p class="ho-n">03 / 06</p><p class="ho-k">ADHD workspace</p><p class="ho-b">NENEMI</p></div>
       <div class="ho-r"><p>Keep your place.</p><a class="ho-more bb-more" href="https://www.mynenemi.com/" data-story="ep-nenemi" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
-    <div class="ho-p" style="--i:3"><div class="ho-ph"><img src="/img/ollin-hires-photo.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="ho-p" style="--i:4"><div class="ho-ph"><img src="/img/ollin-hires-photo.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="ho-l"><p class="ho-n">04 / 06</p><p class="ho-k">Recruiting intelligence</p><p class="ho-b">OLLIN:HIRES</p></div>
       <div class="ho-r"><p>The recruiter side of OLLIN. A job order becomes a search target, and a recruiter decides at every gate.</p><a class="ho-more bb-more" href="https://hires.ollinos.com/" data-story="ep-ollin-hires" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
-    <div class="ho-p" style="--i:4"><div class="ho-ph"><img src="/img/ollin-sales-photo.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="ho-p" style="--i:5"><div class="ho-ph"><img src="/img/ollin-sales-photo.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="ho-l"><p class="ho-n">05 / 06</p><p class="ho-k">Workforce sales intelligence</p><p class="ho-b">OLLIN:SALES</p></div>
       <div class="ho-r"><p>We find the signal. You build the relationship. OLLIN GO is built in, and nothing sends without your yes.</p><a class="ho-more bb-more" href="https://www.ollinos.com/" data-story="ep-ollin-os" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
-    <div class="ho-p" style="--i:5"><div class="ho-ph"><img src="/img/cuepa-photo.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="ho-p" style="--i:6"><div class="ho-ph"><img src="/img/cuepa-photo.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="ho-l"><p class="ho-n">06 / 06</p><p class="ho-k">Workflows and AI enablement</p><p class="ho-b">CUEPA</p></div>
       <div class="ho-r"><p>Make the work easier to follow.</p><a class="ho-more bb-more" href="https://www.makingcuepa.com/" data-story="ep-cuepa" aria-haspopup="dialog" tabindex="-1">See the story <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>
   </div>
@@ -959,7 +964,7 @@
           scene.__p = sp; scene.style.setProperty('--p', sp);
           var done = sp > .9; if (scene.__done !== done) { scene.__done = done; scene.classList.toggle('done', done); scene.querySelectorAll('.col, .col-mid').forEach(function (c) { c.tabIndex = done ? 0 : -1; }); }
           scene.classList.toggle('gone', sp > .25);
-          var hq = sp * 5.9; scene.querySelectorAll('.ho-more').forEach(function (l, i) { l.tabIndex = hq > i + .7 && hq < i + 1.2 ? 0 : -1; });
+          var hq = sp * 6.9; scene.querySelectorAll('.ho-more').forEach(function (l, i) { l.tabIndex = hq > i + 1.7 && hq < i + 2.2 ? 0 : -1; });
         }
       }
       if (story) {
